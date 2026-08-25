@@ -2653,12 +2653,35 @@ p {
   border-radius: 8px;
   background: var(--panel);
   border: 1px solid var(--panel-border);
-  transition: border-color 0.2s, transform 0.2s var(--ease-snap);
+  text-decoration: none;
+  color: inherit;
+  position: relative;
+  transition: border-color 0.2s, transform 0.2s var(--ease-snap), box-shadow 0.2s;
+}
+
+a.cert-item {
+  cursor: pointer;
 }
 
 .cert-item:hover {
   border-color: var(--accent);
   transform: translateX(4px);
+}
+
+a.cert-item:hover {
+  box-shadow: 0 4px 20px rgba(140, 111, 255, 0.15);
+}
+
+.cert-link-arrow {
+  margin-left: auto;
+  font-size: 16px;
+  color: var(--text-faint);
+  transition: color 0.2s, transform 0.2s;
+}
+
+.cert-item:hover .cert-link-arrow {
+  color: var(--accent);
+  transform: translate(2px, -2px);
 }
 
 .cert-logo-wrap {
