@@ -456,22 +456,26 @@ function initAmbientMusic() {
   const musicBtn = document.getElementById('musicBtn');
   if (!musicBtn) return;
 
-  // Infinite 24/7 live online Jazz radio streams & broadcasts (non-stop famous classics, cool jazz & smooth jazz)
-  const JAZZ_STREAMS = [
-    'https://ice2.somafm.com/sonicuniverse-128-mp3', // Sonic Universe: Cool Jazz Standards & Modern Nu-Jazz
-    'https://stream.zeno.fm/429vyq91z98uv',          // Classic Jazz Radio: 24/7 Famous Jazz Classics & Big Band
-    'https://ice2.somafm.com/secretagent-128-mp3',   // Vintage 60s Jazz, Bossa Nova & Lounge Standards
-    'https://stream.zeno.fm/f3wvbbqmdg8uv',          // Smooth Jazz 24/7 Global Stream
-    'https://ice2.somafm.com/lush-128-mp3',          // Lush: Velvet Smooth Jazz & Melodic Ballads
-    'https://ice1.somafm.com/illstreet-128-mp3'      // Illinois Street: Soul Jazz & Classic Grooves
+  // Curated playlist of 10 smooth jazz & classic standards (ad-free, pure music, continuous loop)
+  const JAZZ_PLAYLIST = [
+    { title: 'No More Blues', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_01_-_No_More_Blues.mp3' },
+    { title: 'Avenue B', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_02_-_Avenue_B.mp3' },
+    { title: 'Blue Monk', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_03_-_Blue_Monk.mp3' },
+    { title: 'Straight, No Chaser', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/04_-_Straight_no_chaser.mp3' },
+    { title: 'Caravan', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_05_-_Caravan.mp3' },
+    { title: 'Blue Bossa', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_07_-_Blue_bossa.mp3' },
+    { title: 'Maiden Voyage', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_08_-_Maiden_voyage.mp3' },
+    { title: 'C-mol Blues', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_09_-_C-mol_blues.mp3' },
+    { title: 'Song for Bilbao', artist: 'Jazz at Mladost', src: 'https://archive.org/download/Jazz_Night-12188/Jazz_at_Mladost_-_12_-_Song_for_Bilbao.mp3' },
+    { title: 'Acid Jazz', artist: 'Kevin MacLeod', src: 'https://incompetech.com/music/royalty-free/mp3-royaltyfree/AcidJazz.mp3' }
   ];
 
   let audio = new Audio();
   audio.volume = 0;
   audio.crossOrigin = 'anonymous';
 
-  // Start on a random live jazz station
-  let stationIdx = Math.floor(Math.random() * JAZZ_STREAMS.length);
+  // Start on a random song from the playlist
+  let currentTrackIdx = Math.floor(Math.random() * JAZZ_PLAYLIST.length);
 
   let isPlaying = false;
   let fadeInterval = null;
@@ -552,7 +556,7 @@ function initAmbientMusic() {
 
   function fadeInAudio() {
     clearInterval(fadeInterval);
-    const targetVol = 0.4;
+    const targetVol = 0.45;
     fadeInterval = setInterval(() => {
       if (audio.volume < targetVol) {
         audio.volume = Math.min(targetVol, audio.volume + 0.04);
@@ -576,16 +580,18 @@ function initAmbientMusic() {
     }, 80);
   }
 
-  function playLiveStream() {
-    audio.src = JAZZ_STREAMS[stationIdx];
+  function playTrack(idx) {
+    currentTrackIdx = (idx + JAZZ_PLAYLIST.length) % JAZZ_PLAYLIST.length;
+    const track = JAZZ_PLAYLIST[currentTrackIdx];
+    audio.src = track.src;
     audio.load();
     audio.play().then(() => {
       fadeInAudio();
+      musicBtn.title = `Playing: ${track.title} · Press M to pause`;
     }).catch(err => {
-      console.info('Live station connection retry / fallback:', err);
-      // Try next live stream channel
-      stationIdx = (stationIdx + 1) % JAZZ_STREAMS.length;
-      audio.src = JAZZ_STREAMS[stationIdx];
+      console.info('Track load fallback to next:', err);
+      currentTrackIdx = (currentTrackIdx + 1) % JAZZ_PLAYLIST.length;
+      audio.src = JAZZ_PLAYLIST[currentTrackIdx].src;
       audio.play().catch(startGenerativeAmbient);
     });
   }
@@ -595,15 +601,15 @@ function initAmbientMusic() {
       isPlaying = false;
       musicBtn.classList.remove('playing');
       musicBtn.dataset.shortcut = 'M — Play Jazz';
-      musicBtn.title = 'Play live famous jazz (M)';
+      musicBtn.title = 'Play smooth jazz playlist (M)';
       fadeOutAudio();
       stopGenerativeAmbient();
     } else {
       isPlaying = true;
       musicBtn.classList.add('playing');
       musicBtn.dataset.shortcut = 'M — Pause Jazz';
-      musicBtn.title = 'Pause jazz (M)';
-      playLiveStream();
+      musicBtn.title = 'Pause smooth jazz (M)';
+      playTrack(currentTrackIdx);
     }
   }
 
@@ -619,11 +625,18 @@ function initAmbientMusic() {
     }
   });
 
-  // Handle stream interruption by rotating to another 24/7 live jazz broadcast
+  // Automatically advance to the next jazz song when current song ends (seamless continuous loop)
+  audio.addEventListener('ended', () => {
+    if (isPlaying) {
+      playTrack(currentTrackIdx + 1);
+    }
+  });
+
+  // Handle any audio file errors by advancing to next track in playlist
   audio.addEventListener('error', () => {
     if (isPlaying) {
-      stationIdx = (stationIdx + 1) % JAZZ_STREAMS.length;
-      audio.src = JAZZ_STREAMS[stationIdx];
+      currentTrackIdx = (currentTrackIdx + 1) % JAZZ_PLAYLIST.length;
+      audio.src = JAZZ_PLAYLIST[currentTrackIdx].src;
       audio.play().catch(startGenerativeAmbient);
     }
   });
