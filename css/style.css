@@ -2658,11 +2658,20 @@ p {
 }
 
 /* Locked state adjustments for folder layout */
+.work-folder-stack .case-card.is-locked {
+  background: transparent;
+  opacity: 1;
+  border-color: transparent;
+  box-shadow: none;
+}
+
 .work-folder-stack .cs-lock-hover-overlay {
   display: none;
 }
 
 .work-folder-stack .case-card.is-locked:hover {
+  background: transparent;
+  box-shadow: none;
   transform: translateY(-4px);
 }
 
