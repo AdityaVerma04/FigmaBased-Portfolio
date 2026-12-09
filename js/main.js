@@ -81,6 +81,7 @@ function csTypeBadge(cs) {
   return '<span class="cs-type-badge cs-type-long" title="Long Case Study">L</span>';
 }
 
+/* OLD RENDER GRID (COMMENTED OUT)
 function renderGrid(studies) {
   const grid = document.getElementById('workGrid');
   grid.innerHTML = studies.map((cs, i) => {
@@ -123,6 +124,88 @@ function renderGrid(studies) {
         </div>
       </div>
       <span class="case-arrow ${isLocked ? 'is-locked-arrow' : ''}" aria-hidden="true">${isLocked ? '🔒' : '↗'}</span>
+    </a>
+  `;
+  }).join('');
+
+  if (typeof window.initLockedProjects === 'function') {
+    window.initLockedProjects();
+  }
+}
+*/
+
+function renderGrid(studies) {
+  const grid = document.getElementById('workGrid');
+  const tabAligns = ['left', 'center', 'right'];
+
+  grid.innerHTML = studies.map((cs, i) => {
+    const isLocked = !!cs.isLocked;
+    const themeIdx = i % 4;
+    const tabAlign = tabAligns[i % tabAligns.length];
+    const indexLabel = `project_${String(i + 1).padStart(2, '0')}`;
+    const metaLabel = [cs.client, cs.year].filter(Boolean).join(' · ') || 'Case Study';
+
+    return `
+    <a class="case-card ${isLocked ? 'is-locked' : ''}"
+       href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
+       data-tags="${escapeHtml((cs.tags || []).join(','))}"
+       data-folder-theme="${themeIdx}"
+       data-tab-align="${tabAlign}"
+       ${isLocked ? 'data-locked="true" data-cursor="Locked"' : ''}
+       style="--stack-index:${i}; animation-delay:${i * 0.08}s"
+       role="listitem"
+       aria-label="${escapeHtml(cs.title)}">
+
+      <div class="folder-tab-row">
+        <div class="folder-tab">
+          <svg class="folder-tab-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"></path>
+          </svg>
+          <span class="folder-tab-index">${indexLabel}</span>
+          ${csTypeBadge(cs)}
+        </div>
+      </div>
+
+      <div class="folder-body">
+        <span class="corner tl" aria-hidden="true"></span>
+        <span class="corner tr" aria-hidden="true"></span>
+        <span class="corner bl" aria-hidden="true"></span>
+        <span class="corner br" aria-hidden="true"></span>
+
+        <div class="folder-content">
+          <div class="folder-pill">
+            <span class="folder-pill-dot" aria-hidden="true"></span>
+            <span>${escapeHtml(metaLabel)}</span>
+          </div>
+          <h3>${escapeHtml(cs.title)}</h3>
+          <p class="folder-tagline">${escapeHtml(cs.summary || cs.tagline || '')}</p>
+          <div class="folder-footer-row">
+            <div class="case-tags" aria-label="Tags">
+              ${(cs.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}
+            </div>
+            <span class="case-arrow ${isLocked ? 'is-locked-arrow' : ''}" aria-hidden="true">${isLocked ? '🔒' : '↗'}</span>
+          </div>
+        </div>
+
+        <div class="folder-visual">
+          <span class="folder-tape tape-tl" aria-hidden="true"></span>
+          <span class="folder-tape tape-br" aria-hidden="true"></span>
+          <div class="folder-visual-frame" aria-hidden="${!!cs.coverImage}">
+            ${cs.coverImage
+              ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)} — cover image" loading="lazy">`
+              : `<span>${escapeHtml(cs.client || 'Case Study')}</span>`}
+            ${isLocked ? `
+              <div class="cs-lock-badge" title="Locked — Soon to be uploaded">
+                <span class="lock-icon">🔒</span> <span class="lock-text">Locked</span>
+              </div>
+              <div class="cs-lock-hover-overlay">
+                <span class="lock-pulse-dot"></span>
+                <span>Soon to be uploaded</span>
+              </div>
+            ` : ''}
+          </div>
+        </div>
+      </div>
     </a>
   `;
   }).join('');
