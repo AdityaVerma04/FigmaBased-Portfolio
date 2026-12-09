@@ -2262,9 +2262,8 @@ p {
 .work-grid.work-folder-stack {
   display: flex;
   flex-direction: column;
-  gap: 40px;
-  max-width: 960px;
-  padding-bottom: 16px;
+  gap: clamp(280px, 42vh, 460px);
+  padding-bottom: 24px;
 }
 
 .work-folder-stack .case-card {
@@ -2362,15 +2361,15 @@ p {
   pointer-events: auto;
   display: inline-flex;
   align-items: center;
-  gap: 8px;
-  height: 36px;
-  padding: 0 16px;
+  gap: 10px;
+  height: 44px;
+  padding: 0 20px;
   background: var(--folder-tab-bg);
   border: 1px solid var(--folder-border);
   border-bottom: none;
-  border-radius: 8px 8px 0 0;
+  border-radius: 10px 10px 0 0;
   font-family: var(--mono);
-  font-size: 12px;
+  font-size: 12.5px;
   font-weight: 600;
   color: var(--folder-ink);
   position: relative;
@@ -2379,8 +2378,8 @@ p {
 }
 
 .folder-tab-icon {
-  width: 14px;
-  height: 14px;
+  width: 16px;
+  height: 16px;
   color: var(--folder-ink);
   opacity: 0.9;
   flex-shrink: 0;
@@ -2421,26 +2420,26 @@ p {
   border-color: rgba(255, 157, 108, 0.45) !important;
 }
 
-/* Folder Body — Compact & Crisp */
+/* Folder Body — Full-Size & Crisp */
 .folder-body {
   position: relative;
   display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 28px;
+  grid-template-columns: 1.05fr 0.95fr;
+  gap: 36px;
   align-items: center;
-  padding: 24px 28px;
-  min-height: 260px;
+  padding: 36px;
+  min-height: 400px;
   background: var(--folder-bg);
   border: 1px solid var(--folder-border);
-  border-radius: 0 10px 10px 10px;
+  border-radius: 0 12px 12px 12px;
   overflow: hidden;
-  box-shadow: 0 18px 44px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.45);
   transition: box-shadow 0.28s, border-color 0.25s;
 }
 
 .work-folder-stack .case-card[data-tab-align="center"] .folder-body,
 .work-folder-stack .case-card[data-tab-align="right"] .folder-body {
-  border-radius: 10px;
+  border-radius: 12px;
 }
 
 .work-folder-stack .case-card[data-tab-align="right"] .folder-body {
@@ -2515,18 +2514,18 @@ p {
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  gap: 10px;
+  gap: 14px;
 }
 
 .folder-pill {
   display: inline-flex;
   align-items: center;
-  gap: 7px;
+  gap: 8px;
   background: var(--folder-pill-bg);
-  padding: 5px 10px;
-  border-radius: 4px;
+  padding: 6px 12px;
+  border-radius: 6px;
   font-family: var(--mono);
-  font-size: 10.5px;
+  font-size: 11.5px;
   color: var(--folder-pill-ink);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -2541,8 +2540,8 @@ p {
 
 .folder-content h3 {
   font-family: var(--display);
-  font-size: clamp(22px, 2.2vw, 28px);
-  line-height: 1.18;
+  font-size: clamp(26px, 2.8vw, 36px);
+  line-height: 1.16;
   font-weight: 700;
   color: var(--folder-ink);
   margin: 0;
@@ -2550,15 +2549,11 @@ p {
 
 .folder-tagline {
   font-family: var(--body);
-  font-size: 14px;
-  line-height: 1.5;
+  font-size: 15px;
+  line-height: 1.6;
   color: var(--folder-muted);
   margin: 0;
-  max-width: 44ch;
-  display: -webkit-box;
-  -webkit-line-clamp: 3;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
+  max-width: 48ch;
 }
 
 .folder-footer-row {
@@ -2604,25 +2599,25 @@ p {
 .folder-visual {
   position: relative;
   z-index: 1;
-  aspect-ratio: 16 / 10;
+  aspect-ratio: 4 / 3;
   width: 100%;
   background: rgba(14, 13, 20, 0.35);
   border: 1px solid rgba(255, 255, 255, 0.22);
-  border-radius: 6px;
+  border-radius: 8px;
   overflow: visible;
 }
 
 .folder-visual-frame {
   width: 100%;
   height: 100%;
-  border-radius: 5px;
+  border-radius: 7px;
   overflow: hidden;
   position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
   font-family: var(--display);
-  font-size: 14px;
+  font-size: 15px;
   color: var(--folder-muted);
 }
 
@@ -2641,8 +2636,8 @@ p {
 /* Translucent tape strips */
 .folder-tape {
   position: absolute;
-  width: 38px;
-  height: 18px;
+  width: 46px;
+  height: 22px;
   background: rgba(255, 255, 255, 0.42);
   backdrop-filter: blur(2px);
   border: 1px solid rgba(255, 255, 255, 0.25);
@@ -2651,14 +2646,14 @@ p {
 }
 
 .folder-tape.tape-tl {
-  top: -8px;
-  left: -10px;
+  top: -10px;
+  left: -12px;
   transform: rotate(-32deg);
 }
 
 .folder-tape.tape-br {
-  bottom: -8px;
-  right: -10px;
+  bottom: -10px;
+  right: -12px;
   transform: rotate(-32deg);
 }
 
