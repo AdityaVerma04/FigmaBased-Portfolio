@@ -4587,6 +4587,17 @@ body.cursor-hover .cursor__label {
   justify-content: center;
   text-align: center;
   padding-top: 400px;
+  gap: 8px;
+}
+
+.splash-card-hint {
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  color: rgba(255, 255, 255, 0.72);
+  margin: 0;
+  pointer-events: none;
 }
 
 .splash-greeting-wrap {
