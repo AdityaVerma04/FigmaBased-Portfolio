@@ -2410,6 +2410,11 @@ p {
   border-color: rgba(95, 212, 164, 0.45) !important;
 }
 
+.cs-type-ui {
+  color: #5aa9ff !important;
+  border-color: rgba(90, 169, 255, 0.45) !important;
+}
+
 .cs-type-scratch {
   color: var(--accent-light) !important;
   border-color: rgba(140, 111, 255, 0.45) !important;

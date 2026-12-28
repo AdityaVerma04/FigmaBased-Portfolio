@@ -664,6 +664,9 @@ async function renderCaseStudy() {
       renderUserTesting(cs);
       renderConclusion(cs);
       renderFutureScope(cs);
+    } else if (caseType === 'ui') {
+      // ── Editorial UI Showcase format (Bento UI gallery + Prototype, no UX notes) ──
+      renderCover(cs);
     } else if (caseType === 'quick') {
       // ── Quick Case Study format (3-notes + screens) ──
       renderCover(cs);
@@ -709,14 +712,23 @@ async function renderCaseStudy() {
       const lb = initLightbox();
 
       const grid = document.getElementById('galleryGrid');
+      const isUiBento = cs.type === 'ui';
+      if (isUiBento) {
+        grid.classList.add('bento-gallery');
+      } else {
+        grid.classList.remove('bento-gallery');
+      }
+      const defaultBentoPattern = ['hero', 'side', 'side', 'half', 'half', 'full'];
       let html = '';
       assets.forEach((m, i) => {
         const isWide = !!m.wide;
+        const bentoRole = isUiBento ? (m.bento || defaultBentoPattern[i] || 'half') : '';
+        const bentoClass = isUiBento ? `bento-${bentoRole}` : (isWide ? 'wide' : '');
         const imgUrl = m.url || m.src;
         const cap = m.altText || m.caption || cs.title;
         galleryItems.push({ url: imgUrl, cap });
         html += `
-          <div class="gallery-item ${isWide ? 'wide' : ''} reveal" onclick="openGallery(${i})">
+          <div class="gallery-item ${bentoClass} reveal" onclick="openGallery(${i})">
             <img src="${escapeHtml(imgUrl)}" alt="${escapeHtml(cap)}" loading="lazy">
             <div class="gallery-overlay">
               <div class="gallery-overlay-num">FIG . ${(i+1).toString().padStart(2,'0')}</div>

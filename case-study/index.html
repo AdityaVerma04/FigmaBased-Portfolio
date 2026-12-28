@@ -245,6 +245,54 @@
       aspect-ratio: 16/7;
       border-right: none;
     }
+    /* ── BENTO UI GALLERY (for type === "ui") ────────────── */
+    .gallery-grid.bento-gallery {
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-auto-rows: 230px;
+      gap: 16px;
+      padding: 28px 64px 56px;
+    }
+    .gallery-grid.bento-gallery .gallery-item {
+      border: 1px solid var(--border-hi);
+      border-radius: 14px;
+      aspect-ratio: auto;
+      background: #0d0c13;
+    }
+    .gallery-grid.bento-gallery .gallery-item.bento-hero {
+      grid-column: span 7;
+      grid-row: span 2;
+    }
+    .gallery-grid.bento-gallery .gallery-item.bento-side {
+      grid-column: span 5;
+      grid-row: span 1;
+    }
+    .gallery-grid.bento-gallery .gallery-item.bento-half {
+      grid-column: span 6;
+      grid-row: span 1;
+    }
+    .gallery-grid.bento-gallery .gallery-item.bento-full {
+      grid-column: span 12;
+      grid-row: span 2;
+    }
+    .gallery-grid.bento-gallery .gallery-item.bento-full img {
+      object-position: top center;
+    }
+    @media (max-width: 860px) {
+      .gallery-grid.bento-gallery {
+        grid-template-columns: 1fr;
+        grid-auto-rows: 240px;
+        padding: 20px 24px 40px;
+      }
+      .gallery-grid.bento-gallery .gallery-item.bento-hero,
+      .gallery-grid.bento-gallery .gallery-item.bento-side,
+      .gallery-grid.bento-gallery .gallery-item.bento-half,
+      .gallery-grid.bento-gallery .gallery-item.bento-full {
+        grid-column: span 1;
+        grid-row: span 1;
+      }
+      #protoWrap { padding: 0 24px 48px; }
+    }
     .gallery-item img {
       width: 100%; height: 100%; object-fit: cover;
       display: block;
