@@ -115,9 +115,56 @@ function initLightbox() {
   const lbNext = document.getElementById('lbNext');
   const lbCounter = document.getElementById('lbCounter');
   const lbCaption = document.getElementById('lbCaption');
+  const lbZoomIn = document.getElementById('lbZoomIn');
+  const lbZoomOut = document.getElementById('lbZoomOut');
+  const lbZoomReset = document.getElementById('lbZoomReset');
+  const lbZoomLabel = document.getElementById('lbZoomLabel');
+
+  let scale = 1;
+  let panX = 0;
+  let panY = 0;
+  let isDragging = false;
+  let dragStartX = 0;
+  let dragStartY = 0;
+
+  function applyTransform() {
+    lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    lbImg.classList.toggle('is-zoomed', scale > 1);
+    if (lbZoomLabel) lbZoomLabel.textContent = `${Math.round(scale * 100)}%`;
+  }
+
+  function resetZoom() {
+    scale = 1;
+    panX = 0;
+    panY = 0;
+    isDragging = false;
+    lbImg.classList.remove('is-dragging');
+    applyTransform();
+  }
+
+  function zoomAtPoint(newScale, clientX, clientY) {
+    const clamped = Math.min(5, Math.max(1, newScale));
+    if (clamped <= 1) {
+      resetZoom();
+      return;
+    }
+
+    const rect = lbImg.getBoundingClientRect();
+    const imgCenterX = rect.left + rect.width / 2;
+    const imgCenterY = rect.top + rect.height / 2;
+    const offsetX = clientX - imgCenterX;
+    const offsetY = clientY - imgCenterY;
+    const factor = clamped / scale;
+
+    panX -= offsetX * (factor - 1);
+    panY -= offsetY * (factor - 1);
+    scale = clamped;
+    applyTransform();
+  }
 
   function openLightbox(index) {
     lbIndex = index;
+    resetZoom();
     updateLightbox();
     lightbox.classList.add('on');
     document.body.style.overflow = 'hidden';
@@ -125,10 +172,12 @@ function initLightbox() {
   function closeLightbox() {
     lightbox.classList.remove('on');
     document.body.style.overflow = '';
+    resetZoom();
   }
   function updateLightbox() {
     const item = galleryItems[lbIndex];
     if(!item) return;
+    resetZoom();
     lbImg.src = item.url;
     lbCaption.textContent = item.cap || '';
     lbCounter.textContent = `${lbIndex + 1} / ${galleryItems.length}`;
@@ -140,11 +189,71 @@ function initLightbox() {
   lbPrev.addEventListener('click', () => { lbIndex = (lbIndex - 1 + galleryItems.length) % galleryItems.length; updateLightbox(); });
   lbNext.addEventListener('click', () => { lbIndex = (lbIndex + 1) % galleryItems.length; updateLightbox(); });
 
+  // Double-click to zoom in at cursor (or reset if already zoomed)
+  lbImg.addEventListener('dblclick', e => {
+    e.preventDefault();
+    if (scale > 1) {
+      resetZoom();
+    } else {
+      zoomAtPoint(2.5, e.clientX, e.clientY);
+    }
+  });
+
+  // Mouse wheel / Ctrl+scroll zoom anchored at cursor
+  lightbox.addEventListener('wheel', e => {
+    if (!lightbox.classList.contains('on')) return;
+    e.preventDefault();
+    const step = e.deltaY < 0 ? 1.18 : 1 / 1.18;
+    zoomAtPoint(scale * step, e.clientX, e.clientY);
+  }, { passive: false });
+
+  // Click-and-drag panning when zoomed in
+  lbImg.addEventListener('mousedown', e => {
+    if (scale <= 1) return;
+    e.preventDefault();
+    isDragging = true;
+    dragStartX = e.clientX - panX;
+    dragStartY = e.clientY - panY;
+    lbImg.classList.add('is-dragging');
+  });
+
+  window.addEventListener('mousemove', e => {
+    if (!isDragging) return;
+    panX = e.clientX - dragStartX;
+    panY = e.clientY - dragStartY;
+    applyTransform();
+  });
+
+  window.addEventListener('mouseup', () => {
+    if (!isDragging) return;
+    isDragging = false;
+    lbImg.classList.remove('is-dragging');
+  });
+
+  if (lbZoomIn) {
+    lbZoomIn.addEventListener('click', () => {
+      const rect = lbImg.getBoundingClientRect();
+      zoomAtPoint(scale * 1.35, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  }
+  if (lbZoomOut) {
+    lbZoomOut.addEventListener('click', () => {
+      const rect = lbImg.getBoundingClientRect();
+      zoomAtPoint(scale / 1.35, rect.left + rect.width / 2, rect.top + rect.height / 2);
+    });
+  }
+  if (lbZoomReset) {
+    lbZoomReset.addEventListener('click', resetZoom);
+  }
+
   document.addEventListener('keydown', e => {
     if (!lightbox.classList.contains('on')) return;
     if (e.key === 'Escape') closeLightbox();
     if (e.key === 'ArrowLeft') lbPrev.click();
     if (e.key === 'ArrowRight') lbNext.click();
+    if (e.key === '+' || e.key === '=') lbZoomIn?.click();
+    if (e.key === '-') lbZoomOut?.click();
+    if (e.key === '0') resetZoom();
   });
 
   return { openLightbox };
