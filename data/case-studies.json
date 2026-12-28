@@ -60,7 +60,7 @@
           "wide": true
         }
       ],
-      "prototypeUrl": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FpjiSqOL3ZipsneD7jMy7BW%2FEliteState%3Fnode-id%3D1-2%26t%3DSZ78Swc9tYdgXpTC-1",
+      "prototypeUrl": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FpjiSqOL3ZipsneD7jMy7BW%2FEliteState%3Fnode-id%3D1-2%26t%3DSZ78Swc9tYdgXpTC-1%26scaling%3Dscale-down-width",
       "liveUrl": "",
       "figmaUrl": "https://www.figma.com/proto/pjiSqOL3ZipsneD7jMy7BW/EliteState?node-id=1-2&t=SZ78Swc9tYdgXpTC-1",
       "designsUrl": "",
@@ -148,14 +148,38 @@
       "context": "Swiggy Instamart entered the 10-minute grocery delivery space with an aggressive promise — but the checkout experience hadn't kept up. Users were abandoning carts at the payment step, not because they didn't want to buy, but because the flow made them work too hard. The tension between speed-as-brand and slowness-as-UX was undercutting trust at the exact moment the product needed to deliver on its core promise.",
       "problemStatement": "How do we make the checkout feel as fast as the delivery — from cart to confirmation in under 4 taps?",
       "solutionScreens": [
-        { "src": "https://picsum.photos/seed/swig-sol1/400/700", "caption": "Collapsed cart view" },
-        { "src": "https://picsum.photos/seed/swig-sol2/600/400", "caption": "Persistent ETA bar" },
-        { "src": "https://picsum.photos/seed/swig-sol3/600/400", "caption": "Inline coupon discovery" },
-        { "src": "https://picsum.photos/seed/swig-sol4/400/700", "caption": "One-screen payment summary" },
-        { "src": "https://picsum.photos/seed/swig-sol5/800/400", "caption": "Expanded coupon panel" },
-        { "src": "https://picsum.photos/seed/swig-sol6/800/400", "caption": "Address + slot confirmation" },
-        { "src": "https://picsum.photos/seed/swig-sol7/600/400", "caption": "Order confirmed screen" },
-        { "src": "https://picsum.photos/seed/swig-sol8/600/400", "caption": "Empty cart state" }
+        {
+          "src": "https://picsum.photos/seed/swig-sol1/400/700",
+          "caption": "Collapsed cart view"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol2/600/400",
+          "caption": "Persistent ETA bar"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol3/600/400",
+          "caption": "Inline coupon discovery"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol4/400/700",
+          "caption": "One-screen payment summary"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol5/800/400",
+          "caption": "Expanded coupon panel"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol6/800/400",
+          "caption": "Address + slot confirmation"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol7/600/400",
+          "caption": "Order confirmed screen"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-sol8/600/400",
+          "caption": "Empty cart state"
+        }
       ],
       "team": "Solo — end-to-end",
       "timeline": "6 weeks · Nov – Dec 2025",
@@ -257,43 +281,90 @@
         }
       ],
       "iterations": [
-        { "src": "https://picsum.photos/seed/swig-iter1/400/700", "label": "v1 — Initial lo-fi sketch" },
-        { "src": "https://picsum.photos/seed/swig-iter2/400/700", "label": "v2 — After first review" },
-        { "src": "https://picsum.photos/seed/swig-iter3/400/700", "label": "v3 — Final hi-fi" }
+        {
+          "src": "https://picsum.photos/seed/swig-iter1/400/700",
+          "label": "v1 — Initial lo-fi sketch"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-iter2/400/700",
+          "label": "v2 — After first review"
+        },
+        {
+          "src": "https://picsum.photos/seed/swig-iter3/400/700",
+          "label": "v3 — Final hi-fi"
+        }
       ],
       "modules": [
         {
           "name": "Cart Screen",
           "description": "Reorganised cart with a persistent ETA bar at the top, inline item editing, and coupon discovery moved above the fold — before the user even thinks about payment.",
           "screens": [
-            { "src": "https://picsum.photos/seed/swig-m1a/380/660", "caption": "Default cart state" },
-            { "src": "https://picsum.photos/seed/swig-m1b/380/660", "caption": "With coupon applied" }
+            {
+              "src": "https://picsum.photos/seed/swig-m1a/380/660",
+              "caption": "Default cart state"
+            },
+            {
+              "src": "https://picsum.photos/seed/swig-m1b/380/660",
+              "caption": "With coupon applied"
+            }
           ]
         },
         {
           "name": "Address & Delivery Slot",
           "description": "Combined address confirmation and delivery slot selection into one screen. When the default slot is valid, it's pre-selected — the user can confirm in a single tap.",
           "screens": [
-            { "src": "https://picsum.photos/seed/swig-m2a/380/660", "caption": "Address confirmation" },
-            { "src": "https://picsum.photos/seed/swig-m2b/380/660", "caption": "Slot selection expanded" }
+            {
+              "src": "https://picsum.photos/seed/swig-m2a/380/660",
+              "caption": "Address confirmation"
+            },
+            {
+              "src": "https://picsum.photos/seed/swig-m2b/380/660",
+              "caption": "Slot selection expanded"
+            }
           ]
         },
         {
           "name": "Payment Summary",
           "description": "A single-screen payment view consolidating address, delivery slot, order total, and payment method. The full order is visible and verifiable before the card is charged.",
           "screens": [
-            { "src": "https://picsum.photos/seed/swig-m3a/380/660", "caption": "Payment summary screen" },
-            { "src": "https://picsum.photos/seed/swig-m3b/380/660", "caption": "Order confirmed state" }
+            {
+              "src": "https://picsum.photos/seed/swig-m3a/380/660",
+              "caption": "Payment summary screen"
+            },
+            {
+              "src": "https://picsum.photos/seed/swig-m3b/380/660",
+              "caption": "Order confirmed state"
+            }
           ]
         }
       ],
       "designSystem": {
         "colors": [
-          { "name": "Instamart Orange", "hex": "#FC8019", "role": "Primary CTA, key actions" },
-          { "name": "Dark Text", "hex": "#1C1C1C", "role": "Body text, headings" },
-          { "name": "Surface", "hex": "#F5F5F5", "role": "Page background" },
-          { "name": "Muted Text", "hex": "#686B78", "role": "Secondary labels" },
-          { "name": "Success Green", "hex": "#1BA672", "role": "Confirmation, success states" }
+          {
+            "name": "Instamart Orange",
+            "hex": "#FC8019",
+            "role": "Primary CTA, key actions"
+          },
+          {
+            "name": "Dark Text",
+            "hex": "#1C1C1C",
+            "role": "Body text, headings"
+          },
+          {
+            "name": "Surface",
+            "hex": "#F5F5F5",
+            "role": "Page background"
+          },
+          {
+            "name": "Muted Text",
+            "hex": "#686B78",
+            "role": "Secondary labels"
+          },
+          {
+            "name": "Success Green",
+            "hex": "#1BA672",
+            "role": "Confirmation, success states"
+          }
         ],
         "typography": {
           "Heading": "Meto Sans · Bold · 20–28px",
@@ -306,9 +377,21 @@
       "userTesting": {
         "method": "Unmoderated usability testing via Maze · n = 18 participants",
         "results": [
-          { "metric": "Task completion rate", "before": "71%", "after": "94%" },
-          { "metric": "Time to payment", "before": "2m 14s", "after": "1m 36s" },
-          { "metric": "Confirmation trust score", "before": "3.1 / 5", "after": "4.6 / 5" }
+          {
+            "metric": "Task completion rate",
+            "before": "71%",
+            "after": "94%"
+          },
+          {
+            "metric": "Time to payment",
+            "before": "2m 14s",
+            "after": "1m 36s"
+          },
+          {
+            "metric": "Confirmation trust score",
+            "before": "3.1 / 5",
+            "after": "4.6 / 5"
+          }
         ],
         "changes": [
           "Added persistent delivery ETA bar — first-round participants expressed uncertainty about their delivery window mid-checkout",
@@ -336,4 +419,4 @@
       "updatedAt": "2026-07-10T00:00:00.000Z"
     }
   ]
-}
+}
