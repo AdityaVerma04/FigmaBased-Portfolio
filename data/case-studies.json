@@ -39,22 +39,22 @@
         {
           "src": "/assets/elitestate/hero-desktop.jpg",
           "caption": "Hero Section — 'Define Your Legacy' Layered Composition",
-          "bento": "quad"
+          "bento": "half"
         },
         {
           "src": "/assets/elitestate/tablet-mockup.jpg",
           "caption": "Tablet Presentation View",
-          "bento": "quad"
+          "bento": "half"
         },
         {
           "src": "/assets/elitestate/foldable-open.jpg",
           "caption": "Foldable Display — Unfolded Layout",
-          "bento": "quad"
+          "bento": "half"
         },
         {
           "src": "/assets/elitestate/foldable-angled.jpg",
           "caption": "Foldable Display — Perspective View",
-          "bento": "quad"
+          "bento": "half"
         }
       ],
       "prototypeUrl": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FpjiSqOL3ZipsneD7jMy7BW%2FEliteState%3Fnode-id%3D1-2%26t%3DSZ78Swc9tYdgXpTC-1%26scaling%3Dscale-down-width",

@@ -272,14 +272,9 @@
       object-fit: cover;
       object-position: top center;
     }
-    .gallery-grid.bento-gallery .gallery-item.bento-quad {
-      grid-column: span 3;
+    .gallery-grid.bento-gallery .gallery-item.bento-half {
+      grid-column: span 6;
       aspect-ratio: 4 / 3;
-    }
-    @media (max-width: 1024px) {
-      .gallery-grid.bento-gallery .gallery-item.bento-quad {
-        grid-column: span 6;
-      }
     }
     @media (max-width: 860px) {
       .gallery-grid.bento-gallery {
@@ -288,7 +283,7 @@
       }
       .gallery-grid.bento-gallery .gallery-item.bento-hero,
       .gallery-grid.bento-gallery .gallery-item.bento-tall,
-      .gallery-grid.bento-gallery .gallery-item.bento-quad {
+      .gallery-grid.bento-gallery .gallery-item.bento-half {
         grid-column: span 1;
         height: auto;
         aspect-ratio: 4 / 3;
