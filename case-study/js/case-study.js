@@ -123,12 +123,35 @@ function initLightbox() {
   let scale = 1;
   let panX = 0;
   let panY = 0;
+  let baseW = 0;
+  let baseH = 0;
   let isDragging = false;
   let dragStartX = 0;
   let dragStartY = 0;
 
+  function captureBaseSize() {
+    const rect = lbImg.getBoundingClientRect();
+    if (rect.width && rect.height) {
+      baseW = rect.width / scale;
+      baseH = rect.height / scale;
+    }
+  }
+
   function applyTransform() {
-    lbImg.style.transform = `translate(${panX}px, ${panY}px) scale(${scale})`;
+    if (scale <= 1) {
+      lbImg.style.width = '';
+      lbImg.style.height = '';
+      lbImg.style.maxWidth = '';
+      lbImg.style.maxHeight = '';
+      lbImg.style.transform = '';
+    } else {
+      if (!baseW || !baseH) captureBaseSize();
+      lbImg.style.maxWidth = 'none';
+      lbImg.style.maxHeight = 'none';
+      lbImg.style.width = `${baseW * scale}px`;
+      lbImg.style.height = `${baseH * scale}px`;
+      lbImg.style.transform = `translate(${panX}px, ${panY}px)`;
+    }
     lbImg.classList.toggle('is-zoomed', scale > 1);
     if (lbZoomLabel) lbZoomLabel.textContent = `${Math.round(scale * 100)}%`;
   }
@@ -137,6 +160,8 @@ function initLightbox() {
     scale = 1;
     panX = 0;
     panY = 0;
+    baseW = 0;
+    baseH = 0;
     isDragging = false;
     lbImg.classList.remove('is-dragging');
     applyTransform();
@@ -149,6 +174,7 @@ function initLightbox() {
       return;
     }
 
+    if (!baseW || !baseH) captureBaseSize();
     const rect = lbImg.getBoundingClientRect();
     const imgCenterX = rect.left + rect.width / 2;
     const imgCenterY = rect.top + rect.height / 2;
