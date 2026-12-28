@@ -881,14 +881,17 @@ async function renderCaseStudy() {
     // ── Prototype ──
     const protoUrl = cs.type === 'detailed' ? (cs.detPrototypeUrl || cs.prototypeUrl) : cs.prototypeUrl;
     if (protoUrl) {
+      const protoSize = ['laptop', 'tablet', 'mobile'].includes(cs.prototypeSize) ? cs.prototypeSize : 'laptop';
+      const protoDeviceEl = document.getElementById('protoDevice');
+      protoDeviceEl.className = `proto-device proto-size-${protoSize}`;
       show('protoSectionLabel');
       show('protoWrap');
-      document.getElementById('protoDevice').innerHTML = `
+      protoDeviceEl.innerHTML = `
         <div class="proto-titlebar">
           <div class="proto-dot" style="background:#ff5f57"></div>
           <div class="proto-dot" style="background:#febc2e"></div>
           <div class="proto-dot" style="background:#28c840"></div>
-          <div class="proto-label">Figma Prototype</div>
+          <div class="proto-label">Figma Prototype · ${escapeHtml(protoSize)}</div>
         </div>
         <div class="proto-frame">
           <iframe src="${escapeHtml(protoUrl)}" allowfullscreen></iframe>

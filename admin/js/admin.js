@@ -779,6 +779,8 @@ function loadIntoForm(id) {
   document.getElementById('f-thinking').value   = cs.thinking || '';
   document.getElementById('f-myrole').value     = cs.myRole || '';
   document.getElementById('f-prototype').value  = cs.prototypeUrl || '';
+  const protoSizeEl = document.getElementById('f-prototype-size');
+  if (protoSizeEl) protoSizeEl.value = cs.prototypeSize || 'laptop';
   document.getElementById('f-designs').value    = cs.designsUrl || '';
   
   renderObjectArrayBuilder('builder-quick-screens', cs.screens || [], [
@@ -898,6 +900,7 @@ function onSave(e) {
     thinking:    document.getElementById('f-thinking').value.trim(),
     myRole:      document.getElementById('f-myrole').value.trim(),
     prototypeUrl:document.getElementById('f-prototype').value.trim(),
+    prototypeSize:(document.getElementById('f-prototype-size')?.value || 'laptop'),
     designsUrl:  document.getElementById('f-designs').value.trim(),
     screens:     screensParsed,
 
