@@ -1,6 +1,73 @@
 {
   "caseStudies": [
     {
+      "id": "cs-004",
+      "slug": "elitestate",
+      "type": "quick",
+      "title": "EliteState — Luxury Real Estate UI",
+      "subtitle": "Editorial Web UI & Interactive Prototype",
+      "tagline": "Refined living, framed with architectural clarity.",
+      "client": "Personal UI Project",
+      "role": "UI Designer",
+      "discipline": "UI · Web Design · Figma",
+      "year": "2026",
+      "status": "published",
+      "isLocked": false,
+      "order": 1,
+      "coverImage": "/assets/elitestate/cover-showcase.jpg",
+      "tags": [
+        "UI Design",
+        "Web Design",
+        "Figma",
+        "Real Estate"
+      ],
+      "tools": [
+        "Figma"
+      ],
+      "summary": "A luxury real estate web UI crafted around architectural hero typography, structured property discovery, and high-trust advisor & metrics cards.",
+      "brief": "Design an editorial-grade real estate web experience that elevates luxury property browsing beyond cluttered listing tables—balancing aspirational architecture with fast, structured property filtering.",
+      "thinking": "Paired a layered 'Define Your Legacy' hero composition and floating pill navigation with clean white card surfaces, structured search filters (type, price range, location, bedrooms), scannable residence cards, bar-chart credibility metrics, and advisor cards.",
+      "myRole": "Designed the complete end-to-end UI system in Figma—from visual direction, hero depth layering, and card hierarchy to responsive tablet/foldable presentations and the interactive prototype.",
+      "screens": [
+        {
+          "src": "/assets/elitestate/cover-showcase.jpg",
+          "caption": "EliteState UI — Multi-Section Showcase",
+          "wide": true
+        },
+        {
+          "src": "/assets/elitestate/hero-desktop.jpg",
+          "caption": "Hero Section — 'Define Your Legacy' Layered Composition",
+          "wide": false
+        },
+        {
+          "src": "/assets/elitestate/tablet-mockup.jpg",
+          "caption": "Tablet Presentation View",
+          "wide": false
+        },
+        {
+          "src": "/assets/elitestate/foldable-open.jpg",
+          "caption": "Foldable Display — Unfolded Layout",
+          "wide": false
+        },
+        {
+          "src": "/assets/elitestate/foldable-angled.jpg",
+          "caption": "Foldable Display — Perspective View",
+          "wide": false
+        },
+        {
+          "src": "/assets/elitestate/full-landing.jpg",
+          "caption": "Complete Landing Page Flow",
+          "wide": true
+        }
+      ],
+      "prototypeUrl": "https://www.figma.com/embed?embed_host=share&url=https%3A%2F%2Fwww.figma.com%2Fproto%2FpjiSqOL3ZipsneD7jMy7BW%2FEliteState%3Fnode-id%3D1-2%26t%3DSZ78Swc9tYdgXpTC-1",
+      "liveUrl": "",
+      "figmaUrl": "https://www.figma.com/proto/pjiSqOL3ZipsneD7jMy7BW/EliteState?node-id=1-2&t=SZ78Swc9tYdgXpTC-1",
+      "designsUrl": "",
+      "createdAt": "2026-12-28T00:00:00.000Z",
+      "updatedAt": "2026-12-28T00:00:00.000Z"
+    },
+    {
       "id": "cs-002",
       "slug": "amazon-fashion",
       "type": "quick",
@@ -13,7 +80,7 @@
       "year": "2024",
       "status": "published",
       "isLocked": true,
-      "order": 1,
+      "order": 2,
       "coverImage": "https://picsum.photos/seed/amazon1/600/400",
       "tags": [
         "UX Design",
@@ -64,7 +131,7 @@
       "year": "2025",
       "status": "published",
       "isLocked": true,
-      "order": 2,
+      "order": 3,
       "coverImage": "https://picsum.photos/seed/swiggy-cover/600/400",
       "tags": [
         "UX Design",
