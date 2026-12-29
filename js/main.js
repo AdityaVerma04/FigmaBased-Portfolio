@@ -284,8 +284,9 @@ function getWorkScrollProgress() {
   const sec = document.getElementById('work');
   if (!sec) return 0;
   const r = sec.getBoundingClientRect();
-  const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
-  return Math.max(0, Math.min(1, -r.top / denom));
+  const headH = sec.querySelector('.kb-head')?.offsetHeight || 0;
+  const denom = Math.max(1, sec.offsetHeight - headH - window.innerHeight);
+  return Math.max(0, Math.min(1, (-r.top - headH) / denom));
 }
 
 function bindKabirScroll() {
@@ -326,8 +327,9 @@ function setDeckActive(visiblePos) {
 
   if (window.innerWidth > 900 && visibleCards.length > 1) {
     const r = sec.getBoundingClientRect();
-    const secTop = window.scrollY + r.top;
-    const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
+    const headH = sec.querySelector('.kb-head')?.offsetHeight || 0;
+    const secTop = window.scrollY + r.top + headH;
+    const denom = Math.max(1, sec.offsetHeight - headH - window.innerHeight);
     const targetScroll = secTop + (targetIdx / (visibleCards.length - 1)) * denom;
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   } else {

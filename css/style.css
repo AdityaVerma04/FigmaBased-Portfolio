@@ -2275,22 +2275,19 @@ p {
 }
 
 .kb-head {
-  position: absolute;
-  top: calc(var(--topbar-h, 52px) + 18px);
-  left: 32px;
-  right: auto;
+  position: relative;
+  padding: 88px 32px 24px;
   z-index: 40;
   text-align: left;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  max-width: min(560px, 56%);
+  max-width: 720px;
 }
 
 body.fullscreen .kb-head {
-  top: calc(var(--topbar-h, 52px) + 24px);
-  left: var(--section-px, 64px);
-  max-width: 620px;
+  padding: 96px var(--section-px, 64px) 28px;
+  max-width: 820px;
 }
 
 .kb-head .frame-tag {
@@ -2328,18 +2325,18 @@ body.fullscreen .kb-head {
 .kb-deck {
   position: absolute;
   left: 32px;
-  top: calc(50% + 84px);
+  top: 52%;
   transform: translateY(-50%);
   width: clamp(290px, 38%, 430px);
-  height: clamp(320px, 47vh, 410px);
+  height: clamp(350px, 54vh, 460px);
   z-index: 15;
 }
 
 body.fullscreen .kb-deck {
   left: var(--section-px, 64px);
-  top: calc(50% + 80px);
+  top: 52%;
   width: clamp(340px, 38vw, 500px);
-  height: clamp(350px, 50vh, 460px);
+  height: clamp(380px, 58vh, 520px);
 }
 
 .work-kabir-showcase .case-card {
@@ -2668,6 +2665,7 @@ body.fullscreen .kb-counter {
 
   .kb-head {
     position: static;
+    padding: 0;
     text-align: left;
     align-items: flex-start;
     max-width: none;
