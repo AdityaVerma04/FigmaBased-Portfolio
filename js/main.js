@@ -765,6 +765,7 @@ function initFullscreen() {
 function initFullscreenNavbar() {
   const island = document.getElementById('fsNavbarIsland');
   const rail = document.getElementById('fsIslandRail');
+  const glide = document.getElementById('fsIslandGlide');
   const ringFill = document.getElementById('fsRingFill');
   const bcNum = document.getElementById('fsBcNum');
   const bcLabel = document.getElementById('fsBcLabel');
@@ -779,6 +780,12 @@ function initFullscreenNavbar() {
   if (!refList.length) return;
 
   const CIRC = 47.12;
+
+  function moveGlide(activeLink) {
+    if (!glide || !activeLink) return;
+    glide.style.width = `${activeLink.offsetWidth}px`;
+    glide.style.transform = `translateX(${activeLink.offsetLeft}px)`;
+  }
 
   function updateNavs() {
     if (!document.body.classList.contains('fullscreen')) return;
@@ -805,6 +812,7 @@ function initFullscreenNavbar() {
 
     const current = islandLinks[activeIdx];
     if (current) {
+      moveGlide(current);
       if (bcNum) bcNum.textContent = current.dataset.num || '01';
       if (bcLabel) bcLabel.textContent = current.dataset.label || 'Home';
     }
@@ -815,10 +823,18 @@ function initFullscreenNavbar() {
       islandLinks.forEach((l, idx) => l.classList.toggle('is-active', idx === i));
       islandDots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
       rulerNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === i));
+      moveGlide(a);
       if (bcNum) bcNum.textContent = a.dataset.num || '01';
       if (bcLabel) bcLabel.textContent = a.dataset.label || 'Home';
     });
   });
+
+  if (island) {
+    island.addEventListener('mouseenter', () => {
+      const cur = islandLinks.find(l => l.classList.contains('is-active')) || islandLinks[0];
+      moveGlide(cur);
+    });
+  }
 
   rulerNodes.forEach((n, i) => {
     n.addEventListener('click', () => {
@@ -828,6 +844,11 @@ function initFullscreenNavbar() {
     });
   });
 
+  requestAnimationFrame(() => moveGlide(islandLinks[0]));
+  window.addEventListener('resize', () => {
+    const cur = islandLinks.find(l => l.classList.contains('is-active')) || islandLinks[0];
+    moveGlide(cur);
+  }, { passive: true });
   window.addEventListener('scroll', updateNavs, { passive: true });
   updateNavs();
 }
