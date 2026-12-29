@@ -1157,7 +1157,7 @@ body.fullscreen .hero-name {
   body.fullscreen .notch-wing {
     flex: 1;
     height: var(--topbar-h);
-    background: rgba(16, 15, 22, 0.96);
+    background: #121118;
     border-bottom: 1px solid rgba(255, 255, 255, 0.11);
   }
 
@@ -1166,10 +1166,11 @@ body.fullscreen .hero-name {
     height: 62px;
     flex-shrink: 0;
     display: block;
+    margin: 0 -0.5px;
   }
 
   body.fullscreen .notch-ear-fill {
-    fill: rgba(16, 15, 22, 0.96);
+    fill: #121118;
   }
 
   body.fullscreen .notch-ear-stroke {
@@ -1184,11 +1185,10 @@ body.fullscreen .hero-name {
     width: var(--notch-w);
     height: 62px;
     flex-shrink: 0;
-    background: rgba(16, 15, 22, 0.96);
+    background: #121118;
     border-bottom: 1px solid rgba(255, 255, 255, 0.11);
     transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.36s ease,
-                box-shadow 0.36s ease;
+                border-color 0.36s ease;
   }
 
   body.fullscreen .notch-cradle::after {
@@ -1206,7 +1206,6 @@ body.fullscreen .hero-name {
 
   body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-cradle {
     border-bottom-color: rgba(140, 111, 255, 0.35);
-    box-shadow: 0 10px 30px -10px rgba(140, 111, 255, 0.28);
   }
 
   body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-cradle::after {
