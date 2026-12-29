@@ -279,26 +279,6 @@
     <span class="cursor__label"></span>
   </div>
 
-  <!-- ============ FULLSCREEN FLOATING NAVBAR ============ -->
-  <nav class="fs-navbar" id="fsNavbar" aria-label="Primary navigation">
-    <div class="fs-nav-links" id="fsNavLinks">
-      <span class="fs-nav-pill" id="fsNavPill" aria-hidden="true"></span>
-      <a href="#hero" data-sec="hero" class="is-active">Home</a>
-      <a href="#about" data-sec="about">About</a>
-      <a href="#work" data-sec="work">Work</a>
-      <a href="#toolkit" data-sec="toolkit">Toolkit</a>
-      <a href="#experience" data-sec="experience">Experience</a>
-    </div>
-
-    <div class="fs-nav-actions">
-      <button type="button" class="fs-nav-mode" id="fsNavZoomOut" title="Zoom out to Figma workspace (F)">
-        <span class="fs-mode-dot" aria-hidden="true"></span>
-        <span>Figma UI</span>
-      </button>
-      <a class="fs-nav-cta" href="#contact">Let’s talk ↗</a>
-    </div>
-  </nav>
-
   <!-- Tool canvas overlay (Frame, Rect, Pen drawing) -->
   <canvas id="toolCanvas" aria-hidden="true"></canvas>
 
@@ -409,6 +389,20 @@
       </div>
       <div class="file-tab" aria-label="Current file">Aditya Verma <span class="ext">.fig</span></div>
     </div>
+
+    <!-- Fullscreen-only centered pill navigation integrated into topbar -->
+    <nav class="fs-navbar" id="fsNavbar" aria-label="Primary navigation">
+      <div class="fs-nav-links" id="fsNavLinks">
+        <span class="fs-nav-pill" id="fsNavPill" aria-hidden="true"></span>
+        <a href="#hero" data-sec="hero" class="is-active">Home</a>
+        <a href="#about" data-sec="about">About</a>
+        <a href="#work" data-sec="work">Work</a>
+        <a href="#toolkit" data-sec="toolkit">Toolkit</a>
+        <a href="#experience" data-sec="experience">Experience</a>
+        <a href="#contact" data-sec="contact">Contact</a>
+      </div>
+    </nav>
+
     <div class="topbar-right">
       <div class="status-pill" role="status" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>Available for work
