@@ -53,8 +53,12 @@ async function loadCaseStudies() {
       return;
     }
 
-    renderGrid(allStudies);
-    renderFilterBar(allStudies);
+    const showcaseLimit = Math.max(1, parseInt(data.showcaseLimit, 10) || 4);
+    const featuredStudies = allStudies.slice(0, showcaseLimit);
+    const otherStudies = allStudies.slice(showcaseLimit);
+
+    renderGrid(featuredStudies, otherStudies, showcaseLimit);
+    renderFilterBar(featuredStudies);
 
   } catch (e) {
     grid.innerHTML = `<div class="empty-state" role="alert">
@@ -83,7 +87,7 @@ function csTypeBadge(cs) {
 }
 
 /* OLD RENDER GRID (COMMENTED OUT)
-function renderGrid(studies) {
+function renderGrid(studies, otherStudies = [], startIndex = 4) {
   const grid = document.getElementById('workGrid');
   grid.innerHTML = studies.map((cs, i) => {
     const isLocked = !!cs.isLocked;
@@ -136,7 +140,7 @@ function renderGrid(studies) {
 */
 
 /* STICKY FOLDER RENDER GRID (COMMENTED OUT)
-function renderGrid(studies) {
+function renderGrid(studies, otherStudies = [], startIndex = 4) {
   const grid = document.getElementById('workGrid');
   const tabAligns = ['left', 'center', 'right'];
 
@@ -361,7 +365,7 @@ function setDeckActive(visiblePos) {
   }
 }
 
-function renderGrid(studies) {
+function renderGrid(studies, otherStudies = [], startIndex = 4) {
   const grid = document.getElementById('workGrid');
 
   const pickerHtml = studies.map((cs, i) => `
@@ -430,11 +434,22 @@ function renderGrid(studies) {
   `;
   }).join('');
 
+  const moreBtnHtml = otherStudies.length ? `
+    <button type="button" class="kb-more-btn" id="kbMoreBtn">
+      <span>Check out other projects</span>
+      <span class="kb-more-count">+${otherStudies.length}</span>
+      <span aria-hidden="true">↗</span>
+    </button>
+  ` : '';
+
   grid.innerHTML = `
     <div class="kb-deck">${cardsHtml}</div>
     <div class="kb-picker" role="tablist" aria-label="Select project">${pickerHtml}</div>
     <div class="kb-counter" id="kbCounter">01 / ${String(studies.length).padStart(2, '0')}</div>
+    ${moreBtnHtml}
   `;
+
+  initMoreProjectsModal(otherStudies, startIndex);
 
   grid.querySelectorAll('.kb-pick-item').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -450,6 +465,67 @@ function renderGrid(studies) {
   if (typeof window.initLockedProjects === 'function') {
     window.initLockedProjects();
   }
+}
+
+function initMoreProjectsModal(otherStudies, startIndex = 4) {
+  const btn = document.getElementById('kbMoreBtn');
+  const modal = document.getElementById('kbMoreModal');
+  const gridEl = document.getElementById('kbMoreGrid');
+  const closeBtn = document.getElementById('kbMoreClose');
+  const backdrop = document.getElementById('kbMoreBackdrop');
+  if (!btn || !modal || !gridEl) return;
+
+  gridEl.innerHTML = otherStudies.map((cs, idx) => {
+    const isLocked = !!cs.isLocked;
+    const numLabel = String(startIndex + idx + 1).padStart(2, '0');
+    const metaLabel = [cs.discipline || cs.client, cs.year].filter(Boolean).join(' · ') || 'Project';
+    const actionLabel = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'View UI Showcase ↗' : 'Read case study ↗');
+    return `
+      <a class="kb-more-card ${isLocked ? 'is-locked' : ''}"
+         href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
+         ${isLocked ? 'data-locked="true"' : ''}
+         aria-label="${escapeHtml(cs.title)}">
+        <div class="kb-more-cover">
+          ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
+          <span class="kb-more-num">${numLabel}</span>
+        </div>
+        <div class="kb-more-body">
+          <div class="kb-more-meta">${escapeHtml(metaLabel)}</div>
+          <h4>${escapeHtml(cs.title)}</h4>
+          <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
+          <span class="kb-more-action">${actionLabel}</span>
+        </div>
+      </a>
+    `;
+  }).join('');
+
+  gridEl.onclick = (e) => {
+    const lockedCard = e.target.closest('.kb-more-card[data-locked="true"]');
+    if (!lockedCard) return;
+    e.preventDefault();
+    if (typeof window.showLockedToast === 'function') {
+      const title = lockedCard.getAttribute('aria-label') || 'This project';
+      window.showLockedToast(`"${title}" is locked. Soon to be uploaded!`);
+    }
+  };
+
+  const openModal = () => {
+    modal.classList.add('is-open');
+    modal.setAttribute('aria-hidden', 'false');
+  };
+  const closeModal = () => {
+    modal.classList.remove('is-open');
+    modal.setAttribute('aria-hidden', 'true');
+  };
+
+  btn.onclick = openModal;
+  if (closeBtn) closeBtn.onclick = closeModal;
+  if (backdrop) backdrop.onclick = closeModal;
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
+      closeModal();
+    }
+  });
 }
 
 // ── Filter bar ─────────────────────────────────────────────

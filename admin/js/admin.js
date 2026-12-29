@@ -257,6 +257,17 @@ async function init() {
   updatePreview();
   updateStats();
 
+  const limitSelect = document.getElementById('f-showcase-limit');
+  if (limitSelect) {
+    limitSelect.value = String(workingData.showcaseLimit || 4);
+    limitSelect.addEventListener('change', () => {
+      workingData.showcaseLimit = parseInt(limitSelect.value, 10) || 4;
+      saveDraft();
+      updatePreview();
+      updateStats();
+    });
+  }
+
   // Form events
   document.getElementById('csForm').addEventListener('submit', onSave);
   document.getElementById('deleteBtn').addEventListener('click', onDelete);
@@ -303,6 +314,7 @@ function updateStats() {
   el.innerHTML = `
     <div class="admin-stat-pill"><strong>${studies.length}</strong> total</div>
     <div class="admin-stat-pill"><strong>${published}</strong> published</div>
+    <div class="admin-stat-pill"><strong>${workingData.showcaseLimit || 4}</strong> in deck</div>
     ${locked ? `<div class="admin-stat-pill"><strong>${locked}</strong> 🔒 locked</div>` : ''}
     <div class="admin-stat-pill"><strong>${draft}</strong> draft</div>
     ${hidden ? `<div class="admin-stat-pill"><strong>${hidden}</strong> hidden</div>` : ''}
