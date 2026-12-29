@@ -1116,163 +1116,163 @@ body.fullscreen .hero-name {
   font-size: clamp(24px, calc(var(--hero-avail) / 6.1), 400px);
 }
 
-/* ── Concept 4: Expanding Dynamic-Island Scrubber (Fullscreen Only) ── */
-.fs-navbar.fs-island-nav {
+/* ── Concept 5: Figma Frame Ruler & Live Playhead Scrubber (Fullscreen Only) ── */
+.fs-navbar.fs-ruler-nav {
   position: absolute;
   left: 50%;
   top: 50%;
   transform: translate(-50%, -50%) translateY(-10px) scale(0.92);
   z-index: 50;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  height: 34px;
-  padding: 0 14px;
-  border-radius: 999px;
-  background: rgba(14, 13, 20, 0.92);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-  overflow: hidden;
   opacity: 0;
   filter: blur(6px);
   pointer-events: none;
-  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+  transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.3s ease,
-              padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease,
-              box-shadow 0.25s ease;
+              filter 0.32s ease;
 }
 
-body.fullscreen .fs-navbar.fs-island-nav {
+body.fullscreen .fs-navbar.fs-ruler-nav {
   opacity: 1;
   filter: blur(0);
   transform: translate(-50%, -50%) translateY(0) scale(1);
   pointer-events: auto;
 }
 
-.fs-navbar.fs-island-nav:hover {
-  padding: 0 6px;
-  border-color: rgba(140, 111, 255, 0.45);
-  box-shadow: 0 10px 32px -8px rgba(140, 111, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
-}
-
-.fs-island-summary {
-  display: inline-flex;
-  align-items: center;
-  gap: 8px;
-  font-family: var(--mono);
-  font-size: 11.5px;
-  white-space: nowrap;
-  max-width: 260px;
-  opacity: 1;
-  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
-}
-
-.fs-navbar.fs-island-nav:hover .fs-island-summary {
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-}
-
-.fs-island-ring {
-  width: 18px;
-  height: 18px;
-  transform: rotate(-90deg);
-  flex-shrink: 0;
-}
-
-.fs-ring-track {
-  fill: none;
-  stroke: rgba(255, 255, 255, 0.14);
-  stroke-width: 2.2;
-}
-
-.fs-ring-fill {
-  fill: none;
-  stroke: var(--accent-light);
-  stroke-width: 2.2;
-  stroke-linecap: round;
-  stroke-dasharray: 47.12;
-  stroke-dashoffset: 47.12;
-  transition: stroke-dashoffset 0.12s linear;
-}
-
-.fs-bc-num {
-  color: var(--accent-light);
-  font-weight: 600;
-}
-
-.fs-bc-sep {
-  color: var(--text-faint);
-}
-
-.fs-bc-label {
-  color: #ffffff;
-  font-weight: 500;
-}
-
-.fs-island-dots {
-  display: inline-flex;
+.fs-ruler-track {
+  position: relative;
+  display: flex;
   align-items: center;
   gap: 4px;
-  margin-left: 6px;
+  height: 34px;
+  padding: 0 10px;
+  border-radius: 10px;
+  background: rgba(14, 13, 20, 0.88);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  box-shadow: 0 8px 24px -8px rgba(0, 0, 0, 0.6), inset 0 1px 0 rgba(255, 255, 255, 0.06);
+  overflow: visible;
 }
 
-.fs-island-dots i {
-  display: block;
-  width: 4px;
-  height: 4px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.24);
-  transition: width 0.28s var(--ease-snap), background 0.22s;
+.fs-ruler-ticks {
+  position: absolute;
+  inset: 0 10px;
+  background-image: repeating-linear-gradient(
+    to right,
+    rgba(255, 255, 255, 0.12) 0 1px,
+    transparent 1px 8px
+  );
+  background-position: bottom;
+  background-size: 100% 5px;
+  background-repeat: repeat-x;
+  pointer-events: none;
+  opacity: 0.65;
 }
 
-.fs-island-dots i.is-active {
-  width: 14px;
+.fs-ruler-fill {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 0%;
+  background: linear-gradient(90deg, var(--accent) 0%, var(--accent-light) 100%);
+  border-radius: 0 2px 2px 999px;
+  pointer-events: none;
+  transition: width 0.1s linear;
+}
+
+.fs-ruler-head {
+  position: absolute;
+  left: 0%;
+  top: -3px;
+  bottom: -3px;
+  width: 2px;
   background: var(--accent-light);
+  box-shadow: 0 0 10px var(--accent);
+  border-radius: 2px;
+  pointer-events: none;
+  transition: left 0.1s linear;
 }
 
-.fs-island-rail {
+.fs-ruler-head::before {
+  content: '';
+  position: absolute;
+  top: -3px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ffffff;
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.fs-ruler-node {
+  position: relative;
+  z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 2px;
-  max-width: 0;
-  opacity: 0;
-  overflow: hidden;
-  transition: max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.05s;
-}
-
-.fs-navbar.fs-island-nav:hover .fs-island-rail {
-  max-width: 520px;
-  opacity: 1;
-}
-
-.fs-island-rail a {
-  padding: 5px 11px;
-  border-radius: 999px;
+  gap: 5px;
+  padding: 5px 10px;
+  border-radius: 6px;
   text-decoration: none;
   font-family: var(--mono);
   font-size: 11px;
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
-  transition: color 0.18s, background 0.18s;
+  transition: color 0.18s, background 0.18s, transform 0.2s var(--ease-snap);
 }
 
-.fs-island-rail a:hover {
+.fs-node-gem {
+  font-size: 9px;
+  color: var(--accent);
+  opacity: 0.65;
+  transition: opacity 0.18s, transform 0.2s;
+}
+
+.fs-ruler-node:hover {
   color: #ffffff;
-  background: rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.06);
+  transform: translateY(-1px);
 }
 
-.fs-island-rail a.is-active {
+.fs-ruler-node.is-active {
   color: #ffffff;
-  background: rgba(140, 111, 255, 0.24);
-  box-shadow: inset 0 0 0 1px rgba(140, 111, 255, 0.45);
+  background: rgba(140, 111, 255, 0.18);
 }
 
-@media (max-width: 1024px) {
-  .fs-navbar.fs-island-nav {
+.fs-ruler-node.is-active .fs-node-gem {
+  opacity: 1;
+  color: var(--accent-light);
+}
+
+/* Figma Frame Tooltip on Hover */
+.fs-ruler-node::after {
+  content: attr(data-title);
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-4px);
+  padding: 4px 9px;
+  border-radius: 6px;
+  background: #0e0d14;
+  border: 1px solid rgba(140, 111, 255, 0.4);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 10px;
+  white-space: nowrap;
+  opacity: 0;
+  pointer-events: none;
+  box-shadow: 0 10px 24px rgba(0, 0, 0, 0.6);
+  transition: opacity 0.18s, transform 0.18s;
+}
+
+.fs-ruler-node:hover::after {
+  opacity: 1;
+  transform: translateX(-50%) translateY(0);
+}
+
+@media (max-width: 1080px) {
+  .fs-navbar.fs-ruler-nav {
     display: none;
   }
 }

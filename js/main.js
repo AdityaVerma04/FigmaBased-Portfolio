@@ -763,57 +763,41 @@ function initFullscreen() {
 }
 
 function initFullscreenNavbar() {
-  const nav = document.getElementById('fsNavbar');
-  const rail = document.getElementById('fsIslandRail');
-  const ringFill = document.getElementById('fsRingFill');
-  const bcNum = document.getElementById('fsBcNum');
-  const bcLabel = document.getElementById('fsBcLabel');
-  if (!nav || !rail) return;
+  const track = document.getElementById('fsRulerTrack');
+  const fill = document.getElementById('fsRulerFill');
+  const head = document.getElementById('fsRulerHead');
+  if (!track) return;
 
-  const links = [...rail.querySelectorAll('a[data-sec]')];
-  const dots = [...nav.querySelectorAll('.fs-island-dots i')];
-  const CIRC = 47.12;
+  const nodes = [...track.querySelectorAll('.fs-ruler-node[data-sec]')];
 
-  function updateIsland() {
+  function updateRuler() {
     if (!document.body.classList.contains('fullscreen')) return;
 
-    // Live scroll progress ring
-    if (ringFill) {
-      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-      const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
-      ringFill.style.strokeDashoffset = String(CIRC * (1 - pct));
-    }
+    const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+    const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll)) * 100;
+    if (fill) fill.style.width = `${pct.toFixed(2)}%`;
+    if (head) head.style.left = `${pct.toFixed(2)}%`;
 
     let activeIdx = 0;
     const triggerY = window.innerHeight * 0.38;
-    links.forEach((a, i) => {
-      const sec = document.getElementById(a.dataset.sec);
+    nodes.forEach((n, i) => {
+      const sec = document.getElementById(n.dataset.sec);
       if (sec && sec.getBoundingClientRect().top <= triggerY) {
         activeIdx = i;
       }
     });
 
-    links.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx));
-    dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
-
-    const current = links[activeIdx];
-    if (current) {
-      if (bcNum) bcNum.textContent = current.dataset.num || '01';
-      if (bcLabel) bcLabel.textContent = current.dataset.label || 'Home';
-    }
+    nodes.forEach((n, i) => n.classList.toggle('is-active', i === activeIdx));
   }
 
-  links.forEach((a, i) => {
-    a.addEventListener('click', () => {
-      links.forEach((l, idx) => l.classList.toggle('is-active', idx === i));
-      dots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
-      if (bcNum) bcNum.textContent = a.dataset.num || '01';
-      if (bcLabel) bcLabel.textContent = a.dataset.label || 'Home';
+  nodes.forEach((n, i) => {
+    n.addEventListener('click', () => {
+      nodes.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
     });
   });
 
-  window.addEventListener('scroll', updateIsland, { passive: true });
-  updateIsland();
+  window.addEventListener('scroll', updateRuler, { passive: true });
+  updateRuler();
 }
 
 // ── Boot ─────────────────────────────────────────────────
