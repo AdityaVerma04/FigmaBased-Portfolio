@@ -232,19 +232,26 @@ function updateKabirWorkFrame(actFloat) {
   const ai = Math.max(0, Math.min(visibleCards.length - 1, Math.round(actFloat)));
   activeDeckIdx = ai;
   const mob = window.innerWidth <= 900;
-  const isc = Math.min(1, window.innerWidth / 1400);
+  const isc = Math.min(1, sec.clientWidth / 1200);
 
   // Exact Kabir WVDEF=4 card arc transform
   visibleCards.forEach((card, i) => {
     const d = i - actFloat;
     const ad = Math.abs(d);
-    const t = `translateY(${d * 100}%) rotate(${d * 2}deg) scale(${1 - Math.min(ad, 1.5) * 0.22})`;
-    const o = Math.max(0, Math.min(1, 1 - ad * (mob ? 1.2 : 0.7)));
-    const z = d < 0 ? 20 - Math.round(ad * 4) : 30 - Math.round(d * 4);
-    card.style.transform = t;
-    card.style.opacity = String(o);
-    card.style.zIndex = String(z);
-    card.style.pointerEvents = ad < 0.5 ? 'auto' : 'none';
+    if (mob) {
+      card.style.transform = '';
+      card.style.opacity = '';
+      card.style.zIndex = '';
+      card.style.pointerEvents = '';
+    } else {
+      const t = `translateY(${d * 100}%) rotate(${d * 2}deg) scale(${1 - Math.min(ad, 1.5) * 0.22})`;
+      const o = Math.max(0, Math.min(1, 1 - ad * 0.7));
+      const z = d < 0 ? 20 - Math.round(ad * 4) : 30 - Math.round(d * 4);
+      card.style.transform = t;
+      card.style.opacity = String(o);
+      card.style.zIndex = String(z);
+      card.style.pointerEvents = ad < 0.5 ? 'auto' : 'none';
+    }
     card.classList.toggle('is-active-mob', i === ai);
   });
 
@@ -302,6 +309,10 @@ function bindKabirScroll() {
   };
   window.addEventListener('scroll', onScroll, { passive: true });
   window.addEventListener('resize', onScroll, { passive: true });
+  const secEl = document.getElementById('work');
+  if (secEl && window.ResizeObserver) {
+    new ResizeObserver(onScroll).observe(secEl);
+  }
 }
 
 function setDeckActive(visiblePos) {
