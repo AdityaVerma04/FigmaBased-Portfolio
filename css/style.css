@@ -2946,18 +2946,12 @@ body.fullscreen .kb-deck {
 /* Card Bottom Content */
 .kb-card-body {
   flex: 0 0 auto;
-  padding: 18px 22px 22px;
-  display: flex;
-  flex-direction: column;
-  gap: 10px;
-  overflow: hidden;
-}
-
-.kb-card-bottom {
+  padding: 20px 22px 22px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
   gap: 16px;
+  overflow: hidden;
 }
 
 .kb-card-info {
@@ -2967,9 +2961,10 @@ body.fullscreen .kb-deck {
 
 .kb-card-meta {
   display: flex;
-  flex-wrap: wrap;
-  gap: 6px;
-  margin-bottom: 0;
+  flex-wrap: nowrap;
+  overflow: hidden;
+  gap: 5px;
+  margin-bottom: 10px;
 }
 
 .kb-card-meta span {
