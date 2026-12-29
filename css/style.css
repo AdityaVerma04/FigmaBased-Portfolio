@@ -2257,8 +2257,368 @@ p {
 */
 
 /* ------------------------------------------------------------------ */
-/*  11. CASE STUDIES — STICKY FOLDER STACK                             */
+/*  11. CASE STUDIES — KABIR-INSPIRED EDITORIAL SHOWCASE               */
 /* ------------------------------------------------------------------ */
+.work-grid.work-kabir-showcase {
+  display: grid;
+  grid-template-columns: 290px 1fr;
+  gap: 36px;
+  align-items: center;
+  min-height: 480px;
+}
+
+.kb-picker-col {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.kb-picker {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  position: relative;
+}
+
+.kb-pick-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 12px 14px;
+  border-radius: 14px;
+  background: rgba(255, 255, 255, 0.02);
+  border: 1px solid var(--panel-border);
+  color: var(--text-secondary);
+  font-family: var(--body);
+  font-size: 14px;
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: transform 0.3s var(--ease-out), background 0.22s, border-color 0.22s, color 0.22s, opacity 0.22s, filter 0.22s;
+  transform: translateX(calc(var(--dist, 0) * 14px)) scale(calc(1 - var(--dist, 0) * 0.03));
+  opacity: calc(1 - min(0.6, var(--dist, 0) * 0.18));
+  filter: blur(calc(max(0, var(--dist, 0) - 1.5) * 1.4px));
+}
+
+.kb-pick-item:hover {
+  color: var(--text-primary);
+  border-color: rgba(140, 111, 255, 0.35);
+}
+
+.kb-pick-item.is-active {
+  background: var(--panel);
+  border-color: rgba(140, 111, 255, 0.5);
+  color: var(--text-primary);
+  transform: translateX(0) scale(1);
+  opacity: 1;
+  filter: none;
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.5);
+}
+
+.kb-pick-ic {
+  width: 28px;
+  height: 28px;
+  border-radius: 8px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid var(--panel-border);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  flex-shrink: 0;
+}
+
+.kb-pick-item.is-active .kb-pick-ic {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.kb-pick-title {
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.kb-pick-cta {
+  font-family: var(--mono);
+  font-size: 10px;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: var(--accent-light);
+}
+
+.kb-deck-controls {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding-left: 4px;
+}
+
+.kb-counter {
+  font-family: var(--mono);
+  font-size: 12px;
+  color: var(--text-secondary);
+  letter-spacing: 0.08em;
+}
+
+.kb-nav-btns {
+  display: flex;
+  gap: 6px;
+}
+
+.kb-nav-btn {
+  width: 32px;
+  height: 32px;
+  border-radius: 8px;
+  border: 1px solid var(--panel-border);
+  background: var(--panel);
+  color: var(--text-primary);
+  font-family: var(--mono);
+  font-size: 13px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, transform 0.15s;
+}
+
+.kb-nav-btn:hover:not(:disabled) {
+  border-color: var(--accent);
+  background: var(--panel-hover);
+  transform: translateY(-1px);
+}
+
+.kb-nav-btn:disabled {
+  opacity: 0.35;
+  cursor: default;
+}
+
+.kb-deck {
+  position: relative;
+  display: grid;
+  perspective: 1400px;
+}
+
+.work-kabir-showcase .case-card {
+  grid-area: 1 / 1;
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  background: #0e0e13;
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  border-radius: 22px;
+  overflow: hidden;
+  text-decoration: none;
+  color: var(--text-primary);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 40px 72px -32px rgba(0, 0, 0, 0.72);
+  transition: transform 0.45s var(--ease-out), opacity 0.35s ease, border-color 0.25s, box-shadow 0.3s;
+  transform: translate3d(calc(var(--deck-offset, 0) * 26px), calc(abs(var(--deck-offset, 0)) * 12px), calc(abs(var(--deck-offset, 0)) * -40px)) scale(calc(1 - min(0.14, abs(var(--deck-offset, 0)) * 0.05)));
+  opacity: calc(1 - min(0.85, abs(var(--deck-offset, 0)) * 0.42));
+  z-index: calc(30 - abs(var(--deck-offset, 0)) * 4);
+  pointer-events: none;
+}
+
+.work-kabir-showcase .case-card.is-deck-active {
+  transform: translate3d(0, 0, 0) scale(1);
+  opacity: 1;
+  z-index: 30;
+  pointer-events: auto;
+}
+
+.work-kabir-showcase .case-card.is-filtered-out {
+  display: none;
+}
+
+.work-kabir-showcase .case-card.is-deck-active:hover {
+  border-color: rgba(140, 111, 255, 0.55);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.12), 0 42px 86px -26px rgba(140, 111, 255, 0.26);
+  transform: translateY(-4px);
+}
+
+.kb-card-tab {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 13px 22px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+  background: rgba(255, 255, 255, 0.02);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--text-secondary);
+}
+
+.kb-card-tab-left {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.kb-card-num {
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.kb-card-cover {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 9;
+  background: #14131a;
+  overflow: hidden;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.07);
+}
+
+.kb-card-cover img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.55s var(--ease-out);
+}
+
+.work-kabir-showcase .case-card.is-deck-active:hover .kb-card-cover img {
+  transform: scale(1.03);
+}
+
+.kb-card-res {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  background: rgba(14, 14, 19, 0.84);
+  backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 8px 12px;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 2px;
+  z-index: 3;
+}
+
+.kb-card-res b {
+  font-family: var(--display);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--text-primary);
+  line-height: 1.1;
+}
+
+.kb-card-res small {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--accent-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.kb-card-body {
+  padding: 22px 26px 24px;
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+}
+
+.kb-card-info {
+  flex: 1;
+  min-width: 0;
+}
+
+.kb-card-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 10px;
+}
+
+.kb-card-meta span {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.09);
+  padding: 3px 9px;
+  border-radius: 999px;
+}
+
+.kb-card-body h3 {
+  font-family: var(--display);
+  font-size: clamp(22px, 2.2vw, 28px);
+  font-weight: 600;
+  line-height: 1.2;
+  color: var(--text-primary);
+  margin: 0 0 8px;
+}
+
+.kb-card-body p {
+  font-size: 14px;
+  line-height: 1.55;
+  color: var(--text-secondary);
+  margin: 0;
+  max-width: 58ch;
+}
+
+.kb-card-go {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 10px 18px;
+  border-radius: 999px;
+  background: var(--accent);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  flex-shrink: 0;
+  transition: transform 0.2s var(--ease-snap), background 0.2s;
+}
+
+.work-kabir-showcase .case-card.is-deck-active:hover .kb-card-go {
+  transform: translateX(3px);
+  background: var(--accent-mid);
+}
+
+.work-kabir-showcase .case-card.is-locked .kb-card-go {
+  background: rgba(255, 180, 0, 0.14);
+  color: #ffca28;
+  border: 1px solid rgba(255, 180, 0, 0.35);
+}
+
+@media (max-width: 960px) {
+  .work-grid.work-kabir-showcase {
+    grid-template-columns: 1fr;
+    gap: 24px;
+    min-height: auto;
+  }
+
+  .kb-picker {
+    flex-direction: row;
+    overflow-x: auto;
+    padding-bottom: 4px;
+  }
+
+  .kb-pick-item {
+    transform: none;
+    opacity: 0.72;
+    filter: none;
+    flex-shrink: 0;
+  }
+
+  .kb-card-body {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 20px;
+    gap: 16px;
+  }
+}
+
+/* ------------------------------------------------------------------ */
+/*  11b. CASE STUDIES — STICKY FOLDER STACK (COMMENTED OUT)            */
+/* ------------------------------------------------------------------ */
+/*
 .work-grid.work-folder-stack {
   display: flex;
   flex-direction: column;
@@ -2688,6 +3048,7 @@ p {
   border-color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 22px 56px var(--folder-glow), 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
+*/
 
 .empty-state {
   grid-column: 1 / -1;
