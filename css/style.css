@@ -1116,56 +1116,86 @@ body.fullscreen .hero-name {
   font-size: clamp(24px, calc(var(--hero-avail) / 6.1), 400px);
 }
 
-/* ── Concept 3: Topbar Live Breadcrumb + Quick-Jump (Fullscreen Only) ── */
-.fs-navbar.fs-breadcrumb-nav {
+/* ── Concept 4: Expanding Dynamic-Island Scrubber (Fullscreen Only) ── */
+.fs-navbar.fs-island-nav {
   position: absolute;
   left: 50%;
   top: 50%;
-  transform: translate(-50%, -50%) translateY(-10px) scale(0.94);
+  transform: translate(-50%, -50%) translateY(-10px) scale(0.92);
   z-index: 50;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(14, 13, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
   opacity: 0;
   filter: blur(6px);
   pointer-events: none;
   transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.3s ease;
+              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.3s ease,
+              padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
 }
 
-body.fullscreen .fs-navbar.fs-breadcrumb-nav {
+body.fullscreen .fs-navbar.fs-island-nav {
   opacity: 1;
   filter: blur(0);
   transform: translate(-50%, -50%) translateY(0) scale(1);
   pointer-events: auto;
 }
 
-.fs-bc-btn {
+.fs-navbar.fs-island-nav:hover {
+  padding: 0 6px;
+  border-color: rgba(140, 111, 255, 0.45);
+  box-shadow: 0 10px 32px -8px rgba(140, 111, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.fs-island-summary {
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 6px 12px 6px 14px;
-  border-radius: 999px;
-  background: rgba(255, 255, 255, 0.05);
-  border: 1px solid rgba(255, 255, 255, 0.1);
-  color: var(--text-primary);
   font-family: var(--mono);
   font-size: 11.5px;
-  cursor: pointer;
-  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  white-space: nowrap;
+  max-width: 260px;
+  opacity: 1;
+  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
 }
 
-.fs-bc-btn:hover,
-.fs-bc-btn[aria-expanded="true"] {
-  background: rgba(140, 111, 255, 0.14);
-  border-color: rgba(140, 111, 255, 0.45);
-  box-shadow: 0 6px 20px rgba(140, 111, 255, 0.2);
+.fs-navbar.fs-island-nav:hover .fs-island-summary {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
 }
 
-.fs-bc-dot {
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-light);
-  box-shadow: 0 0 8px var(--accent);
+.fs-island-ring {
+  width: 18px;
+  height: 18px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.fs-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 2.2;
+}
+
+.fs-ring-fill {
+  fill: none;
+  stroke: var(--accent-light);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 47.12;
+  stroke-dashoffset: 47.12;
+  transition: stroke-dashoffset 0.12s linear;
 }
 
 .fs-bc-num {
@@ -1182,93 +1212,67 @@ body.fullscreen .fs-navbar.fs-breadcrumb-nav {
   font-weight: 500;
 }
 
-.fs-bc-kbd {
-  font-family: var(--mono);
-  font-size: 9.5px;
-  color: var(--text-secondary);
-  background: rgba(255, 255, 255, 0.06);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  border-radius: 4px;
-  padding: 1px 5px;
-  margin-left: 4px;
-}
-
-.fs-bc-caret {
-  font-size: 10px;
-  color: var(--text-secondary);
-  transition: transform 0.2s;
-}
-
-.fs-bc-btn[aria-expanded="true"] .fs-bc-caret {
-  transform: rotate(180deg);
-}
-
-.fs-jump-menu {
-  position: absolute;
-  top: calc(100% + 10px);
-  left: 50%;
-  transform: translateX(-50%) translateY(-8px) scale(0.96);
-  width: 260px;
-  padding: 6px;
-  border-radius: 14px;
-  background: rgba(18, 17, 24, 0.94);
-  backdrop-filter: blur(20px) saturate(160%);
-  -webkit-backdrop-filter: blur(20px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78);
-  display: flex;
-  flex-direction: column;
-  gap: 2px;
-  opacity: 0;
-  pointer-events: none;
-  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
-}
-
-.fs-jump-menu.is-open {
-  opacity: 1;
-  transform: translateX(-50%) translateY(0) scale(1);
-  pointer-events: auto;
-}
-
-.fs-jump-menu a {
-  display: flex;
+.fs-island-dots {
+  display: inline-flex;
   align-items: center;
-  gap: 10px;
-  padding: 8px 10px;
-  border-radius: 9px;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.fs-island-dots i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: width 0.28s var(--ease-snap), background 0.22s;
+}
+
+.fs-island-dots i.is-active {
+  width: 14px;
+  background: var(--accent-light);
+}
+
+.fs-island-rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.05s;
+}
+
+.fs-navbar.fs-island-nav:hover .fs-island-rail {
+  max-width: 520px;
+  opacity: 1;
+}
+
+.fs-island-rail a {
+  padding: 5px 11px;
+  border-radius: 999px;
   text-decoration: none;
-  font-family: var(--body);
-  font-size: 12.5px;
+  font-family: var(--mono);
+  font-size: 11px;
   font-weight: 500;
   color: var(--text-secondary);
-  transition: background 0.16s, color 0.16s;
+  white-space: nowrap;
+  transition: color 0.18s, background 0.18s;
 }
 
-.fs-jump-menu a:hover {
-  background: rgba(255, 255, 255, 0.06);
+.fs-island-rail a:hover {
   color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
 }
 
-.fs-jump-menu a.is-active {
-  background: rgba(140, 111, 255, 0.18);
+.fs-island-rail a.is-active {
   color: #ffffff;
+  background: rgba(140, 111, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(140, 111, 255, 0.45);
 }
 
-.fs-nav-num {
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--accent-light);
-}
-
-.fs-jump-sub {
-  margin-left: auto;
-  font-family: var(--mono);
-  font-size: 10px;
-  color: var(--text-faint);
-}
-
-@media (max-width: 960px) {
-  .fs-navbar.fs-breadcrumb-nav {
+@media (max-width: 1024px) {
+  .fs-navbar.fs-island-nav {
     display: none;
   }
 }

@@ -764,70 +764,56 @@ function initFullscreen() {
 
 function initFullscreenNavbar() {
   const nav = document.getElementById('fsNavbar');
-  const bcBtn = document.getElementById('fsBcBtn');
+  const rail = document.getElementById('fsIslandRail');
+  const ringFill = document.getElementById('fsRingFill');
   const bcNum = document.getElementById('fsBcNum');
   const bcLabel = document.getElementById('fsBcLabel');
-  const menu = document.getElementById('fsJumpMenu');
-  if (!nav || !bcBtn || !menu) return;
+  if (!nav || !rail) return;
 
-  const links = [...menu.querySelectorAll('a[data-sec]')];
+  const links = [...rail.querySelectorAll('a[data-sec]')];
+  const dots = [...nav.querySelectorAll('.fs-island-dots i')];
+  const CIRC = 47.12;
 
-  function setMenuOpen(open) {
-    menu.classList.toggle('is-open', open);
-    bcBtn.setAttribute('aria-expanded', String(open));
-  }
+  function updateIsland() {
+    if (!document.body.classList.contains('fullscreen')) return;
 
-  function updateActiveByScroll() {
-    if (!document.body.classList.contains('fullscreen')) {
-      setMenuOpen(false);
-      return;
+    // Live scroll progress ring
+    if (ringFill) {
+      const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+      ringFill.style.strokeDashoffset = String(CIRC * (1 - pct));
     }
-    let current = links[0];
+
+    let activeIdx = 0;
     const triggerY = window.innerHeight * 0.38;
-    links.forEach(a => {
+    links.forEach((a, i) => {
       const sec = document.getElementById(a.dataset.sec);
       if (sec && sec.getBoundingClientRect().top <= triggerY) {
-        current = a;
+        activeIdx = i;
       }
     });
-    links.forEach(a => a.classList.toggle('is-active', a === current));
+
+    links.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx));
+    dots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+
+    const current = links[activeIdx];
     if (current) {
       if (bcNum) bcNum.textContent = current.dataset.num || '01';
       if (bcLabel) bcLabel.textContent = current.dataset.label || 'Home';
     }
   }
 
-  bcBtn.addEventListener('click', (e) => {
-    e.stopPropagation();
-    setMenuOpen(!menu.classList.contains('is-open'));
-  });
-
-  links.forEach(a => {
+  links.forEach((a, i) => {
     a.addEventListener('click', () => {
-      links.forEach(l => l.classList.toggle('is-active', l === a));
+      links.forEach((l, idx) => l.classList.toggle('is-active', idx === i));
+      dots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
       if (bcNum) bcNum.textContent = a.dataset.num || '01';
       if (bcLabel) bcLabel.textContent = a.dataset.label || 'Home';
-      setMenuOpen(false);
     });
   });
 
-  document.addEventListener('click', (e) => {
-    if (!nav.contains(e.target)) setMenuOpen(false);
-  });
-
-  document.addEventListener('keydown', (e) => {
-    if (!document.body.classList.contains('fullscreen')) return;
-    const tag = document.activeElement.tagName.toLowerCase();
-    if (tag === 'input' || tag === 'textarea' || document.activeElement.isContentEditable) return;
-    if (e.key === 'k' || e.key === 'K') {
-      e.preventDefault();
-      setMenuOpen(!menu.classList.contains('is-open'));
-    } else if (e.key === 'Escape') {
-      setMenuOpen(false);
-    }
-  });
-
-  window.addEventListener('scroll', updateActiveByScroll, { passive: true });
+  window.addEventListener('scroll', updateIsland, { passive: true });
+  updateIsland();
 }
 
 // ── Boot ─────────────────────────────────────────────────
