@@ -4488,8 +4488,19 @@ body.fullscreen .tk-stk {
   }
 
   .tk-cyl-strip:first-child {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 100%;
+    border-radius: 20px;
     transform: none !important;
-    clip-path: none !important;
+  }
+
+  .tk-cyl-face {
+    left: 0 !important;
+    width: 100%;
+    height: 100%;
   }
 }
 .tools-grid {
