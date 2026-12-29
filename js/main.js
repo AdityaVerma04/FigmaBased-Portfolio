@@ -486,29 +486,36 @@ function initProjectsArchive(studies) {
 
   if (!btn || !archive || !cardsEl) return;
 
-  const tagCounts = new Map();
-  studies.forEach(cs => (cs.tags || []).forEach(t => {
-    tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
-  }));
+  const categories = [
+    { id: 'all', label: 'All', match: () => true },
+    { id: 'ui', label: 'UI', match: cs => cs.type === 'ui' || /ui\b/i.test([...(cs.tags || []), cs.discipline || ''].join(' ')) },
+    { id: 'web', label: 'Web', match: cs => /web/i.test([...(cs.tags || []), cs.discipline || ''].join(' ')) },
+    { id: 'app', label: 'App', match: cs => /mobile|app/i.test([...(cs.tags || []), cs.discipline || ''].join(' ')) || cs.prototypeSize === 'mobile' },
+    { id: 'adaptive', label: 'Adaptive', match: cs => cs.prototypeSize === 'tablet' || /web \+ app|adaptive|responsive/i.test([...(cs.tags || []), cs.discipline || ''].join(' ')) || (cs.screens && cs.screens.some(s => /tablet|foldable/i.test(s.caption || ''))) },
+    { id: 'ux', label: 'UX', match: cs => /ux\b/i.test([...(cs.tags || []), cs.discipline || ''].join(' ')) },
+    { id: 'cases', label: 'Case Studies', match: cs => ['quick', 'detailed', 'long'].includes(cs.type) },
+    { id: 'systems', label: 'Systems', match: cs => /design system/i.test([...(cs.tags || []), cs.discipline || ''].join(' ')) }
+  ];
+
+  const activeCategories = categories
+    .map(cat => ({ ...cat, count: studies.filter(cat.match).length }))
+    .filter(cat => cat.id === 'all' || cat.count > 0);
 
   if (filterBar) {
-    filterBar.innerHTML = [
-      `<button type="button" class="saher-filter-btn" data-saher-tag="all" aria-pressed="true">All<span class="n">${studies.length}</span></button>`,
-      ...[...tagCounts.entries()].slice(0, 6).map(([tag, count]) =>
-        `<button type="button" class="saher-filter-btn" data-saher-tag="${escapeHtml(tag)}" aria-pressed="false">${escapeHtml(tag)}<span class="n">${count}</span></button>`
-      )
-    ].join('');
+    filterBar.innerHTML = activeCategories.map((cat, idx) =>
+      `<button type="button" class="saher-filter-btn" data-saher-cat="${cat.id}" aria-pressed="${idx === 0 ? 'true' : 'false'}">${escapeHtml(cat.label)}<span class="n">${cat.count}</span></button>`
+    ).join('');
 
     filterBar.onclick = (e) => {
-      const fBtn = e.target.closest('[data-saher-tag]');
+      const fBtn = e.target.closest('[data-saher-cat]');
       if (!fBtn) return;
-      const tag = fBtn.dataset.saherTag;
+      const cat = activeCategories.find(c => c.id === fBtn.dataset.saherCat) || activeCategories[0];
       filterBar.querySelectorAll('.saher-filter-btn').forEach(b => {
         b.setAttribute('aria-pressed', b === fBtn ? 'true' : 'false');
       });
-      cardsEl.querySelectorAll('.saher-card').forEach(card => {
-        const cardTags = (card.dataset.tags || '').split(',');
-        const show = tag === 'all' || cardTags.includes(tag);
+      cardsEl.querySelectorAll('.saher-card').forEach((card, idx) => {
+        const cs = studies[idx];
+        const show = cs ? cat.match(cs) : true;
         card.classList.toggle('is-hidden', !show);
       });
     };
