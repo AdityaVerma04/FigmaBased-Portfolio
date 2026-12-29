@@ -2329,13 +2329,13 @@ p {
   inset: 0;
   display: flex;
   flex-direction: column;
-  background: #3f3f44;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  border-radius: 0 22px 22px 22px;
+  background: #0e0e0e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  border-radius: 0 26px 26px 26px;
   overflow: visible;
   text-decoration: none;
   color: #ffffff;
-  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.18), 0 40px 70px -36px rgba(0, 0, 0, 0.65);
+  box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.08), 0 40px 70px -36px rgba(0, 0, 0, 0.72);
   will-change: transform, opacity;
   transform-origin: center center;
 }
@@ -2347,20 +2347,20 @@ p {
 /* Protruding Folder Tab at Top-Left */
 .kb-card-tab {
   position: absolute;
-  top: -32px;
+  top: -34px;
   left: -1px;
   display: inline-flex;
   align-items: center;
   gap: 9px;
-  height: 33px;
-  padding: 0 16px 0 12px;
-  background: #3f3f44;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+  height: 35px;
+  padding: 0 18px 0 16px;
+  background: #0e0e0e;
+  border: 1px solid rgba(255, 255, 255, 0.08);
   border-bottom: none;
-  border-radius: 13px 13px 0 0;
+  border-radius: 14px 14px 0 0;
   font-family: var(--mono);
   font-size: 11px;
-  color: rgba(255, 255, 255, 0.8);
+  color: rgba(255, 255, 255, 0.78);
 }
 
 .kb-card-tab-left {
@@ -2370,18 +2370,19 @@ p {
 }
 
 .kb-card-num {
-  color: rgba(255, 255, 255, 0.55);
+  color: rgba(255, 255, 255, 0.48);
   font-weight: 600;
 }
 
 /* Cover Window Inside Card */
 .kb-card-cover {
   position: relative;
-  margin: 12px 12px 0;
-  flex: 1;
+  margin: 14px 14px 0;
+  height: 54%;
+  flex: none;
   min-height: 0;
   background: #14131a;
-  border-radius: 14px;
+  border-radius: 18px;
   overflow: hidden;
 }
 
@@ -2397,46 +2398,49 @@ p {
   transform: scale(1.03);
 }
 
-/* White Floating Metric/Role Badge */
+/* Frosted White Floating Metric/Role Badge */
 .kb-card-res {
   position: absolute;
-  top: 10px;
-  right: 10px;
-  background: #ffffff;
+  top: 12px;
+  right: 12px;
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
   color: #111111;
-  border-radius: 11px;
-  padding: 8px 12px;
+  border-radius: 16px;
+  padding: 11px 16px;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-  box-shadow: 0 12px 26px -8px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 12px 28px -8px rgba(0, 0, 0, 0.35);
   z-index: 3;
 }
 
 .kb-card-res b {
   font-family: var(--display);
-  font-size: 14px;
+  font-size: 18px;
   font-weight: 700;
   color: #111111;
   line-height: 1.1;
+  letter-spacing: -0.02em;
 }
 
 .kb-card-res small {
   font-family: var(--body);
-  font-size: 10px;
+  font-size: 11px;
   color: #6b6b6b;
-  line-height: 1.2;
+  line-height: 1.25;
 }
 
 /* Card Bottom Content */
 .kb-card-body {
-  padding: 14px 18px 16px;
+  flex: 1;
+  padding: 18px 22px 20px;
   display: flex;
   align-items: flex-end;
   justify-content: space-between;
-  gap: 14px;
-  flex-shrink: 0;
+  gap: 16px;
 }
 
 .kb-card-info {
@@ -2448,34 +2452,35 @@ p {
   display: flex;
   flex-wrap: wrap;
   gap: 5px;
-  margin-bottom: 6px;
+  margin-bottom: 10px;
 }
 
 .kb-card-meta span {
   font-family: var(--mono);
-  font-size: 10px;
-  color: rgba(255, 255, 255, 0.72);
+  font-size: 10.5px;
+  color: rgba(255, 255, 255, 0.68);
 }
 
 .kb-card-meta span:not(:last-child)::after {
   content: ' ·';
   margin-left: 5px;
-  opacity: 0.5;
+  opacity: 0.45;
 }
 
 .kb-card-body h3 {
   font-family: var(--display);
-  font-size: clamp(18px, 1.7vw, 23px);
+  font-size: clamp(22px, 2.1vw, 28px);
   font-weight: 600;
-  line-height: 1.18;
+  line-height: 1.14;
+  letter-spacing: -0.02em;
   color: #ffffff;
-  margin: 0 0 4px;
+  margin: 0 0 8px;
 }
 
 .kb-card-body p {
-  font-size: 12.5px;
-  line-height: 1.45;
-  color: rgba(255, 255, 255, 0.78);
+  font-size: 13px;
+  line-height: 1.48;
+  color: rgba(255, 255, 255, 0.75);
   margin: 0;
   display: -webkit-box;
   -webkit-line-clamp: 2;
@@ -2488,12 +2493,12 @@ p {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  padding: 9px 16px;
+  padding: 12px 20px;
   border-radius: 999px;
   background: #ffffff;
   color: #111111;
   font-family: var(--body);
-  font-size: 11.5px;
+  font-size: 12px;
   font-weight: 600;
   white-space: nowrap;
   flex-shrink: 0;
@@ -2503,6 +2508,11 @@ p {
 .work-kabir-showcase .case-card:hover .kb-card-go {
   transform: translateX(3px);
   background: #f3f2f7;
+}
+
+.work-kabir-showcase .case-card.is-locked {
+  background: #0e0e0e;
+  border-color: rgba(255, 255, 255, 0.08);
 }
 
 /* Right: Curved Arc Project Picker (Kabir Exact) */
