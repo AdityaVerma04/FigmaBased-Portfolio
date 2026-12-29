@@ -310,6 +310,19 @@ function updateKabirWorkFrame(actFloat) {
   }
 }
 
+function syncWorkSectionHeight() {
+  const sec = document.getElementById('work');
+  const grid = document.getElementById('workGrid');
+  if (!sec || !grid) return;
+  if (window.innerWidth <= 900) {
+    sec.style.height = '';
+    return;
+  }
+  const visibleCount = grid.querySelectorAll('.case-card:not(.is-filtered-out)').length;
+  const vh = visibleCount <= 1 ? 100 : Math.min(460, 100 + (visibleCount - 1) * 75);
+  sec.style.height = `${vh}vh`;
+}
+
 function getWorkScrollProgress() {
   const sec = document.getElementById('work');
   if (!sec) return 0;
@@ -459,6 +472,7 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
   });
 
   bindKabirScroll();
+  syncWorkSectionHeight();
   updateKabirWorkFrame(0);
 
   if (typeof window.initLockedProjects === 'function') {
@@ -681,6 +695,7 @@ function filterCards(tag) {
     }
   });
 
+  syncWorkSectionHeight();
   setDeckActive(0);
 }
 
