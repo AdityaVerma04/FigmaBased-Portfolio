@@ -2814,18 +2814,18 @@ body.fullscreen .kb-head {
 .kb-deck {
   position: absolute;
   left: 32px;
-  top: 51%;
+  top: 50%;
   transform: translateY(-50%);
   width: clamp(310px, 38%, 450px);
-  height: clamp(390px, 56vh, 495px);
+  height: clamp(380px, 52vh, 480px);
   z-index: 15;
 }
 
 body.fullscreen .kb-deck {
   left: var(--section-px, 64px);
-  top: 51%;
+  top: 50%;
   width: clamp(360px, 38vw, 520px);
-  height: clamp(410px, 58vh, 530px);
+  height: clamp(390px, 54vh, 505px);
 }
 
 .work-kabir-showcase .case-card {
@@ -5548,7 +5548,7 @@ body.cursor-hover .cursor__label {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding-top: 336px;
+  padding-top: 368px;
 }
 
 .splash-card-hint {
@@ -5557,7 +5557,7 @@ body.cursor-hover .cursor__label {
   font-weight: 400;
   letter-spacing: 0.08em;
   color: rgba(255, 255, 255, 0.52);
-  margin: 0 0 28px;
+  margin: 0 0 22px;
   pointer-events: none;
 }
 

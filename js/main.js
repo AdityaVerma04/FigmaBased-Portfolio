@@ -297,7 +297,11 @@ function updateKabirWorkFrame(actFloat) {
       head.style.filter = vanish > 0 ? `blur(${(vanish * 14).toFixed(1)}px)` : 'none';
       head.style.transform = `translateY(${(-vanish * 48).toFixed(1)}px) scale(${(1 - vanish * 0.04).toFixed(3)})`;
       head.style.pointerEvents = vanish > 0.5 ? 'none' : 'auto';
-      if (deck) deck.style.transform = `translateY(calc(-50% + ${((1 - vanish) * 96).toFixed(1)}px))`;
+      const headBottom = head.offsetTop + head.offsetHeight;
+      const minDeckTop = headBottom + 48;
+      const centeredTop = deck ? (deck.offsetTop - deck.offsetHeight / 2) : 0;
+      const initialPush = Math.max(96, minDeckTop - centeredTop);
+      if (deck) deck.style.transform = `translateY(calc(-50% + ${((1 - vanish) * initialPush).toFixed(1)}px))`;
     }
   }
 }
