@@ -2814,18 +2814,18 @@ body.fullscreen .kb-head {
 .kb-deck {
   position: absolute;
   left: 32px;
-  top: 53%;
+  top: 51%;
   transform: translateY(-50%);
   width: clamp(310px, 38%, 450px);
-  height: clamp(400px, 60vh, 510px);
+  height: clamp(390px, 56vh, 495px);
   z-index: 15;
 }
 
 body.fullscreen .kb-deck {
   left: var(--section-px, 64px);
-  top: 53%;
+  top: 51%;
   width: clamp(360px, 38vw, 520px);
-  height: clamp(430px, 64vh, 560px);
+  height: clamp(410px, 58vh, 530px);
 }
 
 .work-kabir-showcase .case-card {
