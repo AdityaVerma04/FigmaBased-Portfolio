@@ -279,6 +279,19 @@
     <span class="cursor__label"></span>
   </div>
 
+  <!-- ============ FULLSCREEN BOTTOM FLOATING DOCK (CONCEPT 2) ============ -->
+  <nav class="fs-navbar" id="fsNavbar" aria-label="Primary navigation">
+    <div class="fs-nav-links" id="fsNavLinks">
+      <span class="fs-nav-pill" id="fsNavPill" aria-hidden="true"></span>
+      <a href="#hero" data-sec="hero" class="is-active"><span class="fs-nav-num">01</span>Home</a>
+      <a href="#about" data-sec="about"><span class="fs-nav-num">02</span>About</a>
+      <a href="#work" data-sec="work"><span class="fs-nav-num">03</span>Work</a>
+      <a href="#toolkit" data-sec="toolkit"><span class="fs-nav-num">04</span>Toolkit</a>
+      <a href="#experience" data-sec="experience"><span class="fs-nav-num">05</span>Exp</a>
+      <a href="#contact" data-sec="contact"><span class="fs-nav-num">06</span>Contact</a>
+    </div>
+  </nav>
+
   <!-- Tool canvas overlay (Frame, Rect, Pen drawing) -->
   <canvas id="toolCanvas" aria-hidden="true"></canvas>
 
@@ -389,20 +402,6 @@
       </div>
       <div class="file-tab" aria-label="Current file">Aditya Verma <span class="ext">.fig</span></div>
     </div>
-
-    <!-- Fullscreen-only centered pill navigation integrated into topbar -->
-    <nav class="fs-navbar" id="fsNavbar" aria-label="Primary navigation">
-      <div class="fs-nav-links" id="fsNavLinks">
-        <span class="fs-nav-pill" id="fsNavPill" aria-hidden="true"></span>
-        <a href="#hero" data-sec="hero" class="is-active">Home</a>
-        <a href="#about" data-sec="about">About</a>
-        <a href="#work" data-sec="work">Work</a>
-        <a href="#toolkit" data-sec="toolkit">Toolkit</a>
-        <a href="#experience" data-sec="experience">Experience</a>
-        <a href="#contact" data-sec="contact">Contact</a>
-      </div>
-    </nav>
-
     <div class="topbar-right">
       <div class="status-pill" role="status" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>Available for work
