@@ -220,43 +220,108 @@ function renderGrid(studies) {
 
 let activeDeckIdx = 0;
 
-function setDeckActive(visiblePos) {
+function updateKabirWorkFrame(actFloat) {
+  const sec = document.getElementById('work');
   const grid = document.getElementById('workGrid');
-  if (!grid) return;
+  if (!sec || !grid) return;
 
   const visibleCards = [...grid.querySelectorAll('.case-card:not(.is-filtered-out)')];
   const visiblePicks = [...grid.querySelectorAll('.kb-pick-item:not(.is-filtered-out)')];
   if (!visibleCards.length) return;
 
-  activeDeckIdx = ((visiblePos % visibleCards.length) + visibleCards.length) % visibleCards.length;
+  const ai = Math.max(0, Math.min(visibleCards.length - 1, Math.round(actFloat)));
+  activeDeckIdx = ai;
+  const mob = window.innerWidth <= 900;
+  const isc = Math.min(1, window.innerWidth / 1400);
 
+  // Exact Kabir WVDEF=4 card arc transform
   visibleCards.forEach((card, i) => {
-    const offset = i - activeDeckIdx;
-    card.classList.toggle('is-deck-active', i === activeDeckIdx);
-    card.style.setProperty('--d', String(offset));
-    card.style.setProperty('--ad', String(Math.abs(offset)));
+    const d = i - actFloat;
+    const ad = Math.abs(d);
+    const t = `translateY(${d * 100}%) rotate(${d * 2}deg) scale(${1 - Math.min(ad, 1.5) * 0.22})`;
+    const o = Math.max(0, Math.min(1, 1 - ad * (mob ? 1.2 : 0.7)));
+    const z = d < 0 ? 20 - Math.round(ad * 4) : 30 - Math.round(d * 4);
+    card.style.transform = t;
+    card.style.opacity = String(o);
+    card.style.zIndex = String(z);
+    card.style.pointerEvents = ad < 0.5 ? 'auto' : 'none';
+    card.classList.toggle('is-active-mob', i === ai);
   });
 
+  // Exact Kabir curved right-aligned picker
   visiblePicks.forEach((pick, i) => {
-    const dist = Math.abs(i - activeDeckIdx);
-    pick.classList.toggle('is-active', i === activeDeckIdx);
-    pick.style.setProperty('--dist', String(dist));
+    const d = i - actFloat;
+    const ad = Math.abs(d);
+    const tx = (ad * ad * 7 * isc) + (ad * 26 * isc);
+    const ty = (d * 62 * isc) - 24;
+    const sc = isc * (1 - ad * 0.03);
+    pick.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
+    pick.style.opacity = String(Math.max(0, Math.min(1, 1 - ad * 0.22)));
+    pick.style.filter = ad > 1.6 ? `blur(${(ad - 1.6) * 2.2}px)` : 'none';
+
+    const active = i === ai;
+    pick.classList.toggle('is-active', active);
     const ic = pick.querySelector('.kb-pick-ic');
-    if (ic) ic.textContent = i === activeDeckIdx ? '←' : (i < activeDeckIdx ? '✓' : '🔖');
+    if (ic) ic.textContent = active ? '←' : (i < ai ? '✓' : '🔖');
     const cta = pick.querySelector('.kb-pick-cta');
-    if (cta) cta.style.display = i === activeDeckIdx ? '' : 'none';
+    if (cta) cta.style.display = active ? '' : 'none';
   });
 
   const counter = document.getElementById('kbCounter');
   if (counter) {
-    counter.textContent = `${String(activeDeckIdx + 1).padStart(2, '0')} / ${String(visibleCards.length).padStart(2, '0')}`;
+    counter.textContent = `${String(ai + 1).padStart(2, '0')} / ${String(visibleCards.length).padStart(2, '0')}`;
   }
+}
 
-  const prevBtn = document.getElementById('kbPrevBtn');
-  const nextBtn = document.getElementById('kbNextBtn');
-  const single = visibleCards.length <= 1;
-  if (prevBtn) prevBtn.disabled = single;
-  if (nextBtn) nextBtn.disabled = single;
+function getWorkScrollProgress() {
+  const sec = document.getElementById('work');
+  if (!sec) return 0;
+  const r = sec.getBoundingClientRect();
+  const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
+  return Math.max(0, Math.min(1, -r.top / denom));
+}
+
+function bindKabirScroll() {
+  if (window.__kbScrollBound) return;
+  window.__kbScrollBound = true;
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      if (window.innerWidth <= 900) return;
+      const grid = document.getElementById('workGrid');
+      if (!grid) return;
+      const visibleCards = grid.querySelectorAll('.case-card:not(.is-filtered-out)');
+      if (!visibleCards.length) return;
+      const p = getWorkScrollProgress();
+      const actFloat = p * Math.max(0, visibleCards.length - 1);
+      updateKabirWorkFrame(actFloat);
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+}
+
+function setDeckActive(visiblePos) {
+  const sec = document.getElementById('work');
+  const grid = document.getElementById('workGrid');
+  if (!sec || !grid) return;
+
+  const visibleCards = [...grid.querySelectorAll('.case-card:not(.is-filtered-out)')];
+  if (!visibleCards.length) return;
+  const targetIdx = ((visiblePos % visibleCards.length) + visibleCards.length) % visibleCards.length;
+
+  if (window.innerWidth > 900 && visibleCards.length > 1) {
+    const r = sec.getBoundingClientRect();
+    const secTop = window.scrollY + r.top;
+    const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
+    const targetScroll = secTop + (targetIdx / (visibleCards.length - 1)) * denom;
+    window.scrollTo({ top: targetScroll, behavior: 'smooth' });
+  } else {
+    updateKabirWorkFrame(targetIdx);
+  }
 }
 
 function renderGrid(studies) {
@@ -266,11 +331,10 @@ function renderGrid(studies) {
     <button type="button"
             class="kb-pick-item ${i === 0 ? 'is-active' : ''}"
             data-deck-index="${i}"
-            data-tags="${escapeHtml((cs.tags || []).join(','))}"
-            style="--dist:${i}">
-      <span class="kb-pick-ic" aria-hidden="true">${i === 0 ? '→' : '·'}</span>
+            data-tags="${escapeHtml((cs.tags || []).join(','))}">
+      <span class="kb-pick-ic" aria-hidden="true">${i === 0 ? '←' : '🔖'}</span>
       <span class="kb-pick-title">${escapeHtml(cs.title)}</span>
-      <span class="kb-pick-cta" style="${i === 0 ? '' : 'display:none'}">${cs.isLocked ? 'Locked' : 'Open'}</span>
+      <span class="kb-pick-cta" style="${i === 0 ? '' : 'display:none'}">${cs.isLocked ? 'Locked' : 'Read case'}</span>
     </button>
   `).join('');
 
@@ -278,16 +342,15 @@ function renderGrid(studies) {
     const isLocked = !!cs.isLocked;
     const numLabel = String(i + 1).padStart(2, '0');
     const metaLabel = [cs.discipline || cs.client, cs.year].filter(Boolean).join(' · ') || 'Project';
-    const ctaLabel = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'View UI Showcase ↗' : 'Read Case Study ↗');
+    const ctaLabel = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'View UI Showcase ↗' : 'Read the case study ↗');
     const badgeTop = cs.role || cs.client || 'Design';
     const badgeSub = cs.year || 'Showcase';
 
     return `
-    <a class="case-card ${isLocked ? 'is-locked' : ''} ${i === 0 ? 'is-deck-active' : ''}"
+    <a class="case-card ${isLocked ? 'is-locked' : ''} ${i === 0 ? 'is-active-mob' : ''}"
        href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
        data-tags="${escapeHtml((cs.tags || []).join(','))}"
        data-deck-index="${i}"
-       style="--deck-offset:${i}; --abs-offset:${i}"
        ${isLocked ? 'data-locked="true" data-cursor="Locked"' : ''}
        role="listitem"
        aria-label="${escapeHtml(cs.title)}">
@@ -331,17 +394,9 @@ function renderGrid(studies) {
   }).join('');
 
   grid.innerHTML = `
-    <div class="kb-picker-col">
-      <div class="kb-picker" role="tablist" aria-label="Select project">${pickerHtml}</div>
-      <div class="kb-deck-controls">
-        <span class="kb-counter" id="kbCounter">01 / ${String(studies.length).padStart(2, '0')}</span>
-        <div class="kb-nav-btns">
-          <button type="button" class="kb-nav-btn" id="kbPrevBtn" aria-label="Previous project">←</button>
-          <button type="button" class="kb-nav-btn" id="kbNextBtn" aria-label="Next project">→</button>
-        </div>
-      </div>
-    </div>
     <div class="kb-deck">${cardsHtml}</div>
+    <div class="kb-picker" role="tablist" aria-label="Select project">${pickerHtml}</div>
+    <div class="kb-counter" id="kbCounter">01 / ${String(studies.length).padStart(2, '0')}</div>
   `;
 
   grid.querySelectorAll('.kb-pick-item').forEach(btn => {
@@ -352,12 +407,8 @@ function renderGrid(studies) {
     });
   });
 
-  const prevBtn = document.getElementById('kbPrevBtn');
-  const nextBtn = document.getElementById('kbNextBtn');
-  if (prevBtn) prevBtn.addEventListener('click', () => setDeckActive(activeDeckIdx - 1));
-  if (nextBtn) nextBtn.addEventListener('click', () => setDeckActive(activeDeckIdx + 1));
-
-  setDeckActive(0);
+  bindKabirScroll();
+  updateKabirWorkFrame(0);
 
   if (typeof window.initLockedProjects === 'function') {
     window.initLockedProjects();
