@@ -233,8 +233,8 @@ function setDeckActive(visiblePos) {
   visibleCards.forEach((card, i) => {
     const offset = i - activeDeckIdx;
     card.classList.toggle('is-deck-active', i === activeDeckIdx);
-    card.style.setProperty('--deck-offset', String(offset));
-    card.style.setProperty('--abs-offset', String(Math.abs(offset)));
+    card.style.setProperty('--d', String(offset));
+    card.style.setProperty('--ad', String(Math.abs(offset)));
   });
 
   visiblePicks.forEach((pick, i) => {
@@ -242,7 +242,7 @@ function setDeckActive(visiblePos) {
     pick.classList.toggle('is-active', i === activeDeckIdx);
     pick.style.setProperty('--dist', String(dist));
     const ic = pick.querySelector('.kb-pick-ic');
-    if (ic) ic.textContent = i === activeDeckIdx ? '→' : (i < activeDeckIdx ? '✓' : '·');
+    if (ic) ic.textContent = i === activeDeckIdx ? '←' : (i < activeDeckIdx ? '✓' : '🔖');
     const cta = pick.querySelector('.kb-pick-cta');
     if (cta) cta.style.display = i === activeDeckIdx ? '' : 'none';
   });
