@@ -436,9 +436,8 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
 
   const moreBtnHtml = otherStudies.length ? `
     <button type="button" class="kb-more-btn" id="kbMoreBtn">
-      <span>Check out other projects</span>
-      <span class="kb-more-count">+${otherStudies.length}</span>
-      <span aria-hidden="true">↗</span>
+      <span>Other projects (${String(otherStudies.length).padStart(2, '0')})</span>
+      <span class="kb-more-arrow" aria-hidden="true">↗</span>
     </button>
   ` : '';
 

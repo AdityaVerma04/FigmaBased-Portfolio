@@ -3142,49 +3142,46 @@ body.fullscreen .kb-counter {
   bottom: 28px;
 }
 
-/* Check Out Other Projects Button */
+/* Other Projects Editorial Mono Link */
 .kb-more-btn {
   position: absolute;
   right: 92px;
-  bottom: 20px;
+  bottom: 24px;
   z-index: 36;
   display: inline-flex;
   align-items: center;
   gap: 8px;
-  padding: 9px 16px;
-  border-radius: 999px;
-  background: rgba(18, 17, 26, 0.88);
-  border: 1px solid rgba(255, 255, 255, 0.14);
-  color: var(--text-primary);
-  font-family: var(--body);
-  font-size: 12.5px;
-  font-weight: 500;
+  padding: 4px 0;
+  border: none;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+  border-radius: 0;
+  background: transparent;
+  color: var(--text-secondary);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
   cursor: pointer;
-  backdrop-filter: blur(12px);
-  -webkit-backdrop-filter: blur(12px);
-  transition: transform 0.2s var(--ease-snap), border-color 0.2s, background 0.2s, box-shadow 0.2s;
+  transition: color 0.2s ease, border-color 0.2s ease;
 }
 
 body.fullscreen .kb-more-btn {
   right: 168px;
-  bottom: 24px;
+  bottom: 28px;
+}
+
+.kb-more-arrow {
+  display: inline-block;
+  transition: transform 0.22s var(--ease-out);
 }
 
 .kb-more-btn:hover {
-  transform: translateY(-2px);
-  border-color: rgba(140, 111, 255, 0.5);
-  background: rgba(26, 24, 38, 0.95);
-  box-shadow: 0 10px 26px -10px rgba(140, 111, 255, 0.45);
+  color: #ffffff;
+  border-bottom-color: #ffffff;
 }
 
-.kb-more-count {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  font-weight: 600;
-  color: var(--accent-light);
-  background: var(--accent-soft);
-  padding: 2px 7px;
-  border-radius: 999px;
+.kb-more-btn:hover .kb-more-arrow {
+  transform: translate(2px, -2px);
 }
 
 /* Other Projects Modal */
