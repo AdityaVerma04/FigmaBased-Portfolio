@@ -762,23 +762,26 @@ function initFullscreen() {
   initFullscreenNavbar(exit);
 }
 
-function initFullscreenNavbar(exitFullscreen) {
+function initFullscreenNavbar() {
   const nav = document.getElementById('fsNavbar');
-  const linksWrap = document.getElementById('fsNavLinks');
-  const pill = document.getElementById('fsNavPill');
-  const zoomOutBtn = document.getElementById('fsNavZoomOut');
-  if (!nav || !linksWrap || !pill) return;
+  const bcBtn = document.getElementById('fsBcBtn');
+  const bcNum = document.getElementById('fsBcNum');
+  const bcLabel = document.getElementById('fsBcLabel');
+  const menu = document.getElementById('fsJumpMenu');
+  if (!nav || !bcBtn || !menu) return;
 
-  const links = [...linksWrap.querySelectorAll('a[data-sec]')];
+  const links = [...menu.querySelectorAll('a[data-sec]')];
 
-  function movePill(activeLink) {
-    if (!activeLink) return;
-    pill.style.width = `${activeLink.offsetWidth}px`;
-    pill.style.transform = `translateX(${activeLink.offsetLeft - 3}px)`;
+  function setMenuOpen(open) {
+    menu.classList.toggle('is-open', open);
+    bcBtn.setAttribute('aria-expanded', String(open));
   }
 
   function updateActiveByScroll() {
-    if (!document.body.classList.contains('fullscreen')) return;
+    if (!document.body.classList.contains('fullscreen')) {
+      setMenuOpen(false);
+      return;
+    }
     let current = links[0];
     const triggerY = window.innerHeight * 0.38;
     links.forEach(a => {
@@ -788,25 +791,43 @@ function initFullscreenNavbar(exitFullscreen) {
       }
     });
     links.forEach(a => a.classList.toggle('is-active', a === current));
-    movePill(current);
+    if (current) {
+      if (bcNum) bcNum.textContent = current.dataset.num || '01';
+      if (bcLabel) bcLabel.textContent = current.dataset.label || 'Home';
+    }
   }
+
+  bcBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
+    setMenuOpen(!menu.classList.contains('is-open'));
+  });
 
   links.forEach(a => {
     a.addEventListener('click', () => {
       links.forEach(l => l.classList.toggle('is-active', l === a));
-      movePill(a);
+      if (bcNum) bcNum.textContent = a.dataset.num || '01';
+      if (bcLabel) bcLabel.textContent = a.dataset.label || 'Home';
+      setMenuOpen(false);
     });
   });
 
-  if (zoomOutBtn) {
-    zoomOutBtn.addEventListener('click', () => {
-      if (typeof exitFullscreen === 'function') exitFullscreen();
-    });
-  }
+  document.addEventListener('click', (e) => {
+    if (!nav.contains(e.target)) setMenuOpen(false);
+  });
 
-  requestAnimationFrame(() => movePill(links.find(a => a.classList.contains('is-active')) || links[0]));
+  document.addEventListener('keydown', (e) => {
+    if (!document.body.classList.contains('fullscreen')) return;
+    const tag = document.activeElement.tagName.toLowerCase();
+    if (tag === 'input' || tag === 'textarea' || document.activeElement.isContentEditable) return;
+    if (e.key === 'k' || e.key === 'K') {
+      e.preventDefault();
+      setMenuOpen(!menu.classList.contains('is-open'));
+    } else if (e.key === 'Escape') {
+      setMenuOpen(false);
+    }
+  });
+
   window.addEventListener('scroll', updateActiveByScroll, { passive: true });
-  window.addEventListener('resize', () => movePill(links.find(a => a.classList.contains('is-active')) || links[0]), { passive: true });
 }
 
 // ── Boot ─────────────────────────────────────────────────

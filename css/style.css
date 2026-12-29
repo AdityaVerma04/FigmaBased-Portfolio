@@ -1116,96 +1116,159 @@ body.fullscreen .hero-name {
   font-size: clamp(24px, calc(var(--hero-avail) / 6.1), 400px);
 }
 
-/* ── Concept 2: Bottom Floating Dock (Fullscreen Only) ────────────── */
-.fs-navbar {
-  position: fixed;
-  bottom: 20px;
+/* ── Concept 3: Topbar Live Breadcrumb + Quick-Jump (Fullscreen Only) ── */
+.fs-navbar.fs-breadcrumb-nav {
+  position: absolute;
   left: 50%;
-  transform: translateX(-50%) translateY(22px) scale(0.92);
-  z-index: 90;
-  display: flex;
-  align-items: center;
-  padding: 5px;
-  border-radius: 999px;
-  background: rgba(18, 17, 24, 0.82);
-  backdrop-filter: blur(18px) saturate(160%);
-  -webkit-backdrop-filter: blur(18px) saturate(160%);
-  border: 1px solid rgba(255, 255, 255, 0.12);
-  box-shadow: 0 24px 56px -14px rgba(0, 0, 0, 0.75), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  top: 50%;
+  transform: translate(-50%, -50%) translateY(-10px) scale(0.94);
+  z-index: 50;
   opacity: 0;
-  filter: blur(8px);
+  filter: blur(6px);
   pointer-events: none;
-  transition: opacity 0.36s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.4s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.34s ease;
+  transition: opacity 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              transform 0.36s cubic-bezier(0.22, 1, 0.36, 1),
+              filter 0.3s ease;
 }
 
-body.fullscreen .fs-navbar {
+body.fullscreen .fs-navbar.fs-breadcrumb-nav {
   opacity: 1;
   filter: blur(0);
+  transform: translate(-50%, -50%) translateY(0) scale(1);
+  pointer-events: auto;
+}
+
+.fs-bc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 6px 12px 6px 14px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.1);
+  color: var(--text-primary);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  cursor: pointer;
+  transition: border-color 0.2s, background 0.2s, box-shadow 0.2s;
+}
+
+.fs-bc-btn:hover,
+.fs-bc-btn[aria-expanded="true"] {
+  background: rgba(140, 111, 255, 0.14);
+  border-color: rgba(140, 111, 255, 0.45);
+  box-shadow: 0 6px 20px rgba(140, 111, 255, 0.2);
+}
+
+.fs-bc-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--accent-light);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.fs-bc-num {
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.fs-bc-sep {
+  color: var(--text-faint);
+}
+
+.fs-bc-label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.fs-bc-kbd {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  color: var(--text-secondary);
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  border-radius: 4px;
+  padding: 1px 5px;
+  margin-left: 4px;
+}
+
+.fs-bc-caret {
+  font-size: 10px;
+  color: var(--text-secondary);
+  transition: transform 0.2s;
+}
+
+.fs-bc-btn[aria-expanded="true"] .fs-bc-caret {
+  transform: rotate(180deg);
+}
+
+.fs-jump-menu {
+  position: absolute;
+  top: calc(100% + 10px);
+  left: 50%;
+  transform: translateX(-50%) translateY(-8px) scale(0.96);
+  width: 260px;
+  padding: 6px;
+  border-radius: 14px;
+  background: rgba(18, 17, 24, 0.94);
+  backdrop-filter: blur(20px) saturate(160%);
+  -webkit-backdrop-filter: blur(20px) saturate(160%);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 24px 60px -12px rgba(0, 0, 0, 0.78);
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s ease, transform 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.fs-jump-menu.is-open {
+  opacity: 1;
   transform: translateX(-50%) translateY(0) scale(1);
   pointer-events: auto;
 }
 
-.fs-nav-links {
-  position: relative;
+.fs-jump-menu a {
   display: flex;
   align-items: center;
-  gap: 2px;
-}
-
-.fs-nav-pill {
-  position: absolute;
-  top: 0;
-  left: 3px;
-  height: 100%;
-  border-radius: 999px;
-  background: rgba(140, 111, 255, 0.24);
-  border: 1px solid rgba(140, 111, 255, 0.5);
-  box-shadow: 0 4px 16px rgba(140, 111, 255, 0.28);
-  transition: transform 0.34s cubic-bezier(0.22, 1, 0.36, 1), width 0.34s cubic-bezier(0.22, 1, 0.36, 1);
-  pointer-events: none;
-  z-index: 0;
-}
-
-.fs-nav-links a {
-  position: relative;
-  z-index: 1;
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  padding: 8px 14px;
-  border-radius: 999px;
+  gap: 10px;
+  padding: 8px 10px;
+  border-radius: 9px;
   text-decoration: none;
-  font-family: var(--mono);
-  font-size: 11.5px;
+  font-family: var(--body);
+  font-size: 12.5px;
   font-weight: 500;
   color: var(--text-secondary);
-  white-space: nowrap;
-  transition: color 0.2s, transform 0.2s var(--ease-snap);
+  transition: background 0.16s, color 0.16s;
+}
+
+.fs-jump-menu a:hover {
+  background: rgba(255, 255, 255, 0.06);
+  color: #ffffff;
+}
+
+.fs-jump-menu a.is-active {
+  background: rgba(140, 111, 255, 0.18);
+  color: #ffffff;
 }
 
 .fs-nav-num {
-  font-size: 9.5px;
+  font-family: var(--mono);
+  font-size: 10px;
   color: var(--accent-light);
-  opacity: 0.7;
 }
 
-.fs-nav-links a:hover {
-  color: #ffffff;
-  transform: translateY(-2px);
+.fs-jump-sub {
+  margin-left: auto;
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--text-faint);
 }
 
-.fs-nav-links a.is-active {
-  color: #ffffff;
-}
-
-.fs-nav-links a.is-active .fs-nav-num {
-  opacity: 1;
-}
-
-@media (max-width: 860px) {
-  .fs-navbar {
+@media (max-width: 960px) {
+  .fs-navbar.fs-breadcrumb-nav {
     display: none;
   }
 }

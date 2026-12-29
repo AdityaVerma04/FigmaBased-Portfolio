@@ -279,19 +279,6 @@
     <span class="cursor__label"></span>
   </div>
 
-  <!-- ============ FULLSCREEN BOTTOM FLOATING DOCK (CONCEPT 2) ============ -->
-  <nav class="fs-navbar" id="fsNavbar" aria-label="Primary navigation">
-    <div class="fs-nav-links" id="fsNavLinks">
-      <span class="fs-nav-pill" id="fsNavPill" aria-hidden="true"></span>
-      <a href="#hero" data-sec="hero" class="is-active"><span class="fs-nav-num">01</span>Home</a>
-      <a href="#about" data-sec="about"><span class="fs-nav-num">02</span>About</a>
-      <a href="#work" data-sec="work"><span class="fs-nav-num">03</span>Work</a>
-      <a href="#toolkit" data-sec="toolkit"><span class="fs-nav-num">04</span>Toolkit</a>
-      <a href="#experience" data-sec="experience"><span class="fs-nav-num">05</span>Exp</a>
-      <a href="#contact" data-sec="contact"><span class="fs-nav-num">06</span>Contact</a>
-    </div>
-  </nav>
-
   <!-- Tool canvas overlay (Frame, Rect, Pen drawing) -->
   <canvas id="toolCanvas" aria-hidden="true"></canvas>
 
@@ -402,6 +389,28 @@
       </div>
       <div class="file-tab" aria-label="Current file">Aditya Verma <span class="ext">.fig</span></div>
     </div>
+
+    <!-- Concept 3: Topbar Live Breadcrumb + Quick-Jump (Fullscreen Only) -->
+    <nav class="fs-navbar fs-breadcrumb-nav" id="fsNavbar" aria-label="Quick section jump">
+      <button type="button" class="fs-bc-btn" id="fsBcBtn" aria-expanded="false" aria-controls="fsJumpMenu">
+        <span class="fs-bc-dot" aria-hidden="true"></span>
+        <span class="fs-bc-num" id="fsBcNum">01</span>
+        <span class="fs-bc-sep" aria-hidden="true">/</span>
+        <span class="fs-bc-label" id="fsBcLabel">Home</span>
+        <kbd class="fs-bc-kbd">K</kbd>
+        <span class="fs-bc-caret" aria-hidden="true">▾</span>
+      </button>
+
+      <div class="fs-jump-menu" id="fsJumpMenu" role="menu">
+        <a href="#hero" data-sec="hero" data-num="01" data-label="Home" class="is-active" role="menuitem"><span class="fs-nav-num">01</span><span>Home</span><span class="fs-jump-sub">Cover</span></a>
+        <a href="#about" data-sec="about" data-num="02" data-label="About" role="menuitem"><span class="fs-nav-num">02</span><span>About</span><span class="fs-jump-sub">Background</span></a>
+        <a href="#work" data-sec="work" data-num="03" data-label="Projects" role="menuitem"><span class="fs-nav-num">03</span><span>Work</span><span class="fs-jump-sub">Selected Projects</span></a>
+        <a href="#toolkit" data-sec="toolkit" data-num="04" data-label="Toolkit" role="menuitem"><span class="fs-nav-num">04</span><span>Toolkit</span><span class="fs-jump-sub">Tools &amp; Stack</span></a>
+        <a href="#experience" data-sec="experience" data-num="05" data-label="Experience" role="menuitem"><span class="fs-nav-num">05</span><span>Experience</span><span class="fs-jump-sub">Timeline</span></a>
+        <a href="#contact" data-sec="contact" data-num="06" data-label="Contact" role="menuitem"><span class="fs-nav-num">06</span><span>Contact</span><span class="fs-jump-sub">Get in touch</span></a>
+      </div>
+    </nav>
+
     <div class="topbar-right">
       <div class="status-pill" role="status" aria-live="polite">
         <span class="dot" aria-hidden="true"></span>Available for work
