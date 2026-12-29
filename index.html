@@ -716,46 +716,6 @@
       </div>
     </section>
 
-    <!-- Fullscreen All-Projects View (Saherkp-inspired Tactile Grid + Figma Backdrop) -->
-    <div class="projects-archive saher-archive" id="projectsArchive" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
-      <div class="saher-archive-scroll">
-        <div class="saher-archive-inner">
-          <div class="saher-nav-row">
-            <button type="button" class="arch-back-btn" id="archCloseBtn">
-              <span aria-hidden="true">←</span>
-              <span>Back to deck</span>
-            </button>
-            <button type="button" class="arch-esc-btn" id="archEscBtn" aria-label="Close all projects">ESC</button>
-          </div>
-
-          <header class="saher-head">
-            <h2 id="archiveTitle">Projects</h2>
-            <div class="saher-filters" id="archFilterBar" role="group" aria-label="Filter projects"></div>
-          </header>
-
-          <div class="saher-cards" id="saherCards" role="list"></div>
-        </div>
-      </div>
-
-      <!-- 2-Column Project Detail Modal -->
-      <div class="saher-detail-modal" id="saherDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="saherModalTitle">
-        <div class="saher-detail-backdrop" id="saherDetailBackdrop"></div>
-        <div class="saher-detail-in">
-          <div class="saher-detail-media" id="saherModalMedia"></div>
-          <div class="saher-detail-content">
-            <div class="saher-detail-top">
-              <h3 class="saher-detail-name" id="saherModalTitle"></h3>
-              <button type="button" class="saher-detail-close" id="saherModalClose">Close</button>
-            </div>
-            <p class="saher-detail-short" id="saherModalShort"></p>
-            <dl class="saher-detail-dl" id="saherModalDl"></dl>
-            <div class="saher-detail-tags" id="saherModalTags"></div>
-            <a class="saher-detail-link" id="saherModalLink" href="#">Open Full Showcase ↗</a>
-          </div>
-        </div>
-      </div>
-    </div>
-
     <!-- ─── 03 · TOOLKIT ─── -->
     <section class="section" id="toolkit" data-frame="Toolkit" data-size="1440 × 640" data-fill="#1A1924"
       data-radius="12" data-layout="Auto" data-opacity="100%" data-blur="0 px">
@@ -1103,6 +1063,46 @@
     </footer>
 
   </main><!-- end .workspace -->
+
+  <!-- Fullscreen All-Projects View (Saherkp-inspired Tactile Grid + Figma Backdrop) -->
+  <div class="projects-archive saher-archive" id="projectsArchive" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+    <div class="saher-archive-scroll">
+      <div class="saher-archive-inner">
+        <div class="saher-nav-row">
+          <button type="button" class="arch-back-btn" id="archCloseBtn">
+            <span aria-hidden="true">←</span>
+            <span>Back to deck</span>
+          </button>
+          <button type="button" class="arch-esc-btn" id="archEscBtn" aria-label="Close all projects">ESC</button>
+        </div>
+
+        <header class="saher-head">
+          <h2 id="archiveTitle">Projects</h2>
+          <div class="saher-filters" id="archFilterBar" role="group" aria-label="Filter projects"></div>
+        </header>
+
+        <div class="saher-cards" id="saherCards" role="list"></div>
+      </div>
+    </div>
+
+    <!-- 2-Column Project Detail Modal -->
+    <div class="saher-detail-modal" id="saherDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="saherModalTitle">
+      <div class="saher-detail-backdrop" id="saherDetailBackdrop"></div>
+      <div class="saher-detail-in">
+        <div class="saher-detail-media" id="saherModalMedia"></div>
+        <div class="saher-detail-content">
+          <div class="saher-detail-top">
+            <h3 class="saher-detail-name" id="saherModalTitle"></h3>
+            <button type="button" class="saher-detail-close" id="saherModalClose">Close</button>
+          </div>
+          <p class="saher-detail-short" id="saherModalShort"></p>
+          <dl class="saher-detail-dl" id="saherModalDl"></dl>
+          <div class="saher-detail-tags" id="saherModalTags"></div>
+          <a class="saher-detail-link" id="saherModalLink" href="#">Open Full Showcase ↗</a>
+        </div>
+      </div>
+    </div>
+  </div>
 
   <script src="tools/bg-canvas.js"></script>
   <script src="tools/figma-tools.js"></script>
