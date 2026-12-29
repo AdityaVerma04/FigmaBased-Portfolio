@@ -1116,40 +1116,118 @@ body.fullscreen .hero-name {
   font-size: clamp(24px, calc(var(--hero-avail) / 6.1), 400px);
 }
 
-/* ── Sculpted Curved-Notch Topbar (Fullscreen Only) ───────────────── */
+/* ── Sculpted Liquid-Notch Aperture Topbar (Fullscreen Only) ──────── */
+.topbar-notch-bg {
+  display: none;
+}
+
 @media (min-width: 768px) {
   body.fullscreen .topbar {
+    --notch-w: 236px;
     background: transparent;
     backdrop-filter: none;
     -webkit-backdrop-filter: none;
     border-bottom-color: transparent;
-    padding: 0;
-    pointer-events: none;
+    transition: background 0.25s ease;
+  }
+
+  body.fullscreen .topbar:has(.fs-island-nav:hover) {
+    --notch-w: 430px;
   }
 
   body.fullscreen .topbar-left,
   body.fullscreen .topbar-right {
-    height: var(--topbar-h);
-    background: rgba(20, 19, 26, 0.88);
-    backdrop-filter: blur(16px) saturate(150%);
-    -webkit-backdrop-filter: blur(16px) saturate(150%);
-    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
-    pointer-events: auto;
-    transition: border-radius 0.36s ease, padding 0.36s ease, background 0.3s ease;
+    position: relative;
+    z-index: 2;
+    height: 46px;
+    align-self: flex-start;
   }
 
-  body.fullscreen .topbar-left {
-    padding: 0 24px 0 18px;
-    border-right: 1px solid rgba(255, 255, 255, 0.09);
-    border-bottom-right-radius: 24px;
-    box-shadow: 8px 8px 28px -12px rgba(0, 0, 0, 0.55);
+  body.fullscreen .topbar-notch-bg {
+    position: absolute;
+    inset: 0;
+    height: 58px;
+    display: flex;
+    align-items: flex-start;
+    pointer-events: none;
+    z-index: 1;
+    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
   }
 
-  body.fullscreen .topbar-right {
-    padding: 0 18px 0 24px;
-    border-left: 1px solid rgba(255, 255, 255, 0.09);
-    border-bottom-left-radius: 24px;
-    box-shadow: -8px 8px 28px -12px rgba(0, 0, 0, 0.55);
+  body.fullscreen .notch-wing {
+    flex: 1;
+    height: 46px;
+    background: rgba(16, 15, 22, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+  }
+
+  body.fullscreen .notch-ear {
+    width: 44px;
+    height: 58px;
+    flex-shrink: 0;
+    display: block;
+  }
+
+  body.fullscreen .notch-ear-fill {
+    fill: rgba(16, 15, 22, 0.96);
+  }
+
+  body.fullscreen .notch-ear-stroke {
+    fill: none;
+    stroke: rgba(255, 255, 255, 0.11);
+    stroke-width: 1;
+    transition: stroke 0.36s ease;
+  }
+
+  body.fullscreen .notch-cradle {
+    position: relative;
+    width: var(--notch-w);
+    height: 58px;
+    flex-shrink: 0;
+    background: rgba(16, 15, 22, 0.96);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.11);
+    transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+                border-color 0.36s ease,
+                box-shadow 0.36s ease;
+  }
+
+  body.fullscreen .notch-cradle::after {
+    content: '';
+    position: absolute;
+    left: 14%;
+    right: 14%;
+    bottom: -1px;
+    height: 1.5px;
+    border-radius: 999px;
+    background: linear-gradient(90deg, transparent, rgba(140, 111, 255, 0.72), transparent);
+    opacity: 0.45;
+    transition: opacity 0.36s ease, left 0.48s cubic-bezier(0.22, 1, 0.36, 1), right 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+  }
+
+  body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-cradle {
+    border-bottom-color: rgba(140, 111, 255, 0.35);
+    box-shadow: 0 10px 30px -10px rgba(140, 111, 255, 0.28);
+  }
+
+  body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-cradle::after {
+    left: 6%;
+    right: 6%;
+    opacity: 1;
+  }
+
+  body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-ear-stroke {
+    stroke: rgba(140, 111, 255, 0.28);
+  }
+
+  body.fullscreen .fs-navbar.fs-island-nav,
+  body.fullscreen .fs-navbar.fs-ruler-nav {
+    top: calc(50% + 2px);
+  }
+}
+
+@media (min-width: 768px) and (max-width: 1024px) {
+  body.fullscreen .topbar {
+    --notch-w: 356px;
   }
 }
 
