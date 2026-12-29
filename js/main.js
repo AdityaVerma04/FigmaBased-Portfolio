@@ -2062,9 +2062,10 @@ function initToolkitCylinder() {
 
   const COUNT = TOOLS.length;
   const STEP_DEG = 360 / COUNT;
-  const RADIUS = 405;
+  const RADIUS = 430;
   const STRIPS = 6;
   const STRIP_W = 216 / STRIPS;
+  const STRIP_STEP_DEG = 4.8;
 
   ring.innerHTML = TOOLS.map((tool, i) => {
     const cardAngle = i * STEP_DEG;
@@ -2082,11 +2083,14 @@ function initToolkitCylinder() {
       </div>
     `;
     const stripsHtml = Array.from({ length: STRIPS }, (_, s) => {
-      const stripAngle = (s - 2.5) * 4.5;
+      const stripAngle = (s - 2.5) * STRIP_STEP_DEG;
       const left = Math.round(s * STRIP_W);
       const right = Math.round((STRIPS - 1 - s) * STRIP_W);
+      let clip = `inset(0px ${right}px 0px ${left}px)`;
+      if (s === 0) clip = `inset(0px ${right}px 0px 0px round 20px 0px 0px 20px)`;
+      else if (s === STRIPS - 1) clip = `inset(0px 0px 0px ${left}px round 0px 20px 20px 0px)`;
       return `
-        <div class="tk-cyl-strip" style="transform:rotateY(${stripAngle}deg) translateZ(${RADIUS}px);clip-path:inset(0px ${right}px 0px ${left}px round 20px);">
+        <div class="tk-cyl-strip" style="transform:rotateY(${stripAngle.toFixed(2)}deg) translateZ(${RADIUS}px);clip-path:${clip};">
           ${faceHtml}
         </div>
       `;
@@ -2136,7 +2140,7 @@ function initToolkitCylinder() {
         }
         const facing = Math.cos((rel * Math.PI) / 180);
         const bright = 0.28 + 0.72 * Math.max(0, (facing + 1) / 2);
-        el.style.filter = `brightness(${bright.toFixed(2)})`;
+        el.style.setProperty('--tk-bright', bright.toFixed(2));
       });
 
       const active = TOOLS[bestIdx];

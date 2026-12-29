@@ -4292,14 +4292,15 @@ body.fullscreen .tk-stk {
   width: 216px;
   height: 272px;
   transform-style: preserve-3d;
-  will-change: transform, filter;
+  will-change: transform;
 }
 
 .tk-cyl-strip {
   position: absolute;
   inset: 0;
   transform-style: preserve-3d;
-  backface-visibility: visible;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
   pointer-events: none;
 }
 
@@ -4314,6 +4315,7 @@ body.fullscreen .tk-stk {
   border: 1px solid rgba(255, 255, 255, 0.14);
   border-radius: 20px;
   color: #ffffff;
+  filter: brightness(var(--tk-bright, 1));
 }
 
 .tk-cyl-top {
