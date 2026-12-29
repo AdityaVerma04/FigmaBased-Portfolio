@@ -1139,31 +1139,31 @@ body.fullscreen .hero-name {
   body.fullscreen .topbar-right {
     position: relative;
     z-index: 2;
-    height: 46px;
+    height: var(--topbar-h);
     align-self: flex-start;
   }
 
   body.fullscreen .topbar-notch-bg {
     position: absolute;
     inset: 0;
-    height: 58px;
+    height: 62px;
     display: flex;
     align-items: flex-start;
     pointer-events: none;
     z-index: 1;
-    filter: drop-shadow(0 12px 28px rgba(0, 0, 0, 0.55));
+    filter: drop-shadow(0 4px 14px rgba(0, 0, 0, 0.35));
   }
 
   body.fullscreen .notch-wing {
     flex: 1;
-    height: 46px;
+    height: var(--topbar-h);
     background: rgba(16, 15, 22, 0.96);
     border-bottom: 1px solid rgba(255, 255, 255, 0.11);
   }
 
   body.fullscreen .notch-ear {
     width: 44px;
-    height: 58px;
+    height: 62px;
     flex-shrink: 0;
     display: block;
   }
@@ -1182,7 +1182,7 @@ body.fullscreen .hero-name {
   body.fullscreen .notch-cradle {
     position: relative;
     width: var(--notch-w);
-    height: 58px;
+    height: 62px;
     flex-shrink: 0;
     background: rgba(16, 15, 22, 0.96);
     border-bottom: 1px solid rgba(255, 255, 255, 0.11);
@@ -1221,7 +1221,7 @@ body.fullscreen .hero-name {
 
   body.fullscreen .fs-navbar.fs-island-nav,
   body.fullscreen .fs-navbar.fs-ruler-nav {
-    top: calc(50% + 2px);
+    top: calc(50% + 4px);
   }
 }
 
