@@ -231,8 +231,10 @@ function setDeckActive(visiblePos) {
   activeDeckIdx = ((visiblePos % visibleCards.length) + visibleCards.length) % visibleCards.length;
 
   visibleCards.forEach((card, i) => {
+    const offset = i - activeDeckIdx;
     card.classList.toggle('is-deck-active', i === activeDeckIdx);
-    card.style.setProperty('--deck-offset', String(i - activeDeckIdx));
+    card.style.setProperty('--deck-offset', String(offset));
+    card.style.setProperty('--abs-offset', String(Math.abs(offset)));
   });
 
   visiblePicks.forEach((pick, i) => {
@@ -285,7 +287,7 @@ function renderGrid(studies) {
        href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
        data-tags="${escapeHtml((cs.tags || []).join(','))}"
        data-deck-index="${i}"
-       style="--deck-offset:${i}"
+       style="--deck-offset:${i}; --abs-offset:${i}"
        ${isLocked ? 'data-locked="true" data-cursor="Locked"' : ''}
        role="listitem"
        aria-label="${escapeHtml(cs.title)}">
