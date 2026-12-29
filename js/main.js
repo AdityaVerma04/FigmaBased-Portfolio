@@ -232,7 +232,7 @@ function updateKabirWorkFrame(actFloat) {
   const ai = Math.max(0, Math.min(visibleCards.length - 1, Math.round(actFloat)));
   activeDeckIdx = ai;
   const mob = window.innerWidth <= 900;
-  const isc = Math.min(1, sec.clientWidth / 1200);
+  const isc = Math.min(1, sec.clientWidth / 1080);
 
   // Exact Kabir WVDEF=4 card arc transform
   visibleCards.forEach((card, i) => {
@@ -259,8 +259,8 @@ function updateKabirWorkFrame(actFloat) {
   visiblePicks.forEach((pick, i) => {
     const d = i - actFloat;
     const ad = Math.abs(d);
-    const tx = (ad * ad * 7 * isc) + (ad * 26 * isc);
-    const ty = (d * 62 * isc) - 24;
+    const tx = (ad * ad * 7 * isc) + (ad * 24 * isc);
+    const ty = (d * 70 * isc) - 26;
     const sc = isc * (1 - ad * 0.03);
     pick.style.transform = `translate(${tx}px, ${ty}px) scale(${sc})`;
     pick.style.opacity = String(Math.max(0, Math.min(1, 1 - ad * 0.22)));
@@ -754,6 +754,9 @@ function initFullscreen() {
       exit();
     }
   });
+
+  // Start in fullscreen presentation mode by default
+  enter();
 }
 
 // ── Boot ─────────────────────────────────────────────────

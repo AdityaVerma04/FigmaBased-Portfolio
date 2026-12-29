@@ -2549,16 +2549,16 @@ body.fullscreen .kb-deck {
 /* Right: Curved Arc Project Picker (Kabir Exact) */
 .kb-picker {
   position: absolute;
-  right: 88px;
-  top: 64%;
+  right: 92px;
+  top: 62%;
   width: 0;
   height: 0;
   z-index: 35;
 }
 
 body.fullscreen .kb-picker {
-  right: 170px;
-  top: 60%;
+  right: 168px;
+  top: 58%;
 }
 
 .kb-pick-item {
@@ -2568,14 +2568,14 @@ body.fullscreen .kb-picker {
   transform-origin: 100% 50%;
   display: inline-flex;
   align-items: center;
-  gap: 9px;
-  padding: 9px 14px;
+  gap: 11px;
+  padding: 12px 18px;
   border-radius: 999px;
   background: #ffffff;
   border: 1px solid rgba(255, 255, 255, 0.16);
   color: #55555c;
   font-family: var(--body);
-  font-size: 13px;
+  font-size: 14.5px;
   font-weight: 500;
   white-space: nowrap;
   cursor: pointer;
@@ -2585,19 +2585,19 @@ body.fullscreen .kb-picker {
 }
 
 body.fullscreen .kb-pick-item {
-  padding: 11px 18px;
-  font-size: 14px;
-  gap: 11px;
+  padding: 13px 22px;
+  font-size: 15.5px;
+  gap: 12px;
 }
 
 .kb-pick-title {
-  max-width: 175px;
+  max-width: 240px;
   overflow: hidden;
   text-overflow: ellipsis;
 }
 
 body.fullscreen .kb-pick-title {
-  max-width: 240px;
+  max-width: 290px;
 }
 
 .kb-pick-item.is-filtered-out {
@@ -2608,12 +2608,12 @@ body.fullscreen .kb-pick-title {
   background: #0e0e11;
   border-color: rgba(255, 255, 255, 0.2);
   color: #ffffff;
-  padding: 9px 10px 9px 14px;
+  padding: 12px 12px 12px 18px;
   box-shadow: 0 18px 36px -14px rgba(0, 0, 0, 0.6);
 }
 
 body.fullscreen .kb-pick-item.is-active {
-  padding: 11px 12px 11px 18px;
+  padding: 13px 14px 13px 22px;
 }
 
 .kb-pick-ic {
@@ -2621,20 +2621,20 @@ body.fullscreen .kb-pick-item.is-active {
   align-items: center;
   justify-content: center;
   font-family: var(--mono);
-  font-size: 13px;
+  font-size: 14px;
   color: inherit;
   flex-shrink: 0;
 }
 
 .kb-pick-cta {
   font-family: var(--body);
-  font-size: 10.5px;
+  font-size: 11px;
   font-weight: 600;
   color: #111111;
   background: #ffffff;
-  padding: 4px 9px;
+  padding: 5px 11px;
   border-radius: 999px;
-  margin-left: 4px;
+  margin-left: 6px;
 }
 
 /* Bottom-Left Counter (01 / 06) */
