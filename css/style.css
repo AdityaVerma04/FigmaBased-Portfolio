@@ -2816,16 +2816,18 @@ body.fullscreen .kb-head {
   left: 32px;
   top: 50%;
   transform: translateY(-50%);
-  width: clamp(310px, 38%, 450px);
-  height: clamp(380px, 52vh, 480px);
+  width: min(440px, 44%, 52vh);
+  aspect-ratio: 1 / 1.05;
+  height: auto;
   z-index: 15;
 }
 
 body.fullscreen .kb-deck {
   left: var(--section-px, 64px);
   top: 50%;
-  width: clamp(360px, 38vw, 520px);
-  height: clamp(390px, 54vh, 505px);
+  width: min(500px, 42vw, 54vh);
+  aspect-ratio: 1 / 1.05;
+  height: auto;
 }
 
 .work-kabir-showcase .case-card {
