@@ -297,7 +297,7 @@ function updateKabirWorkFrame(actFloat) {
       head.style.filter = vanish > 0 ? `blur(${(vanish * 14).toFixed(1)}px)` : 'none';
       head.style.transform = `translateY(${(-vanish * 48).toFixed(1)}px) scale(${(1 - vanish * 0.04).toFixed(3)})`;
       head.style.pointerEvents = vanish > 0.5 ? 'none' : 'auto';
-      if (deck) deck.style.transform = `translateY(calc(-50% + ${((1 - vanish) * 72).toFixed(1)}px))`;
+      if (deck) deck.style.transform = `translateY(calc(-50% + ${((1 - vanish) * 104).toFixed(1)}px))`;
     }
   }
 }
