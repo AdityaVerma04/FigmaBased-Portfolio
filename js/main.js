@@ -780,6 +780,7 @@ function initFullscreenNavbar() {
   if (!refList.length) return;
 
   const CIRC = 47.12;
+  let navLockUntil = 0;
 
   function moveGlide(activeLink) {
     if (!glide || !activeLink) return;
@@ -796,6 +797,8 @@ function initFullscreenNavbar() {
     if (ringFill) ringFill.style.strokeDashoffset = String(CIRC * (1 - pct));
     if (fill) fill.style.width = `${(pct * 100).toFixed(2)}%`;
     if (head) head.style.left = `${(pct * 100).toFixed(2)}%`;
+
+    if (performance.now() < navLockUntil) return;
 
     let activeIdx = 0;
     const triggerY = window.innerHeight * 0.38;
@@ -820,6 +823,7 @@ function initFullscreenNavbar() {
 
   islandLinks.forEach((a, i) => {
     a.addEventListener('click', () => {
+      navLockUntil = performance.now() + 900;
       islandLinks.forEach((l, idx) => l.classList.toggle('is-active', idx === i));
       islandDots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
       rulerNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === i));

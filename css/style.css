@@ -1255,7 +1255,10 @@ body.fullscreen .fs-navbar.fs-island-nav {
 
 .fs-island-rail {
   position: absolute;
-  inset: 0;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  width: 404px;
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -1263,7 +1266,7 @@ body.fullscreen .fs-navbar.fs-island-nav {
   padding: 3px;
   opacity: 0;
   filter: blur(4px);
-  transform: scale(1.04);
+  transform: translateX(-50%) scale(1.04);
   pointer-events: none;
   transition: opacity 0.18s ease,
               transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1273,7 +1276,7 @@ body.fullscreen .fs-navbar.fs-island-nav {
 .fs-navbar.fs-island-nav:hover .fs-island-rail {
   opacity: 1;
   filter: blur(0);
-  transform: scale(1);
+  transform: translateX(-50%) scale(1);
   pointer-events: auto;
   transition: opacity 0.28s ease 0.12s,
               transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
