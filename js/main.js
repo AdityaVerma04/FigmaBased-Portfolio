@@ -763,41 +763,73 @@ function initFullscreen() {
 }
 
 function initFullscreenNavbar() {
+  const island = document.getElementById('fsNavbarIsland');
+  const rail = document.getElementById('fsIslandRail');
+  const ringFill = document.getElementById('fsRingFill');
+  const bcNum = document.getElementById('fsBcNum');
+  const bcLabel = document.getElementById('fsBcLabel');
   const track = document.getElementById('fsRulerTrack');
   const fill = document.getElementById('fsRulerFill');
   const head = document.getElementById('fsRulerHead');
-  if (!track) return;
 
-  const nodes = [...track.querySelectorAll('.fs-ruler-node[data-sec]')];
+  const islandLinks = rail ? [...rail.querySelectorAll('a[data-sec]')] : [];
+  const islandDots = island ? [...island.querySelectorAll('.fs-island-dots i')] : [];
+  const rulerNodes = track ? [...track.querySelectorAll('.fs-ruler-node[data-sec]')] : [];
+  const refList = islandLinks.length ? islandLinks : rulerNodes;
+  if (!refList.length) return;
 
-  function updateRuler() {
+  const CIRC = 47.12;
+
+  function updateNavs() {
     if (!document.body.classList.contains('fullscreen')) return;
 
     const maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
-    const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll)) * 100;
-    if (fill) fill.style.width = `${pct.toFixed(2)}%`;
-    if (head) head.style.left = `${pct.toFixed(2)}%`;
+    const pct = Math.max(0, Math.min(1, window.scrollY / maxScroll));
+
+    if (ringFill) ringFill.style.strokeDashoffset = String(CIRC * (1 - pct));
+    if (fill) fill.style.width = `${(pct * 100).toFixed(2)}%`;
+    if (head) head.style.left = `${(pct * 100).toFixed(2)}%`;
 
     let activeIdx = 0;
     const triggerY = window.innerHeight * 0.38;
-    nodes.forEach((n, i) => {
-      const sec = document.getElementById(n.dataset.sec);
+    refList.forEach((el, i) => {
+      const sec = document.getElementById(el.dataset.sec);
       if (sec && sec.getBoundingClientRect().top <= triggerY) {
         activeIdx = i;
       }
     });
 
-    nodes.forEach((n, i) => n.classList.toggle('is-active', i === activeIdx));
+    islandLinks.forEach((a, i) => a.classList.toggle('is-active', i === activeIdx));
+    islandDots.forEach((d, i) => d.classList.toggle('is-active', i === activeIdx));
+    rulerNodes.forEach((n, i) => n.classList.toggle('is-active', i === activeIdx));
+
+    const current = islandLinks[activeIdx];
+    if (current) {
+      if (bcNum) bcNum.textContent = current.dataset.num || '01';
+      if (bcLabel) bcLabel.textContent = current.dataset.label || 'Home';
+    }
   }
 
-  nodes.forEach((n, i) => {
-    n.addEventListener('click', () => {
-      nodes.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
+  islandLinks.forEach((a, i) => {
+    a.addEventListener('click', () => {
+      islandLinks.forEach((l, idx) => l.classList.toggle('is-active', idx === i));
+      islandDots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
+      rulerNodes.forEach((n, idx) => n.classList.toggle('is-active', idx === i));
+      if (bcNum) bcNum.textContent = a.dataset.num || '01';
+      if (bcLabel) bcLabel.textContent = a.dataset.label || 'Home';
     });
   });
 
-  window.addEventListener('scroll', updateRuler, { passive: true });
-  updateRuler();
+  rulerNodes.forEach((n, i) => {
+    n.addEventListener('click', () => {
+      rulerNodes.forEach((el, idx) => el.classList.toggle('is-active', idx === i));
+      islandLinks.forEach((l, idx) => l.classList.toggle('is-active', idx === i));
+      islandDots.forEach((d, idx) => d.classList.toggle('is-active', idx === i));
+    });
+  });
+
+  window.addEventListener('scroll', updateNavs, { passive: true });
+  updateNavs();
 }
 
 // ── Boot ─────────────────────────────────────────────────

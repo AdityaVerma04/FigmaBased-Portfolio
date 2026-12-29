@@ -390,8 +390,33 @@
       <div class="file-tab" aria-label="Current file">Aditya Verma <span class="ext">.fig</span></div>
     </div>
 
-    <!-- Concept 5: Figma Frame Ruler & Live Playhead Scrubber (Fullscreen Only) -->
-    <nav class="fs-navbar fs-ruler-nav" id="fsNavbar" aria-label="Canvas frame navigator">
+    <!-- Concept 4 (Desktop >=1025px): Expanding Dynamic-Island Scrubber -->
+    <nav class="fs-navbar fs-island-nav" id="fsNavbarIsland" aria-label="Dynamic section navigator">
+      <div class="fs-island-summary" id="fsIslandSummary">
+        <svg class="fs-island-ring" viewBox="0 0 20 20" aria-hidden="true">
+          <circle class="fs-ring-track" cx="10" cy="10" r="7.5" />
+          <circle class="fs-ring-fill" id="fsRingFill" cx="10" cy="10" r="7.5" />
+        </svg>
+        <span class="fs-bc-num" id="fsBcNum">01</span>
+        <span class="fs-bc-sep" aria-hidden="true">·</span>
+        <span class="fs-bc-label" id="fsBcLabel">Home</span>
+        <span class="fs-island-dots" aria-hidden="true">
+          <i class="is-active" data-dot="0"></i><i data-dot="1"></i><i data-dot="2"></i><i data-dot="3"></i><i data-dot="4"></i><i data-dot="5"></i>
+        </span>
+      </div>
+
+      <div class="fs-island-rail" id="fsIslandRail">
+        <a href="#hero" data-sec="hero" data-num="01" data-label="Home" class="is-active">Home</a>
+        <a href="#about" data-sec="about" data-num="02" data-label="About">About</a>
+        <a href="#work" data-sec="work" data-num="03" data-label="Projects">Work</a>
+        <a href="#toolkit" data-sec="toolkit" data-num="04" data-label="Toolkit">Toolkit</a>
+        <a href="#experience" data-sec="experience" data-num="05" data-label="Experience">Exp</a>
+        <a href="#contact" data-sec="contact" data-num="06" data-label="Contact">Contact</a>
+      </div>
+    </nav>
+
+    <!-- Concept 5 (iPad 768px-1024px): Figma Frame Ruler & Live Playhead Scrubber -->
+    <nav class="fs-navbar fs-ruler-nav" id="fsNavbarRuler" aria-label="Canvas frame navigator">
       <div class="fs-ruler-track" id="fsRulerTrack">
         <div class="fs-ruler-ticks" aria-hidden="true"></div>
         <div class="fs-ruler-fill" id="fsRulerFill" aria-hidden="true"></div>
@@ -400,7 +425,7 @@
         <a href="#hero" data-sec="hero" data-title="01 · Cover" class="fs-ruler-node is-active"><span class="fs-node-gem">◇</span><span class="fs-node-name">Home</span></a>
         <a href="#about" data-sec="about" data-title="02 · About" class="fs-ruler-node"><span class="fs-node-gem">◇</span><span class="fs-node-name">About</span></a>
         <a href="#work" data-sec="work" data-title="03 · Selected Work" class="fs-ruler-node"><span class="fs-node-gem">◇</span><span class="fs-node-name">Work</span></a>
-        <a href="#toolkit" data-sec="toolkit" data-title="04 · Toolkit" class="fs-ruler-node"><span class="fs-node-gem">◇</span><span class="fs-node-name">Toolkit</span></a>
+        <a href="#toolkit" data-sec="toolkit" data-title="04 · Toolkit" class="fs-ruler-node"><span class="fs-node-gem">◇</span><span class="fs-node-name">Tools</span></a>
         <a href="#experience" data-sec="experience" data-title="05 · Experience" class="fs-ruler-node"><span class="fs-node-gem">◇</span><span class="fs-node-name">Exp</span></a>
         <a href="#contact" data-sec="contact" data-title="06 · Contact" class="fs-ruler-node"><span class="fs-node-gem">◇</span><span class="fs-node-name">Contact</span></a>
       </div>

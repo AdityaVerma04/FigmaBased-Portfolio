@@ -1116,7 +1116,8 @@ body.fullscreen .hero-name {
   font-size: clamp(24px, calc(var(--hero-avail) / 6.1), 400px);
 }
 
-/* ── Concept 5: Figma Frame Ruler & Live Playhead Scrubber (Fullscreen Only) ── */
+/* ── Concept 4 (Desktop >=1025px): Expanding Dynamic-Island Scrubber ── */
+.fs-navbar.fs-island-nav,
 .fs-navbar.fs-ruler-nav {
   position: absolute;
   left: 50%;
@@ -1128,23 +1129,164 @@ body.fullscreen .hero-name {
   pointer-events: none;
   transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
               transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.32s ease;
+              filter 0.32s ease,
+              padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+              border-color 0.25s ease,
+              box-shadow 0.25s ease;
 }
 
-body.fullscreen .fs-navbar.fs-ruler-nav {
+.fs-navbar.fs-island-nav {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 34px;
+  padding: 0 14px;
+  border-radius: 999px;
+  background: rgba(14, 13, 20, 0.92);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+  overflow: hidden;
+}
+
+body.fullscreen .fs-navbar.fs-island-nav {
   opacity: 1;
   filter: blur(0);
   transform: translate(-50%, -50%) translateY(0) scale(1);
   pointer-events: auto;
 }
 
+.fs-navbar.fs-island-nav:hover {
+  padding: 0 6px;
+  border-color: rgba(140, 111, 255, 0.45);
+  box-shadow: 0 10px 32px -8px rgba(140, 111, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+}
+
+.fs-island-summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  white-space: nowrap;
+  max-width: 260px;
+  opacity: 1;
+  transition: max-width 0.32s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.2s ease;
+}
+
+.fs-navbar.fs-island-nav:hover .fs-island-summary {
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+}
+
+.fs-island-ring {
+  width: 18px;
+  height: 18px;
+  transform: rotate(-90deg);
+  flex-shrink: 0;
+}
+
+.fs-ring-track {
+  fill: none;
+  stroke: rgba(255, 255, 255, 0.14);
+  stroke-width: 2.2;
+}
+
+.fs-ring-fill {
+  fill: none;
+  stroke: var(--accent-light);
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 47.12;
+  stroke-dashoffset: 47.12;
+  transition: stroke-dashoffset 0.12s linear;
+}
+
+.fs-bc-num {
+  color: var(--accent-light);
+  font-weight: 600;
+}
+
+.fs-bc-sep {
+  color: var(--text-faint);
+}
+
+.fs-bc-label {
+  color: #ffffff;
+  font-weight: 500;
+}
+
+.fs-island-dots {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 6px;
+}
+
+.fs-island-dots i {
+  display: block;
+  width: 4px;
+  height: 4px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.24);
+  transition: width 0.28s var(--ease-snap), background 0.22s;
+}
+
+.fs-island-dots i.is-active {
+  width: 14px;
+  background: var(--accent-light);
+}
+
+.fs-island-rail {
+  display: inline-flex;
+  align-items: center;
+  gap: 2px;
+  max-width: 0;
+  opacity: 0;
+  overflow: hidden;
+  transition: max-width 0.38s cubic-bezier(0.22, 1, 0.36, 1), opacity 0.28s ease 0.05s;
+}
+
+.fs-navbar.fs-island-nav:hover .fs-island-rail {
+  max-width: 520px;
+  opacity: 1;
+}
+
+.fs-island-rail a {
+  padding: 5px 11px;
+  border-radius: 999px;
+  text-decoration: none;
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  white-space: nowrap;
+  transition: color 0.18s, background 0.18s;
+}
+
+.fs-island-rail a:hover {
+  color: #ffffff;
+  background: rgba(255, 255, 255, 0.07);
+}
+
+.fs-island-rail a.is-active {
+  color: #ffffff;
+  background: rgba(140, 111, 255, 0.24);
+  box-shadow: inset 0 0 0 1px rgba(140, 111, 255, 0.45);
+}
+
+/* ── Concept 5 (iPad 768px-1024px): Figma Frame Ruler Scrubber ──── */
+.fs-navbar.fs-ruler-nav {
+  display: none;
+}
+
 .fs-ruler-track {
   position: relative;
   display: flex;
   align-items: center;
-  gap: 4px;
-  height: 34px;
-  padding: 0 10px;
+  gap: 2px;
+  height: 32px;
+  padding: 0 8px;
   border-radius: 10px;
   background: rgba(14, 13, 20, 0.88);
   border: 1px solid rgba(255, 255, 255, 0.1);
@@ -1154,7 +1296,7 @@ body.fullscreen .fs-navbar.fs-ruler-nav {
 
 .fs-ruler-ticks {
   position: absolute;
-  inset: 0 10px;
+  inset: 0 8px;
   background-image: repeating-linear-gradient(
     to right,
     rgba(255, 255, 255, 0.12) 0 1px,
@@ -1210,12 +1352,12 @@ body.fullscreen .fs-navbar.fs-ruler-nav {
   z-index: 2;
   display: inline-flex;
   align-items: center;
-  gap: 5px;
-  padding: 5px 10px;
+  gap: 4px;
+  padding: 4px 7px;
   border-radius: 6px;
   text-decoration: none;
   font-family: var(--mono);
-  font-size: 11px;
+  font-size: 10px;
   font-weight: 500;
   color: var(--text-secondary);
   white-space: nowrap;
@@ -1223,16 +1365,15 @@ body.fullscreen .fs-navbar.fs-ruler-nav {
 }
 
 .fs-node-gem {
-  font-size: 9px;
+  font-size: 8.5px;
   color: var(--accent);
   opacity: 0.65;
-  transition: opacity 0.18s, transform 0.2s;
+  transition: opacity 0.18s;
 }
 
 .fs-ruler-node:hover {
   color: #ffffff;
   background: rgba(255, 255, 255, 0.06);
-  transform: translateY(-1px);
 }
 
 .fs-ruler-node.is-active {
@@ -1245,7 +1386,6 @@ body.fullscreen .fs-navbar.fs-ruler-nav {
   color: var(--accent-light);
 }
 
-/* Figma Frame Tooltip on Hover */
 .fs-ruler-node::after {
   content: attr(data-title);
   position: absolute;
@@ -1271,7 +1411,27 @@ body.fullscreen .fs-navbar.fs-ruler-nav {
   transform: translateX(-50%) translateY(0);
 }
 
-@media (max-width: 1080px) {
+/* iPad / Tablet (768px–1024px): use Concept 5 Ruler, hide Concept 4 Island */
+@media (max-width: 1024px) and (min-width: 768px) {
+  .fs-navbar.fs-island-nav {
+    display: none;
+  }
+
+  .fs-navbar.fs-ruler-nav {
+    display: flex;
+  }
+
+  body.fullscreen .fs-navbar.fs-ruler-nav {
+    opacity: 1;
+    filter: blur(0);
+    transform: translate(-50%, -50%) translateY(0) scale(1);
+    pointer-events: auto;
+  }
+}
+
+/* Mobile (<768px): hide both */
+@media (max-width: 767px) {
+  .fs-navbar.fs-island-nav,
   .fs-navbar.fs-ruler-nav {
     display: none;
   }
