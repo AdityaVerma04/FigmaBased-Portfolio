@@ -2276,20 +2276,21 @@ p {
 
 .kb-head {
   position: absolute;
-  top: calc(var(--topbar-h, 52px) + 22px);
-  right: 32px;
+  top: calc(var(--topbar-h, 52px) + 18px);
+  left: 32px;
+  right: auto;
   z-index: 40;
-  text-align: right;
+  text-align: left;
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
-  max-width: 46%;
+  align-items: flex-start;
+  max-width: min(560px, 56%);
 }
 
 body.fullscreen .kb-head {
-  top: calc(var(--topbar-h, 52px) + 32px);
-  right: var(--section-px, 64px);
-  max-width: 460px;
+  top: calc(var(--topbar-h, 52px) + 24px);
+  left: var(--section-px, 64px);
+  max-width: 620px;
 }
 
 .kb-head .frame-tag {
@@ -2306,7 +2307,7 @@ body.fullscreen .kb-head {
 }
 
 .kb-head .filter-bar {
-  justify-content: flex-end;
+  justify-content: flex-start;
   margin-bottom: 0;
   gap: 6px;
 }
@@ -2327,18 +2328,18 @@ body.fullscreen .kb-head {
 .kb-deck {
   position: absolute;
   left: 32px;
-  top: 54%;
+  top: calc(50% + 84px);
   transform: translateY(-50%);
   width: clamp(290px, 38%, 430px);
-  height: clamp(360px, 56vh, 455px);
+  height: clamp(320px, 47vh, 410px);
   z-index: 15;
 }
 
 body.fullscreen .kb-deck {
   left: var(--section-px, 64px);
-  top: 52%;
-  width: clamp(340px, 38vw, 510px);
-  height: clamp(380px, 58vh, 520px);
+  top: calc(50% + 80px);
+  width: clamp(340px, 38vw, 500px);
+  height: clamp(350px, 50vh, 460px);
 }
 
 .work-kabir-showcase .case-card {
