@@ -4183,13 +4183,78 @@ body.fullscreen .kb-more-btn {
 /*  12. TOOLKIT / TOOLS GRID                                           */
 /* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------ */
-/*  12b. TOOLKIT — 3D CURVED CYLINDER SCROLL CAROUSEL                  */
+/*  12b. CERTIFICATES — 3D CURVED CYLINDER SCROLL CAROUSEL             */
 /* ------------------------------------------------------------------ */
-#toolkit.tk-cylinder-section {
-  height: 330vh;
+#certificates.cert-cylinder-section {
+  height: 240vh;
   max-width: 1240px;
   padding: 0;
   position: relative;
+}
+
+.cert-cyl-face {
+  background: radial-gradient(circle at 85% 18%, rgba(140, 111, 255, 0.16), transparent 52%),
+              linear-gradient(160deg, #1b1927 0%, #0e0d15 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+}
+
+.cert-cyl-face::before {
+  content: '';
+  position: absolute;
+  inset: 8px;
+  border-radius: 14px;
+  border: 1px dashed rgba(255, 255, 255, 0.08);
+  pointer-events: none;
+}
+
+.cert-cyl-badge {
+  color: #5fd4a4;
+  border-color: rgba(95, 212, 164, 0.28);
+  background: rgba(95, 212, 164, 0.08);
+}
+
+.cert-cyl-issuer {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: var(--accent-light);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  margin-bottom: 5px;
+}
+
+.cert-cyl-title {
+  font-family: var(--display);
+  font-size: 16.5px;
+  font-weight: 700;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+  color: #ffffff;
+  margin: 0;
+}
+
+.cert-readout-link {
+  font-family: var(--mono);
+  font-size: 11px;
+  font-weight: 600;
+  color: #111114;
+  background: #ffffff;
+  padding: 6px 12px;
+  border-radius: 999px;
+  text-decoration: none;
+  flex-shrink: 0;
+  transition: background 0.2s, color 0.2s;
+}
+
+.cert-readout-link:hover {
+  background: var(--accent);
+  color: #ffffff;
+}
+
+@media (max-width: 900px) {
+  #certificates.cert-cylinder-section {
+    height: auto;
+    padding: 84px var(--section-px, 24px);
+  }
 }
 
 .tk-stk {

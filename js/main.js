@@ -1981,103 +1981,62 @@ function initCursor() {
   });
 }
 
-// ── Toolkit 3D Curved Cylinder Scroll Carousel ──────────────
+// ── Certificates 3D Curved Cylinder Scroll Carousel ─────────
 function initToolkitCylinder() {
-  const sec = document.getElementById('toolkit');
-  const stage = document.getElementById('tkStage');
-  const ring = document.getElementById('tkRing');
-  const rNum = document.getElementById('tkReadoutNum');
-  const rName = document.getElementById('tkReadoutName');
-  const rRole = document.getElementById('tkReadoutRole');
+  const sec = document.getElementById('certificates');
+  const stage = document.getElementById('certStage');
+  const ring = document.getElementById('certRing');
+  const rNum = document.getElementById('certReadoutNum');
+  const rName = document.getElementById('certReadoutName');
+  const rRole = document.getElementById('certReadoutRole');
+  const rLink = document.getElementById('certReadoutLink');
   if (!sec || !stage || !ring) return;
 
-  const TOOLS = [
+  const CERTS = [
     {
-      name: 'Figma',
-      role: 'UI/UX, Components & Prototypes',
-      badge: 'Primary',
+      title: 'Foundations of User Experience (UX) Design',
+      issuer: 'Google · Coursera',
+      badge: 'Verified',
+      url: 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516',
+      icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>`
+    },
+    {
+      title: 'Figma UI/UX Design Essentials',
+      issuer: 'Daniel Walter Scott · Udemy',
+      badge: 'Verified',
+      url: 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/',
       icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`
     },
     {
-      name: 'HTML5 / CSS / JS',
-      role: 'Front-End & Creative Web Design',
-      badge: 'Dev',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#F7DF1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20" stroke="#FF7A59"></line></svg>`
-    },
-    {
-      name: 'Miro',
-      role: 'Research, Mapping & User Flows',
-      badge: 'Research',
-      icon: `<img src="assets/miro_icon.png" alt="Miro" loading="lazy">`
-    },
-    {
-      name: 'Notion',
-      role: 'Product Docs & Specifications',
-      badge: 'Workflow',
-      icon: `<svg viewBox="0 0 24 24" fill="currentColor" color="#FFFFFF"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.83c-.467-.373-.933-.653-2.146-.56L2.686 2.156c-.373.047-.466.28-.28.467l2.053 1.585zm1.539 3.545v13.62c0 .84.42 1.12 1.353 1.073l13.68-.84c.886-.046 1.073-.606 1.073-1.26V6.96c0-.653-.326-.98-1.026-.933l-14.1 1.026c-.746.047-.98.327-.98.7zm12.366.84c.093.42 0 .84-.42.887l-1.026.186v10.543c-.653.373-1.306.56-1.866.56-.933 0-1.26-.28-1.96-1.12l-4.713-7.37v7.09l1.493.327c.093.047.14.327.093.42-.047.093-.28.187-.653.187l-2.753.186c-.093 0-.14-.233-.093-.373l1.12-.233V9.387L8.14 9.247c-.093-.047-.047-.327.047-.373l2.846-.234 5.32 8.07V9.76l-1.26-.14c-.093-.047-.093-.327.047-.373l3.22-.187z"/></svg>`
-    },
-    {
-      name: 'AI-Assisted Tools',
-      role: 'Cursor, Claude & Front-End AI',
-      badge: 'AI Build',
-      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z" fill="rgba(192, 132, 252, 0.25)"/><path d="M19 16L20 18.5L22.5 19.5L20 20.5L19 23L18 20.5L15.5 19.5L18 18.5L19 16Z" fill="#C084FC"/></svg>`
-    },
-    {
-      name: 'VS Code',
-      role: 'Code Editing & Environment',
-      badge: 'Editor',
-      icon: `<img src="assets/vscode_icon.png" alt="VS Code" loading="lazy">`
-    },
-    {
-      name: 'FigJam',
-      role: 'Whiteboarding, Flowcharts & Ideation',
-      badge: 'Collab',
+      title: 'Figma UI/UX Design Advanced',
+      issuer: 'Daniel Walter Scott · Udemy',
+      badge: 'Verified',
+      url: 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/',
       icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`
-    },
-    {
-      name: 'Framer',
-      role: 'Interactive Prototyping & Web Publishing',
-      badge: 'No-Code',
-      icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 2h16v7h-8zM4 9h8l8 7H4zM4 16h8v7z" fill="#0055FF"/></svg>`
-    },
-    {
-      name: 'Procreate',
-      role: 'Digital Illustration & Visual Concepts',
-      badge: 'Visuals',
-      icon: `<img src="assets/procreate_icon.png" alt="Procreate" loading="lazy">`
-    },
-    {
-      name: 'Photoshop',
-      role: 'Image Editing, Mockups & Visual Assets',
-      badge: 'Design',
-      icon: `<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5.5" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/><text x="5.2" y="16" fill="#31A8FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.5">Ps</text></svg>`
-    },
-    {
-      name: 'Premiere Pro',
-      role: 'Motion Design, Video Demos & Editing',
-      badge: 'Motion',
-      icon: `<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5.5" fill="#00005B" stroke="#9999FF" stroke-width="1.5"/><text x="5.2" y="16" fill="#9999FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.5">Pr</text></svg>`
     }
   ];
 
-  const COUNT = TOOLS.length;
+  // Repeat 3x (9 cards around 360°) for a full, balanced 3D ring on desktop; 3 cards on mobile
+  const RING_ITEMS = window.innerWidth <= 900 ? CERTS : [...CERTS, ...CERTS, ...CERTS];
+  const COUNT = RING_ITEMS.length;
   const STEP_DEG = 360 / COUNT;
-  const RADIUS = 430;
+  const RADIUS = 390;
   const STRIPS = 6;
   const STRIP_W = 216 / STRIPS;
   const STRIP_STEP_DEG = (STRIP_W / RADIUS) * (180 / Math.PI);
 
-  ring.innerHTML = TOOLS.map((tool, i) => {
+  ring.innerHTML = RING_ITEMS.map((cert, i) => {
+    const certIdx = i % CERTS.length;
     const cardAngle = i * STEP_DEG;
     const faceInnerHtml = `
       <div class="tk-cyl-top">
-        <span class="tk-cyl-badge">${escapeHtml(tool.badge)}</span>
-        <span class="tk-cyl-num">${String(i + 1).padStart(2, '0')}</span>
+        <span class="tk-cyl-badge cert-cyl-badge">✓ ${escapeHtml(cert.badge)}</span>
+        <span class="tk-cyl-num">${String(certIdx + 1).padStart(2, '0')}</span>
       </div>
-      <div class="tk-cyl-icon">${tool.icon}</div>
+      <div class="tk-cyl-icon">${cert.icon}</div>
       <div class="tk-cyl-info">
-        <h3>${escapeHtml(tool.name)}</h3>
-        <p>${escapeHtml(tool.role)}</p>
+        <div class="cert-cyl-issuer">${escapeHtml(cert.issuer)}</div>
+        <h3 class="cert-cyl-title">${escapeHtml(cert.title)}</h3>
       </div>
     `;
     const stripsHtml = Array.from({ length: STRIPS }, (_, s) => {
@@ -2086,7 +2045,7 @@ function initToolkitCylinder() {
       const cls = s === 0 ? 'is-first' : (s === STRIPS - 1 ? 'is-last' : '');
       return `
         <div class="tk-cyl-strip ${cls}" style="transform:rotateY(${stripAngle.toFixed(2)}deg) translateZ(${RADIUS}px);">
-          <div class="tk-cyl-face" style="left:-${offsetX}px;">
+          <div class="tk-cyl-face cert-cyl-face" style="left:-${offsetX}px;">
             ${faceInnerHtml}
           </div>
         </div>
@@ -2094,7 +2053,7 @@ function initToolkitCylinder() {
     }).join('');
 
     return `
-      <div class="tk-cyl-card" role="listitem" data-tk-idx="${i}" style="transform:rotateY(${cardAngle.toFixed(2)}deg);">
+      <div class="tk-cyl-card" role="listitem" data-cert-idx="${certIdx}" style="transform:rotateY(${cardAngle.toFixed(2)}deg);">
         ${stripsHtml}
       </div>
     `;
@@ -2113,7 +2072,7 @@ function initToolkitCylinder() {
     const rect = sec.getBoundingClientRect();
     const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
     const p = Math.max(0, Math.min(1, -rect.top / denom));
-    const scrollRot = -p * (360 - STEP_DEG);
+    const scrollRot = -p * (360 / CERTS.length) * (CERTS.length - 1);
 
     if (!isDragging && Math.abs(dragVel) > 0.02) {
       dragOffset += dragVel;
@@ -2133,18 +2092,19 @@ function initToolkitCylinder() {
         const absRel = Math.abs(rel);
         if (absRel < bestAbs) {
           bestAbs = absRel;
-          bestIdx = i;
+          bestIdx = i % CERTS.length;
         }
         const facing = Math.cos((rel * Math.PI) / 180);
         const bright = 0.28 + 0.72 * Math.max(0, (facing + 1) / 2);
         el.style.setProperty('--tk-bright', bright.toFixed(2));
       });
 
-      const active = TOOLS[bestIdx];
+      const active = CERTS[bestIdx];
       if (active) {
-        if (rNum) rNum.textContent = `${String(bestIdx + 1).padStart(2, '0')} / ${String(COUNT).padStart(2, '0')}`;
-        if (rName) rName.textContent = active.name;
-        if (rRole) rRole.textContent = active.role;
+        if (rNum) rNum.textContent = `${String(bestIdx + 1).padStart(2, '0')} / ${String(CERTS.length).padStart(2, '0')}`;
+        if (rName) rName.textContent = active.title;
+        if (rRole) rRole.textContent = active.issuer;
+        if (rLink) rLink.href = active.url;
       }
     }
 
