@@ -421,14 +421,16 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
       </div>
 
       <div class="kb-card-body">
-        <div class="kb-card-info">
-          <div class="kb-card-meta">
-            ${(cs.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}
-          </div>
-          <h3>${escapeHtml(cs.title)}</h3>
-          <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
+        <div class="kb-card-meta">
+          ${(cs.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}
         </div>
-        <span class="kb-card-go">${ctaLabel}</span>
+        <div class="kb-card-bottom">
+          <div class="kb-card-info">
+            <h3>${escapeHtml(cs.title)}</h3>
+            <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
+          </div>
+          <span class="kb-card-go">${ctaLabel}</span>
+        </div>
       </div>
     </a>
   `;
