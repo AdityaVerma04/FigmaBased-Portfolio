@@ -757,6 +757,56 @@ function initFullscreen() {
 
   // Start in fullscreen presentation mode by default
   enter();
+
+  // Floating fullscreen navbar: sliding pill + scroll spy + Figma UI toggle
+  initFullscreenNavbar(exit);
+}
+
+function initFullscreenNavbar(exitFullscreen) {
+  const nav = document.getElementById('fsNavbar');
+  const linksWrap = document.getElementById('fsNavLinks');
+  const pill = document.getElementById('fsNavPill');
+  const zoomOutBtn = document.getElementById('fsNavZoomOut');
+  if (!nav || !linksWrap || !pill) return;
+
+  const links = [...linksWrap.querySelectorAll('a[data-sec]')];
+
+  function movePill(activeLink) {
+    if (!activeLink) return;
+    pill.style.width = `${activeLink.offsetWidth}px`;
+    pill.style.transform = `translateX(${activeLink.offsetLeft - 3}px)`;
+  }
+
+  function updateActiveByScroll() {
+    if (!document.body.classList.contains('fullscreen')) return;
+    let current = links[0];
+    const triggerY = window.innerHeight * 0.38;
+    links.forEach(a => {
+      const sec = document.getElementById(a.dataset.sec);
+      if (sec && sec.getBoundingClientRect().top <= triggerY) {
+        current = a;
+      }
+    });
+    links.forEach(a => a.classList.toggle('is-active', a === current));
+    movePill(current);
+  }
+
+  links.forEach(a => {
+    a.addEventListener('click', () => {
+      links.forEach(l => l.classList.toggle('is-active', l === a));
+      movePill(a);
+    });
+  });
+
+  if (zoomOutBtn) {
+    zoomOutBtn.addEventListener('click', () => {
+      if (typeof exitFullscreen === 'function') exitFullscreen();
+    });
+  }
+
+  requestAnimationFrame(() => movePill(links.find(a => a.classList.contains('is-active')) || links[0]));
+  window.addEventListener('scroll', updateActiveByScroll, { passive: true });
+  window.addEventListener('resize', () => movePill(links.find(a => a.classList.contains('is-active')) || links[0]), { passive: true });
 }
 
 // ── Boot ─────────────────────────────────────────────────
