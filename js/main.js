@@ -469,23 +469,30 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
 function initProjectsArchive(studies) {
   const btn = document.getElementById('kbMoreBtn');
   const archive = document.getElementById('projectsArchive');
-  const stage = document.getElementById('archStage');
+  const canvas = document.getElementById('galaxyBgCanvas');
+  const plane = document.getElementById('galaxyPlane');
+  const orbitsEl = document.getElementById('galaxyOrbits');
+  const nodesEl = document.getElementById('galaxyNodes');
   const filterBar = document.getElementById('archFilterBar');
-  const viewSwitch = document.getElementById('archViewSwitch');
   const totalBadge = document.getElementById('archTotalBadge');
+  const coreCount = document.getElementById('galaxyCoreCount');
   const closeBtn = document.getElementById('archCloseBtn');
   const escBtn = document.getElementById('archEscBtn');
-  const floatPreview = document.getElementById('archFloatPreview');
-  const floatImg = document.getElementById('archFloatImg');
-  const floatMeta = document.getElementById('archFloatMeta');
-  if (!btn || !archive || !stage) return;
+  const hudThumb = document.getElementById('galaxyHudThumb');
+  const hudMeta = document.getElementById('galaxyHudMeta');
+  const hudTitle = document.getElementById('galaxyHudTitle');
+  const hudSummary = document.getElementById('galaxyHudSummary');
+  const hudCta = document.getElementById('galaxyHudCta');
+  if (!btn || !archive || !nodesEl || !orbitsEl) return;
 
-  let currentView = 'canvas';
+  const totalLabel = String(studies.length).padStart(2, '0');
+  if (totalBadge) totalBadge.textContent = totalLabel;
+  if (coreCount) coreCount.textContent = totalLabel;
+
   let currentTag = 'all';
-
-  if (totalBadge) {
-    totalBadge.textContent = String(studies.length).padStart(2, '0');
-  }
+  let rafId = null;
+  let paused = false;
+  let isOpen = false;
 
   const tagSet = new Set();
   studies.forEach(cs => (cs.tags || []).forEach(t => tagSet.add(t)));
@@ -500,178 +507,169 @@ function initProjectsArchive(studies) {
       if (!tagBtn) return;
       currentTag = tagBtn.dataset.archTag;
       filterBar.querySelectorAll('.tag-btn').forEach(b => b.classList.toggle('active', b === tagBtn));
-      renderStage();
+      nodesEl.querySelectorAll('.galaxy-planet').forEach(node => {
+        const tags = (node.dataset.tags || '').split(',');
+        const match = currentTag === 'all' || tags.includes(currentTag);
+        node.classList.toggle('is-dimmed', !match);
+      });
     };
   }
 
-  function getFiltered() {
-    if (currentTag === 'all') return studies;
-    return studies.filter(cs => (cs.tags || []).includes(currentTag));
-  }
+  // Build orbital rings & planet nodes
+  const ringRadii = [145, 225, 305];
+  orbitsEl.innerHTML = ringRadii.map(r => `
+    <div class="galaxy-orbit-ring" style="width:${r * 2}px;height:${Math.round(r * 1.42)}px;"></div>
+  `).join('');
 
-  function renderStage() {
-    const list = getFiltered();
-    if (floatPreview) floatPreview.classList.remove('is-visible');
+  const planetState = studies.map((cs, i) => {
+    const ringIdx = i % ringRadii.length;
+    const rx = ringRadii[ringIdx];
+    const ry = Math.round(rx * 0.71);
+    const angle = (i / studies.length) * Math.PI * 2 - Math.PI / 2;
+    const speed = (ringIdx % 2 === 0 ? 1 : -1) * (0.0018 + ringIdx * 0.0005);
+    return { cs, rx, ry, angle, speed };
+  });
 
-    if (currentView === 'canvas') {
-      stage.innerHTML = `
-        <div class="arch-canvas-grid">
-          ${list.map((cs, i) => {
-            const isLocked = !!cs.isLocked;
-            const spanClass = i === 0 ? 'is-hero-span' : (i === 1 ? 'is-wide-span' : '');
-            const num = String(studies.indexOf(cs) + 1).padStart(2, '0');
-            const statusText = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'UI Showcase ↗' : 'Case Study ↗');
-            return `
-              <a class="arch-card ${spanClass} ${isLocked ? 'is-locked' : ''}"
-                 href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
-                 ${isLocked ? 'data-locked="true"' : ''}
-                 aria-label="${escapeHtml(cs.title)}">
-                <div class="arch-card-cover">
-                  ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
-                  <span class="arch-card-frame">Frame ${num}</span>
-                  <span class="arch-card-status">${statusText}</span>
-                </div>
-                <div class="arch-card-body">
-                  <div class="arch-card-meta">${escapeHtml([cs.discipline || cs.client, cs.year].filter(Boolean).join(' · '))}</div>
-                  <h4>${escapeHtml(cs.title)}</h4>
-                  <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
-                  <div class="arch-card-tags">
-                    ${(cs.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}
-                  </div>
-                </div>
-              </a>
-            `;
-          }).join('')}
+  nodesEl.innerHTML = planetState.map(({ cs }, i) => {
+    const isLocked = !!cs.isLocked;
+    const num = String(i + 1).padStart(2, '0');
+    return `
+      <a class="galaxy-planet ${isLocked ? 'is-locked' : ''}"
+         href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
+         data-planet-idx="${i}"
+         data-tags="${escapeHtml((cs.tags || []).join(','))}"
+         ${isLocked ? 'data-locked="true"' : ''}
+         aria-label="${escapeHtml(cs.title)}">
+        <div class="galaxy-planet-orb">
+          ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
+          ${isLocked ? '<span class="galaxy-planet-lock" aria-hidden="true">🔒</span>' : ''}
         </div>
-      `;
-    } else if (currentView === 'index') {
-      stage.innerHTML = `
-        <div class="arch-index-list">
-          ${list.map((cs) => {
-            const isLocked = !!cs.isLocked;
-            const num = String(studies.indexOf(cs) + 1).padStart(2, '0');
-            const cta = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'Open UI ↗' : 'Read Case ↗');
-            return `
-              <a class="arch-index-row ${isLocked ? 'is-locked' : ''}"
-                 href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
-                 ${isLocked ? 'data-locked="true"' : ''}
-                 data-preview-img="${escapeHtml(cs.coverImage || '')}"
-                 data-preview-meta="${escapeHtml([cs.discipline || cs.client, cs.year].filter(Boolean).join(' · '))}"
-                 aria-label="${escapeHtml(cs.title)}">
-                <span class="arch-idx-num">${num}</span>
-                <span class="arch-idx-title">${escapeHtml(cs.title)}</span>
-                <span class="arch-idx-disc">${escapeHtml(cs.discipline || cs.client || '')}</span>
-                <span class="arch-idx-year">${escapeHtml(cs.year || '')}</span>
-                <span class="arch-idx-cta">${cta}</span>
-              </a>
-            `;
-          }).join('')}
+        <div class="galaxy-planet-label">
+          <span class="galaxy-planet-num">${num}</span>
+          <span class="galaxy-planet-name">${escapeHtml(cs.title)}</span>
         </div>
-      `;
-    } else {
-      stage.innerHTML = `
-        <div class="arch-orbit-wrap">
-          <div class="arch-orbit-track" id="archOrbitTrack">
-            ${list.map((cs) => {
-              const isLocked = !!cs.isLocked;
-              const num = String(studies.indexOf(cs) + 1).padStart(2, '0');
-              const statusText = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'UI Showcase ↗' : 'Case Study ↗');
-              return `
-                <a class="arch-orbit-card ${isLocked ? 'is-locked' : ''}"
-                   href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
-                   ${isLocked ? 'data-locked="true"' : ''}
-                   aria-label="${escapeHtml(cs.title)}">
-                  <div class="arch-card-cover">
-                    ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
-                    <span class="arch-card-frame">${num}</span>
-                    <span class="arch-card-status">${statusText}</span>
-                  </div>
-                  <div class="arch-card-body">
-                    <div class="arch-card-meta">${escapeHtml([cs.discipline || cs.client, cs.year].filter(Boolean).join(' · '))}</div>
-                    <h4>${escapeHtml(cs.title)}</h4>
-                    <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
-                  </div>
-                </a>
-              `;
-            }).join('')}
-          </div>
-          <p class="arch-orbit-hint">Scroll horizontally or drag to orbit all projects</p>
-        </div>
-      `;
-      const track = document.getElementById('archOrbitTrack');
-      if (track) {
-        track.addEventListener('wheel', (e) => {
-          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
-            e.preventDefault();
-            track.scrollLeft += e.deltaY;
-          }
-        }, { passive: false });
-      }
+      </a>
+    `;
+  }).join('');
+
+  const planetEls = [...nodesEl.querySelectorAll('.galaxy-planet')];
+
+  function updateHud(cs) {
+    if (!cs) return;
+    if (hudThumb) {
+      hudThumb.innerHTML = cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}">` : '';
     }
+    if (hudMeta) {
+      hudMeta.textContent = [cs.discipline || cs.client, cs.year].filter(Boolean).join(' · ').toUpperCase() || 'PROJECT';
+    }
+    if (hudTitle) hudTitle.textContent = cs.title || '';
+    if (hudSummary) hudSummary.textContent = cs.summary || cs.tagline || '';
+    if (hudCta) hudCta.textContent = cs.isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'View UI ↗' : 'Read Case ↗');
   }
 
-  stage.onclick = (e) => {
-    const lockedCard = e.target.closest('[data-locked="true"]');
-    if (!lockedCard) return;
+  if (studies[0]) updateHud(studies[0]);
+
+  nodesEl.addEventListener('mouseover', (e) => {
+    const p = e.target.closest('.galaxy-planet');
+    if (!p) return;
+    paused = true;
+    const idx = parseInt(p.dataset.planetIdx, 10);
+    if (!Number.isNaN(idx)) updateHud(studies[idx]);
+  });
+
+  nodesEl.addEventListener('mouseout', (e) => {
+    if (e.target.closest('.galaxy-planet')) paused = false;
+  });
+
+  nodesEl.onclick = (e) => {
+    const locked = e.target.closest('.galaxy-planet[data-locked="true"]');
+    if (!locked) return;
     e.preventDefault();
     if (typeof window.showLockedToast === 'function') {
-      const title = lockedCard.getAttribute('aria-label') || 'This project';
+      const title = locked.getAttribute('aria-label') || 'This project';
       window.showLockedToast(`"${title}" is locked. Soon to be uploaded!`);
     }
   };
 
-  stage.addEventListener('mousemove', (e) => {
-    if (currentView !== 'index' || !floatPreview) return;
-    const row = e.target.closest('.arch-index-row');
-    if (!row || !row.dataset.previewImg) {
-      floatPreview.classList.remove('is-visible');
-      return;
-    }
-    if (floatImg && floatImg.src !== row.dataset.previewImg) {
-      floatImg.src = row.dataset.previewImg;
-    }
-    if (floatMeta) floatMeta.textContent = row.dataset.previewMeta || '';
-    const x = Math.min(window.innerWidth - 300, e.clientX + 24);
-    const y = Math.min(window.innerHeight - 220, Math.max(84, e.clientY - 90));
-    floatPreview.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
-    floatPreview.classList.add('is-visible');
-  });
-
-  stage.addEventListener('mouseleave', () => {
-    if (floatPreview) floatPreview.classList.remove('is-visible');
-  });
-
-  if (viewSwitch) {
-    viewSwitch.onclick = (e) => {
-      const vBtn = e.target.closest('[data-view]');
-      if (!vBtn) return;
-      currentView = vBtn.dataset.view;
-      viewSwitch.querySelectorAll('.arch-view-btn').forEach(b => {
-        const active = b === vBtn;
-        b.classList.toggle('is-active', active);
-        b.setAttribute('aria-selected', active ? 'true' : 'false');
-      });
-      renderStage();
-    };
+  // Starfield setup
+  let stars = [];
+  function initStars() {
+    if (!canvas) return;
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+    stars = Array.from({ length: 140 }, () => ({
+      x: Math.random() * canvas.width,
+      y: Math.random() * canvas.height,
+      r: Math.random() * 1.4 + 0.3,
+      a: Math.random() * 0.65 + 0.2,
+      da: (Math.random() - 0.5) * 0.015
+    }));
   }
 
+  function tick() {
+    if (!isOpen) return;
+
+    if (canvas) {
+      const ctx = canvas.getContext('2d');
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      stars.forEach(s => {
+        s.a = Math.max(0.15, Math.min(0.9, s.a + s.da));
+        if (s.a <= 0.15 || s.a >= 0.9) s.da *= -1;
+        ctx.fillStyle = `rgba(225, 220, 255, ${s.a.toFixed(2)})`;
+        ctx.beginPath();
+        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
+        ctx.fill();
+      });
+    }
+
+    if (window.innerWidth > 900) {
+      const scale = Math.min(1, (window.innerWidth * 0.8) / 700, (window.innerHeight * 0.58) / 480);
+      planetState.forEach((st, i) => {
+        if (!paused) st.angle += st.speed;
+        const x = Math.cos(st.angle) * st.rx * scale;
+        const y = Math.sin(st.angle) * st.ry * scale;
+        const el = planetEls[i];
+        if (el) {
+          el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
+        }
+      });
+    }
+
+    rafId = requestAnimationFrame(tick);
+  }
+
+  archive.addEventListener('mousemove', (e) => {
+    if (!isOpen || !plane || window.innerWidth <= 900) return;
+    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
+    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
+    plane.style.transform = `rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
+  });
+
   const openArchive = () => {
-    renderStage();
+    isOpen = true;
+    initStars();
     archive.classList.add('is-open');
     archive.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = requestAnimationFrame(tick);
   };
 
   const closeArchive = () => {
+    isOpen = false;
+    if (rafId) cancelAnimationFrame(rafId);
+    rafId = null;
     archive.classList.remove('is-open');
     archive.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
-    if (floatPreview) floatPreview.classList.remove('is-visible');
   };
 
   btn.onclick = openArchive;
   if (closeBtn) closeBtn.onclick = closeArchive;
   if (escBtn) escBtn.onclick = closeArchive;
+  window.addEventListener('resize', () => {
+    if (isOpen) initStars();
+  });
   document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && archive.classList.contains('is-open')) {
       closeArchive();
