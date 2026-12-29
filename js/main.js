@@ -469,196 +469,148 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
 function initProjectsArchive(studies) {
   const btn = document.getElementById('kbMoreBtn');
   const archive = document.getElementById('projectsArchive');
-  const canvas = document.getElementById('galaxyBgCanvas');
-  const plane = document.getElementById('galaxyPlane');
-  const orbitsEl = document.getElementById('galaxyOrbits');
-  const nodesEl = document.getElementById('galaxyNodes');
   const filterBar = document.getElementById('archFilterBar');
-  const totalBadge = document.getElementById('archTotalBadge');
-  const coreCount = document.getElementById('galaxyCoreCount');
+  const cardsEl = document.getElementById('saherCards');
   const closeBtn = document.getElementById('archCloseBtn');
   const escBtn = document.getElementById('archEscBtn');
-  const hudThumb = document.getElementById('galaxyHudThumb');
-  const hudMeta = document.getElementById('galaxyHudMeta');
-  const hudTitle = document.getElementById('galaxyHudTitle');
-  const hudSummary = document.getElementById('galaxyHudSummary');
-  const hudCta = document.getElementById('galaxyHudCta');
-  if (!btn || !archive || !nodesEl || !orbitsEl) return;
 
-  const totalLabel = String(studies.length).padStart(2, '0');
-  if (totalBadge) totalBadge.textContent = totalLabel;
-  if (coreCount) coreCount.textContent = totalLabel;
+  const detailModal = document.getElementById('saherDetailModal');
+  const detailBackdrop = document.getElementById('saherDetailBackdrop');
+  const detailClose = document.getElementById('saherModalClose');
+  const modalMedia = document.getElementById('saherModalMedia');
+  const modalTitle = document.getElementById('saherModalTitle');
+  const modalShort = document.getElementById('saherModalShort');
+  const modalDl = document.getElementById('saherModalDl');
+  const modalTags = document.getElementById('saherModalTags');
+  const modalLink = document.getElementById('saherModalLink');
 
-  let currentTag = 'all';
-  let rafId = null;
-  let paused = false;
-  let isOpen = false;
+  if (!btn || !archive || !cardsEl) return;
 
-  const tagSet = new Set();
-  studies.forEach(cs => (cs.tags || []).forEach(t => tagSet.add(t)));
+  const tagCounts = new Map();
+  studies.forEach(cs => (cs.tags || []).forEach(t => {
+    tagCounts.set(t, (tagCounts.get(t) || 0) + 1);
+  }));
+
   if (filterBar) {
     filterBar.innerHTML = [
-      `<button type="button" class="tag-btn active" data-arch-tag="all">All (${studies.length})</button>`,
-      ...[...tagSet].map(t => `<button type="button" class="tag-btn" data-arch-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`)
+      `<button type="button" class="saher-filter-btn" data-saher-tag="all" aria-pressed="true">All<span class="n">${studies.length}</span></button>`,
+      ...[...tagCounts.entries()].slice(0, 6).map(([tag, count]) =>
+        `<button type="button" class="saher-filter-btn" data-saher-tag="${escapeHtml(tag)}" aria-pressed="false">${escapeHtml(tag)}<span class="n">${count}</span></button>`
+      )
     ].join('');
 
     filterBar.onclick = (e) => {
-      const tagBtn = e.target.closest('[data-arch-tag]');
-      if (!tagBtn) return;
-      currentTag = tagBtn.dataset.archTag;
-      filterBar.querySelectorAll('.tag-btn').forEach(b => b.classList.toggle('active', b === tagBtn));
-      nodesEl.querySelectorAll('.galaxy-planet').forEach(node => {
-        const tags = (node.dataset.tags || '').split(',');
-        const match = currentTag === 'all' || tags.includes(currentTag);
-        node.classList.toggle('is-dimmed', !match);
+      const fBtn = e.target.closest('[data-saher-tag]');
+      if (!fBtn) return;
+      const tag = fBtn.dataset.saherTag;
+      filterBar.querySelectorAll('.saher-filter-btn').forEach(b => {
+        b.setAttribute('aria-pressed', b === fBtn ? 'true' : 'false');
+      });
+      cardsEl.querySelectorAll('.saher-card').forEach(card => {
+        const cardTags = (card.dataset.tags || '').split(',');
+        const show = tag === 'all' || cardTags.includes(tag);
+        card.classList.toggle('is-hidden', !show);
       });
     };
   }
 
-  // Build orbital rings & planet nodes
-  const ringRadii = [145, 225, 305];
-  orbitsEl.innerHTML = ringRadii.map(r => `
-    <div class="galaxy-orbit-ring" style="width:${r * 2}px;height:${Math.round(r * 1.42)}px;"></div>
-  `).join('');
-
-  const planetState = studies.map((cs, i) => {
-    const ringIdx = i % ringRadii.length;
-    const rx = ringRadii[ringIdx];
-    const ry = Math.round(rx * 0.71);
-    const angle = (i / studies.length) * Math.PI * 2 - Math.PI / 2;
-    const speed = (ringIdx % 2 === 0 ? 1 : -1) * (0.0018 + ringIdx * 0.0005);
-    return { cs, rx, ry, angle, speed };
-  });
-
-  nodesEl.innerHTML = planetState.map(({ cs }, i) => {
+  cardsEl.innerHTML = studies.map((cs, i) => {
     const isLocked = !!cs.isLocked;
-    const num = String(i + 1).padStart(2, '0');
     return `
-      <a class="galaxy-planet ${isLocked ? 'is-locked' : ''}"
-         href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
-         data-planet-idx="${i}"
-         data-tags="${escapeHtml((cs.tags || []).join(','))}"
-         ${isLocked ? 'data-locked="true"' : ''}
-         aria-label="${escapeHtml(cs.title)}">
-        <div class="galaxy-planet-orb">
-          ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
-          ${isLocked ? '<span class="galaxy-planet-lock" aria-hidden="true">🔒</span>' : ''}
-        </div>
-        <div class="galaxy-planet-label">
-          <span class="galaxy-planet-num">${num}</span>
-          <span class="galaxy-planet-name">${escapeHtml(cs.title)}</span>
-        </div>
-      </a>
+      <div class="saher-card" data-tags="${escapeHtml((cs.tags || []).join(','))}" role="listitem">
+        <button type="button" class="saher-card-face" data-saher-idx="${i}" aria-label="${escapeHtml(cs.title)}">
+          <div class="saher-card-body">
+            <div class="saher-screen">
+              ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
+              ${isLocked ? '<span class="saher-lock-pill">🔒 Locked</span>' : ''}
+            </div>
+            <div class="saher-words">
+              <span class="saher-name">${escapeHtml(cs.title)}</span>
+              <span class="saher-open" aria-hidden="true">
+                <svg viewBox="0 0 14 14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                  <path d="M7 2.5v9M2.5 7h9" />
+                </svg>
+              </span>
+            </div>
+          </div>
+        </button>
+      </div>
     `;
   }).join('');
 
-  const planetEls = [...nodesEl.querySelectorAll('.galaxy-planet')];
-
-  function updateHud(cs) {
-    if (!cs) return;
-    if (hudThumb) {
-      hudThumb.innerHTML = cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}">` : '';
+  function openDetail(cs) {
+    if (!detailModal || !cs) return;
+    if (modalMedia) {
+      modalMedia.innerHTML = cs.coverImage
+        ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}">`
+        : '';
     }
-    if (hudMeta) {
-      hudMeta.textContent = [cs.discipline || cs.client, cs.year].filter(Boolean).join(' · ').toUpperCase() || 'PROJECT';
+    if (modalTitle) modalTitle.textContent = cs.title || '';
+    if (modalShort) modalShort.textContent = cs.tagline || cs.summary || '';
+    if (modalDl) {
+      modalDl.innerHTML = `
+        <div>
+          <dt>What it is</dt>
+          <dd>${escapeHtml(cs.summary || cs.subtitle || 'Design case study')}</dd>
+        </div>
+        <div>
+          <dt>Role &amp; Discipline</dt>
+          <dd>${escapeHtml([cs.role, cs.discipline].filter(Boolean).join(' · ') || 'UI/UX Design')}</dd>
+        </div>
+        <div>
+          <dt>Client &amp; Year</dt>
+          <dd>${escapeHtml([cs.client, cs.year].filter(Boolean).join(' · ') || 'Showcase')}</dd>
+        </div>
+      `;
     }
-    if (hudTitle) hudTitle.textContent = cs.title || '';
-    if (hudSummary) hudSummary.textContent = cs.summary || cs.tagline || '';
-    if (hudCta) hudCta.textContent = cs.isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'View UI ↗' : 'Read Case ↗');
+    if (modalTags) {
+      modalTags.textContent = (cs.tags || []).join('   ');
+    }
+    if (modalLink) {
+      if (cs.isLocked) {
+        modalLink.style.display = 'none';
+      } else {
+        modalLink.style.display = 'inline-flex';
+        modalLink.href = csHref(cs);
+        modalLink.textContent = cs.type === 'ui' ? 'Open Full UI Showcase ↗' : 'Read Full Case Study ↗';
+      }
+    }
+    detailModal.classList.add('is-open');
+    detailModal.setAttribute('aria-hidden', 'false');
   }
 
-  if (studies[0]) updateHud(studies[0]);
+  function closeDetail() {
+    if (!detailModal) return;
+    detailModal.classList.remove('is-open');
+    detailModal.setAttribute('aria-hidden', 'true');
+  }
 
-  nodesEl.addEventListener('mouseover', (e) => {
-    const p = e.target.closest('.galaxy-planet');
-    if (!p) return;
-    paused = true;
-    const idx = parseInt(p.dataset.planetIdx, 10);
-    if (!Number.isNaN(idx)) updateHud(studies[idx]);
-  });
-
-  nodesEl.addEventListener('mouseout', (e) => {
-    if (e.target.closest('.galaxy-planet')) paused = false;
-  });
-
-  nodesEl.onclick = (e) => {
-    const locked = e.target.closest('.galaxy-planet[data-locked="true"]');
-    if (!locked) return;
-    e.preventDefault();
-    if (typeof window.showLockedToast === 'function') {
-      const title = locked.getAttribute('aria-label') || 'This project';
-      window.showLockedToast(`"${title}" is locked. Soon to be uploaded!`);
+  cardsEl.onclick = (e) => {
+    const face = e.target.closest('.saher-card-face');
+    if (!face) return;
+    const idx = parseInt(face.dataset.saherIdx, 10);
+    const cs = studies[idx];
+    if (!cs) return;
+    if (cs.isLocked) {
+      if (typeof window.showLockedToast === 'function') {
+        window.showLockedToast(`"${cs.title}" is locked. Soon to be uploaded!`);
+      }
+      return;
     }
+    openDetail(cs);
   };
 
-  // Starfield setup
-  let stars = [];
-  function initStars() {
-    if (!canvas) return;
-    canvas.width = window.innerWidth;
-    canvas.height = window.innerHeight;
-    stars = Array.from({ length: 140 }, () => ({
-      x: Math.random() * canvas.width,
-      y: Math.random() * canvas.height,
-      r: Math.random() * 1.4 + 0.3,
-      a: Math.random() * 0.65 + 0.2,
-      da: (Math.random() - 0.5) * 0.015
-    }));
-  }
-
-  function tick() {
-    if (!isOpen) return;
-
-    if (canvas) {
-      const ctx = canvas.getContext('2d');
-      ctx.clearRect(0, 0, canvas.width, canvas.height);
-      stars.forEach(s => {
-        s.a = Math.max(0.15, Math.min(0.9, s.a + s.da));
-        if (s.a <= 0.15 || s.a >= 0.9) s.da *= -1;
-        ctx.fillStyle = `rgba(225, 220, 255, ${s.a.toFixed(2)})`;
-        ctx.beginPath();
-        ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-        ctx.fill();
-      });
-    }
-
-    if (window.innerWidth > 900) {
-      const scale = Math.min(1, (window.innerWidth * 0.8) / 700, (window.innerHeight * 0.58) / 480);
-      planetState.forEach((st, i) => {
-        if (!paused) st.angle += st.speed;
-        const x = Math.cos(st.angle) * st.rx * scale;
-        const y = Math.sin(st.angle) * st.ry * scale;
-        const el = planetEls[i];
-        if (el) {
-          el.style.transform = `translate(calc(-50% + ${x.toFixed(1)}px), calc(-50% + ${y.toFixed(1)}px))`;
-        }
-      });
-    }
-
-    rafId = requestAnimationFrame(tick);
-  }
-
-  archive.addEventListener('mousemove', (e) => {
-    if (!isOpen || !plane || window.innerWidth <= 900) return;
-    const nx = (e.clientX / window.innerWidth - 0.5) * 2;
-    const ny = (e.clientY / window.innerHeight - 0.5) * 2;
-    plane.style.transform = `rotateX(${(-ny * 8).toFixed(2)}deg) rotateY(${(nx * 10).toFixed(2)}deg)`;
-  });
+  if (detailClose) detailClose.onclick = closeDetail;
+  if (detailBackdrop) detailBackdrop.onclick = closeDetail;
 
   const openArchive = () => {
-    isOpen = true;
-    initStars();
     archive.classList.add('is-open');
     archive.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = requestAnimationFrame(tick);
   };
 
   const closeArchive = () => {
-    isOpen = false;
-    if (rafId) cancelAnimationFrame(rafId);
-    rafId = null;
+    closeDetail();
     archive.classList.remove('is-open');
     archive.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
@@ -667,11 +619,11 @@ function initProjectsArchive(studies) {
   btn.onclick = openArchive;
   if (closeBtn) closeBtn.onclick = closeArchive;
   if (escBtn) escBtn.onclick = closeArchive;
-  window.addEventListener('resize', () => {
-    if (isOpen) initStars();
-  });
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && archive.classList.contains('is-open')) {
+    if (e.key !== 'Escape') return;
+    if (detailModal && detailModal.classList.contains('is-open')) {
+      closeDetail();
+    } else if (archive.classList.contains('is-open')) {
       closeArchive();
     }
   });

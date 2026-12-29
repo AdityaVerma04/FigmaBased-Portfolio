@@ -716,48 +716,43 @@
       </div>
     </section>
 
-    <!-- Fullscreen All-Projects Galaxy Experience -->
-    <div class="projects-archive projects-galaxy" id="projectsArchive" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
-      <canvas class="galaxy-bg-canvas" id="galaxyBgCanvas" aria-hidden="true"></canvas>
-
-      <div class="galaxy-topbar">
-        <button type="button" class="arch-back-btn" id="archCloseBtn">
-          <span aria-hidden="true">←</span>
-          <span>Back to deck</span>
-        </button>
-
-        <div class="galaxy-header-center">
-          <span class="arch-eyebrow">PROJECT UNIVERSE</span>
-          <h3 id="archiveTitle">Work Galaxy <span class="arch-total-badge" id="archTotalBadge">06</span></h3>
-        </div>
-
-        <button type="button" class="arch-esc-btn" id="archEscBtn" aria-label="Close galaxy">ESC</button>
-      </div>
-
-      <div class="galaxy-filter-bar" id="archFilterBar" aria-label="Filter galaxy projects"></div>
-
-      <div class="galaxy-space" id="galaxySpace">
-        <div class="galaxy-plane" id="galaxyPlane">
-          <div class="galaxy-core" aria-hidden="true">
-            <div class="galaxy-core-pulse"></div>
-            <div class="galaxy-core-inner">
-              <span>WORK</span>
-              <small id="galaxyCoreCount">06</small>
-            </div>
+    <!-- Fullscreen All-Projects View (Saherkp-inspired Tactile Grid + Figma Backdrop) -->
+    <div class="projects-archive saher-archive" id="projectsArchive" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+      <div class="saher-archive-scroll">
+        <div class="saher-archive-inner">
+          <div class="saher-nav-row">
+            <button type="button" class="arch-back-btn" id="archCloseBtn">
+              <span aria-hidden="true">←</span>
+              <span>Back to deck</span>
+            </button>
+            <button type="button" class="arch-esc-btn" id="archEscBtn" aria-label="Close all projects">ESC</button>
           </div>
-          <div class="galaxy-orbits" id="galaxyOrbits"></div>
-          <div class="galaxy-nodes" id="galaxyNodes"></div>
+
+          <header class="saher-head">
+            <h2 id="archiveTitle">Projects</h2>
+            <div class="saher-filters" id="archFilterBar" role="group" aria-label="Filter projects"></div>
+          </header>
+
+          <div class="saher-cards" id="saherCards" role="list"></div>
         </div>
       </div>
 
-      <div class="galaxy-hud" id="galaxyHud" aria-live="polite">
-        <div class="galaxy-hud-thumb" id="galaxyHudThumb"></div>
-        <div class="galaxy-hud-info">
-          <div class="galaxy-hud-meta" id="galaxyHudMeta">HOVER ANY PLANET TO INSPECT</div>
-          <h4 id="galaxyHudTitle">Select a project in orbit</h4>
-          <p id="galaxyHudSummary">Move your cursor to tilt the galaxy. Click any node to launch its showcase.</p>
+      <!-- 2-Column Project Detail Modal -->
+      <div class="saher-detail-modal" id="saherDetailModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="saherModalTitle">
+        <div class="saher-detail-backdrop" id="saherDetailBackdrop"></div>
+        <div class="saher-detail-in">
+          <div class="saher-detail-media" id="saherModalMedia"></div>
+          <div class="saher-detail-content">
+            <div class="saher-detail-top">
+              <h3 class="saher-detail-name" id="saherModalTitle"></h3>
+              <button type="button" class="saher-detail-close" id="saherModalClose">Close</button>
+            </div>
+            <p class="saher-detail-short" id="saherModalShort"></p>
+            <dl class="saher-detail-dl" id="saherModalDl"></dl>
+            <div class="saher-detail-tags" id="saherModalTags"></div>
+            <a class="saher-detail-link" id="saherModalLink" href="#">Open Full Showcase ↗</a>
+          </div>
         </div>
-        <span class="galaxy-hud-cta" id="galaxyHudCta">Explore ↗</span>
       </div>
     </div>
 
