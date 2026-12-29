@@ -4182,6 +4182,301 @@ body.fullscreen .kb-more-btn {
 /* ------------------------------------------------------------------ */
 /*  12. TOOLKIT / TOOLS GRID                                           */
 /* ------------------------------------------------------------------ */
+/* ------------------------------------------------------------------ */
+/*  12b. TOOLKIT — 3D CURVED CYLINDER SCROLL CAROUSEL                  */
+/* ------------------------------------------------------------------ */
+#toolkit.tk-cylinder-section {
+  height: 330vh;
+  max-width: 1240px;
+  padding: 0;
+  position: relative;
+}
+
+.tk-stk {
+  position: sticky;
+  top: 0;
+  height: 100vh;
+  width: 100%;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: calc(var(--topbar-h, 52px) + 22px) 32px 26px;
+}
+
+body.fullscreen .tk-stk {
+  padding: calc(var(--topbar-h, 52px) + 26px) var(--section-px, 64px) 28px;
+}
+
+.tk-head {
+  position: relative;
+  z-index: 20;
+  max-width: 560px;
+}
+
+.tk-head .frame-tag {
+  position: static;
+  margin-bottom: 6px;
+}
+
+.tk-head .eyebrow {
+  margin-bottom: 4px;
+}
+
+.tk-head h2 {
+  margin-bottom: 0;
+}
+
+.tk-stage {
+  position: relative;
+  flex: 1;
+  display: grid;
+  place-items: center;
+  cursor: grab;
+  user-select: none;
+  touch-action: pan-y;
+}
+
+.tk-stage.is-dragging {
+  cursor: grabbing;
+}
+
+.tk-flank {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  font-family: var(--mono);
+  font-size: 11px;
+  letter-spacing: 0.22em;
+  color: rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+  z-index: 2;
+}
+
+.tk-flank--left {
+  left: 0;
+}
+
+.tk-flank--right {
+  right: 0;
+}
+
+.tk-perspective {
+  width: 100%;
+  height: 100%;
+  display: grid;
+  place-items: center;
+  perspective: 820px;
+  perspective-origin: 50% 34%;
+  overflow: visible;
+}
+
+.tk-tilt {
+  transform-style: preserve-3d;
+  transform: translateY(-8px) rotateZ(-14deg) rotateX(4deg) scale(0.92);
+}
+
+.tk-ring {
+  position: relative;
+  width: 0;
+  height: 0;
+  transform-style: preserve-3d;
+  will-change: transform;
+}
+
+/* Curved 6-Strip Tool Card */
+.tk-cyl-card {
+  position: absolute;
+  left: -108px;
+  top: -136px;
+  width: 216px;
+  height: 272px;
+  transform-style: preserve-3d;
+  will-change: transform, filter;
+}
+
+.tk-cyl-strip {
+  position: absolute;
+  inset: 0;
+  transform-style: preserve-3d;
+  backface-visibility: visible;
+  pointer-events: none;
+}
+
+.tk-cyl-face {
+  position: absolute;
+  inset: 0;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 20px 18px;
+  background: linear-gradient(160deg, #1b1a26 0%, #100f17 100%);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 20px;
+  color: #ffffff;
+}
+
+.tk-cyl-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+
+.tk-cyl-badge {
+  font-family: var(--mono);
+  font-size: 9.5px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  color: rgba(255, 255, 255, 0.78);
+}
+
+.tk-cyl-num {
+  font-family: var(--mono);
+  font-size: 10px;
+  color: rgba(255, 255, 255, 0.42);
+}
+
+.tk-cyl-icon {
+  width: 64px;
+  height: 64px;
+  border-radius: 18px;
+  display: grid;
+  place-items: center;
+  background: rgba(255, 255, 255, 0.05);
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  margin: auto 0;
+}
+
+.tk-cyl-icon svg,
+.tk-cyl-icon img {
+  width: 34px;
+  height: 34px;
+  object-fit: contain;
+  display: block;
+}
+
+.tk-cyl-info h3 {
+  font-family: var(--display);
+  font-size: 20px;
+  font-weight: 700;
+  letter-spacing: -0.025em;
+  margin: 0 0 4px;
+  color: #ffffff;
+}
+
+.tk-cyl-info p {
+  font-size: 11.5px;
+  line-height: 1.4;
+  color: var(--text-secondary);
+  margin: 0;
+}
+
+/* Bottom Readout Bar */
+.tk-readout {
+  position: relative;
+  z-index: 20;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  font-size: 13px;
+}
+
+.tk-readout-num {
+  font-family: var(--mono);
+  font-size: 11.5px;
+  color: var(--accent-light);
+}
+
+.tk-readout-sep {
+  color: var(--text-faint);
+}
+
+.tk-readout-name {
+  font-family: var(--display);
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.tk-readout-role {
+  color: var(--text-secondary);
+  font-size: 12.5px;
+  flex: 1;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.tk-readout-hint {
+  font-family: var(--mono);
+  font-size: 10.5px;
+  color: var(--text-faint);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 900px) {
+  #toolkit.tk-cylinder-section {
+    height: auto;
+    padding: 84px var(--section-px, 24px);
+  }
+
+  .tk-stk {
+    position: relative;
+    height: auto;
+    padding: 0;
+    overflow: visible;
+    gap: 24px;
+  }
+
+  .tk-flank,
+  .tk-readout-hint {
+    display: none;
+  }
+
+  .tk-perspective {
+    perspective: none;
+  }
+
+  .tk-tilt {
+    transform: none;
+    width: 100%;
+  }
+
+  .tk-ring {
+    width: 100%;
+    height: auto;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    transform: none !important;
+  }
+
+  .tk-cyl-card {
+    position: relative;
+    left: auto;
+    top: auto;
+    width: 100%;
+    height: 200px;
+    transform: none !important;
+    filter: none !important;
+  }
+
+  .tk-cyl-strip:not(:first-child) {
+    display: none;
+  }
+
+  .tk-cyl-strip:first-child {
+    transform: none !important;
+    clip-path: none !important;
+  }
+}
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

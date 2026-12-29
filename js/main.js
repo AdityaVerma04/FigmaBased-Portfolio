@@ -1075,6 +1075,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initEyeBlink();
   initMagneticElements();
   initAmbientMusic();
+  initToolkitCylinder();
 });
 
 // ── Ambient Music Player (Desktop & Tablet) ────────────────
@@ -1978,4 +1979,217 @@ function initCursor() {
       label.textContent = "";
     }
   });
+}
+
+// ── Toolkit 3D Curved Cylinder Scroll Carousel ──────────────
+function initToolkitCylinder() {
+  const sec = document.getElementById('toolkit');
+  const stage = document.getElementById('tkStage');
+  const ring = document.getElementById('tkRing');
+  const rNum = document.getElementById('tkReadoutNum');
+  const rName = document.getElementById('tkReadoutName');
+  const rRole = document.getElementById('tkReadoutRole');
+  if (!sec || !stage || !ring) return;
+
+  const TOOLS = [
+    {
+      name: 'Figma',
+      role: 'UI/UX, Components & Prototypes',
+      badge: 'Primary',
+      icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`
+    },
+    {
+      name: 'HTML5 / CSS / JS',
+      role: 'Front-End & Creative Web Design',
+      badge: 'Dev',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#F7DF1E" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"></polyline><polyline points="8 6 2 12 8 18"></polyline><line x1="14" y1="4" x2="10" y2="20" stroke="#FF7A59"></line></svg>`
+    },
+    {
+      name: 'Miro',
+      role: 'Research, Mapping & User Flows',
+      badge: 'Research',
+      icon: `<img src="assets/miro_icon.png" alt="Miro" loading="lazy">`
+    },
+    {
+      name: 'Notion',
+      role: 'Product Docs & Specifications',
+      badge: 'Workflow',
+      icon: `<svg viewBox="0 0 24 24" fill="currentColor" color="#FFFFFF"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.83c-.467-.373-.933-.653-2.146-.56L2.686 2.156c-.373.047-.466.28-.28.467l2.053 1.585zm1.539 3.545v13.62c0 .84.42 1.12 1.353 1.073l13.68-.84c.886-.046 1.073-.606 1.073-1.26V6.96c0-.653-.326-.98-1.026-.933l-14.1 1.026c-.746.047-.98.327-.98.7zm12.366.84c.093.42 0 .84-.42.887l-1.026.186v10.543c-.653.373-1.306.56-1.866.56-.933 0-1.26-.28-1.96-1.12l-4.713-7.37v7.09l1.493.327c.093.047.14.327.093.42-.047.093-.28.187-.653.187l-2.753.186c-.093 0-.14-.233-.093-.373l1.12-.233V9.387L8.14 9.247c-.093-.047-.047-.327.047-.373l2.846-.234 5.32 8.07V9.76l-1.26-.14c-.093-.047-.093-.327.047-.373l3.22-.187z"/></svg>`
+    },
+    {
+      name: 'AI-Assisted Tools',
+      role: 'Cursor, Claude & Front-End AI',
+      badge: 'AI Build',
+      icon: `<svg viewBox="0 0 24 24" fill="none" stroke="#C084FC" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2L14.4 7.6L20 10L14.4 12.4L12 18L9.6 12.4L4 10L9.6 7.6L12 2Z" fill="rgba(192, 132, 252, 0.25)"/><path d="M19 16L20 18.5L22.5 19.5L20 20.5L19 23L18 20.5L15.5 19.5L18 18.5L19 16Z" fill="#C084FC"/></svg>`
+    },
+    {
+      name: 'VS Code',
+      role: 'Code Editing & Environment',
+      badge: 'Editor',
+      icon: `<img src="assets/vscode_icon.png" alt="VS Code" loading="lazy">`
+    },
+    {
+      name: 'FigJam',
+      role: 'Whiteboarding, Flowcharts & Ideation',
+      badge: 'Collab',
+      icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`
+    },
+    {
+      name: 'Framer',
+      role: 'Interactive Prototyping & Web Publishing',
+      badge: 'No-Code',
+      icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 2h16v7h-8zM4 9h8l8 7H4zM4 16h8v7z" fill="#0055FF"/></svg>`
+    },
+    {
+      name: 'Procreate',
+      role: 'Digital Illustration & Visual Concepts',
+      badge: 'Visuals',
+      icon: `<img src="assets/procreate_icon.png" alt="Procreate" loading="lazy">`
+    },
+    {
+      name: 'Photoshop',
+      role: 'Image Editing, Mockups & Visual Assets',
+      badge: 'Design',
+      icon: `<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5.5" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/><text x="5.2" y="16" fill="#31A8FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.5">Ps</text></svg>`
+    },
+    {
+      name: 'Premiere Pro',
+      role: 'Motion Design, Video Demos & Editing',
+      badge: 'Motion',
+      icon: `<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5.5" fill="#00005B" stroke="#9999FF" stroke-width="1.5"/><text x="5.2" y="16" fill="#9999FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.5">Pr</text></svg>`
+    }
+  ];
+
+  const COUNT = TOOLS.length;
+  const STEP_DEG = 360 / COUNT;
+  const RADIUS = 405;
+  const STRIPS = 6;
+  const STRIP_W = 216 / STRIPS;
+
+  ring.innerHTML = TOOLS.map((tool, i) => {
+    const cardAngle = i * STEP_DEG;
+    const faceHtml = `
+      <div class="tk-cyl-face">
+        <div class="tk-cyl-top">
+          <span class="tk-cyl-badge">${escapeHtml(tool.badge)}</span>
+          <span class="tk-cyl-num">${String(i + 1).padStart(2, '0')}</span>
+        </div>
+        <div class="tk-cyl-icon">${tool.icon}</div>
+        <div class="tk-cyl-info">
+          <h3>${escapeHtml(tool.name)}</h3>
+          <p>${escapeHtml(tool.role)}</p>
+        </div>
+      </div>
+    `;
+    const stripsHtml = Array.from({ length: STRIPS }, (_, s) => {
+      const stripAngle = (s - 2.5) * 4.5;
+      const left = Math.round(s * STRIP_W);
+      const right = Math.round((STRIPS - 1 - s) * STRIP_W);
+      return `
+        <div class="tk-cyl-strip" style="transform:rotateY(${stripAngle}deg) translateZ(${RADIUS}px);clip-path:inset(0px ${right}px 0px ${left}px round 20px);">
+          ${faceHtml}
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <div class="tk-cyl-card" role="listitem" data-tk-idx="${i}" style="transform:rotateY(${cardAngle.toFixed(2)}deg);">
+        ${stripsHtml}
+      </div>
+    `;
+  }).join('');
+
+  const cardEls = [...ring.querySelectorAll('.tk-cyl-card')];
+  let dragOffset = 0;
+  let dragVel = 0;
+  let isDragging = false;
+  let lastX = 0;
+  let lastRenderedRot = null;
+
+  function renderCylinder() {
+    if (window.innerWidth <= 900) return;
+
+    const rect = sec.getBoundingClientRect();
+    const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
+    const p = Math.max(0, Math.min(1, -rect.top / denom));
+    const scrollRot = -p * (360 - STEP_DEG);
+
+    if (!isDragging && Math.abs(dragVel) > 0.02) {
+      dragOffset += dragVel;
+      dragVel *= 0.92;
+    }
+
+    const totalRot = scrollRot + dragOffset;
+    if (lastRenderedRot === null || Math.abs(totalRot - lastRenderedRot) > 0.01) {
+      lastRenderedRot = totalRot;
+      ring.style.transform = `rotateY(${totalRot.toFixed(2)}deg)`;
+
+      let bestIdx = 0;
+      let bestAbs = 999;
+
+      cardEls.forEach((el, i) => {
+        const rel = (((i * STEP_DEG + totalRot) % 360) + 540) % 360 - 180;
+        const absRel = Math.abs(rel);
+        if (absRel < bestAbs) {
+          bestAbs = absRel;
+          bestIdx = i;
+        }
+        const facing = Math.cos((rel * Math.PI) / 180);
+        const bright = 0.28 + 0.72 * Math.max(0, (facing + 1) / 2);
+        el.style.filter = `brightness(${bright.toFixed(2)})`;
+      });
+
+      const active = TOOLS[bestIdx];
+      if (active) {
+        if (rNum) rNum.textContent = `${String(bestIdx + 1).padStart(2, '0')} / ${String(COUNT).padStart(2, '0')}`;
+        if (rName) rName.textContent = active.name;
+        if (rRole) rRole.textContent = active.role;
+      }
+    }
+
+    if (!isDragging && Math.abs(dragVel) > 0.02) {
+      requestAnimationFrame(renderCylinder);
+    }
+  }
+
+  stage.addEventListener('pointerdown', (e) => {
+    if (window.innerWidth <= 900) return;
+    isDragging = true;
+    lastX = e.clientX;
+    dragVel = 0;
+    stage.classList.add('is-dragging');
+    stage.setPointerCapture(e.pointerId);
+  });
+
+  stage.addEventListener('pointermove', (e) => {
+    if (!isDragging) return;
+    const dx = e.clientX - lastX;
+    lastX = e.clientX;
+    const delta = dx * 0.35;
+    dragOffset += delta;
+    dragVel = delta;
+    renderCylinder();
+  });
+
+  const endDrag = () => {
+    if (!isDragging) return;
+    isDragging = false;
+    stage.classList.remove('is-dragging');
+    requestAnimationFrame(renderCylinder);
+  };
+  stage.addEventListener('pointerup', endDrag);
+  stage.addEventListener('pointercancel', endDrag);
+
+  let ticking = false;
+  const onScroll = () => {
+    if (ticking) return;
+    ticking = true;
+    requestAnimationFrame(() => {
+      ticking = false;
+      renderCylinder();
+    });
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  renderCylinder();
 }

@@ -717,13 +717,37 @@
     </section>
 
     <!-- ─── 03 · TOOLKIT ─── -->
-    <section class="section" id="toolkit" data-frame="Toolkit" data-size="1440 × 640" data-fill="#1A1924"
+    <section class="section tk-cylinder-section" id="toolkit" data-frame="Toolkit" data-size="1440 × 640" data-fill="#1A1924"
       data-radius="12" data-layout="Auto" data-opacity="100%" data-blur="0 px">
 
-      <div class="frame-tag" aria-hidden="true">Frame · Toolkit</div>
-      <span class="eyebrow"><span class="eyebrow__badge">03</span> Toolkit</span>
-      <h2>What I design and build with.</h2>
+      <div class="tk-stk">
+        <div class="tk-head">
+          <div class="frame-tag" aria-hidden="true">Frame · Toolkit</div>
+          <span class="eyebrow"><span class="eyebrow__badge">03</span> Toolkit</span>
+          <h2>What I design and build with.</h2>
+        </div>
 
+        <div class="tk-stage" id="tkStage" aria-label="3D Toolkit Carousel">
+          <span class="tk-flank tk-flank--left" aria-hidden="true">DESIGN</span>
+          <span class="tk-flank tk-flank--right" aria-hidden="true">SYSTEMS</span>
+
+          <div class="tk-perspective">
+            <div class="tk-tilt">
+              <div class="tk-ring" id="tkRing" role="list"></div>
+            </div>
+          </div>
+        </div>
+
+        <div class="tk-readout" id="tkReadout" aria-live="polite">
+          <span class="tk-readout-num" id="tkReadoutNum">01 / 11</span>
+          <span class="tk-readout-sep" aria-hidden="true">·</span>
+          <strong class="tk-readout-name" id="tkReadoutName">Figma</strong>
+          <span class="tk-readout-role" id="tkReadoutRole">UI/UX, Components &amp; Prototypes</span>
+          <span class="tk-readout-hint">Scroll or drag ring</span>
+        </div>
+      </div>
+
+      <!-- ORIGINAL TOOLKIT GRID (COMMENTED OUT)
       <div class="tools-grid" role="list">
         <!-- Figma -->
         <div class="tool-card" role="listitem">
@@ -919,6 +943,7 @@
           <span class="tool-card-badge">Motion</span>
         </div>
       </div>
+      -->
     </section>
 
     <!-- ─── 04 · EXPERIENCE ─── -->
