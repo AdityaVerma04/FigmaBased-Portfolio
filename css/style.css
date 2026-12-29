@@ -4273,7 +4273,7 @@ body.fullscreen .tk-stk {
 
 .tk-tilt {
   transform-style: preserve-3d;
-  transform: translateY(-8px) rotateZ(-14deg) rotateX(4deg) scale(0.92);
+  transform: translateY(12px) rotateZ(-14deg) rotateX(4deg) scale(0.76);
 }
 
 .tk-ring {
@@ -4287,26 +4287,39 @@ body.fullscreen .tk-stk {
 /* Curved 6-Strip Tool Card */
 .tk-cyl-card {
   position: absolute;
-  left: -108px;
-  top: -136px;
-  width: 216px;
-  height: 272px;
+  left: 0;
+  top: 0;
+  width: 0;
+  height: 0;
   transform-style: preserve-3d;
   will-change: transform;
 }
 
 .tk-cyl-strip {
   position: absolute;
-  inset: 0;
-  transform-style: preserve-3d;
+  left: -18.5px;
+  top: -136px;
+  width: 37px;
+  height: 272px;
+  overflow: hidden;
   backface-visibility: hidden;
   -webkit-backface-visibility: hidden;
   pointer-events: none;
 }
 
+.tk-cyl-strip.is-first {
+  border-radius: 20px 0 0 20px;
+}
+
+.tk-cyl-strip.is-last {
+  border-radius: 0 20px 20px 0;
+}
+
 .tk-cyl-face {
   position: absolute;
-  inset: 0;
+  top: 0;
+  width: 216px;
+  height: 272px;
   display: flex;
   flex-direction: column;
   justify-content: space-between;

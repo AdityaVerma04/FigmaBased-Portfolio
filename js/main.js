@@ -2065,33 +2065,30 @@ function initToolkitCylinder() {
   const RADIUS = 430;
   const STRIPS = 6;
   const STRIP_W = 216 / STRIPS;
-  const STRIP_STEP_DEG = 4.8;
+  const STRIP_STEP_DEG = (STRIP_W / RADIUS) * (180 / Math.PI);
 
   ring.innerHTML = TOOLS.map((tool, i) => {
     const cardAngle = i * STEP_DEG;
-    const faceHtml = `
-      <div class="tk-cyl-face">
-        <div class="tk-cyl-top">
-          <span class="tk-cyl-badge">${escapeHtml(tool.badge)}</span>
-          <span class="tk-cyl-num">${String(i + 1).padStart(2, '0')}</span>
-        </div>
-        <div class="tk-cyl-icon">${tool.icon}</div>
-        <div class="tk-cyl-info">
-          <h3>${escapeHtml(tool.name)}</h3>
-          <p>${escapeHtml(tool.role)}</p>
-        </div>
+    const faceInnerHtml = `
+      <div class="tk-cyl-top">
+        <span class="tk-cyl-badge">${escapeHtml(tool.badge)}</span>
+        <span class="tk-cyl-num">${String(i + 1).padStart(2, '0')}</span>
+      </div>
+      <div class="tk-cyl-icon">${tool.icon}</div>
+      <div class="tk-cyl-info">
+        <h3>${escapeHtml(tool.name)}</h3>
+        <p>${escapeHtml(tool.role)}</p>
       </div>
     `;
     const stripsHtml = Array.from({ length: STRIPS }, (_, s) => {
       const stripAngle = (s - 2.5) * STRIP_STEP_DEG;
-      const left = Math.round(s * STRIP_W);
-      const right = Math.round((STRIPS - 1 - s) * STRIP_W);
-      let clip = `inset(0px ${right}px 0px ${left}px)`;
-      if (s === 0) clip = `inset(0px ${right}px 0px 0px round 20px 0px 0px 20px)`;
-      else if (s === STRIPS - 1) clip = `inset(0px 0px 0px ${left}px round 0px 20px 20px 0px)`;
+      const offsetX = Math.round(s * STRIP_W);
+      const cls = s === 0 ? 'is-first' : (s === STRIPS - 1 ? 'is-last' : '');
       return `
-        <div class="tk-cyl-strip" style="transform:rotateY(${stripAngle.toFixed(2)}deg) translateZ(${RADIUS}px);clip-path:${clip};">
-          ${faceHtml}
+        <div class="tk-cyl-strip ${cls}" style="transform:rotateY(${stripAngle.toFixed(2)}deg) translateZ(${RADIUS}px);">
+          <div class="tk-cyl-face" style="left:-${offsetX}px;">
+            ${faceInnerHtml}
+          </div>
         </div>
       `;
     }).join('');
