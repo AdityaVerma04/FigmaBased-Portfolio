@@ -278,16 +278,36 @@ function updateKabirWorkFrame(actFloat) {
   if (counter) {
     counter.textContent = `${String(ai + 1).padStart(2, '0')} / ${String(visibleCards.length).padStart(2, '0')}`;
   }
+
+  // Dust-vanish upward for .kb-head as scrolling starts
+  const head = document.getElementById('kbHead');
+  const deck = grid.querySelector('.kb-deck');
+  if (head) {
+    if (mob) {
+      head.style.opacity = '';
+      head.style.filter = '';
+      head.style.transform = '';
+      head.style.pointerEvents = '';
+      if (deck) deck.style.transform = '';
+    } else {
+      const denom = Math.max(1, visibleCards.length - 1);
+      const p = actFloat / denom;
+      const vanish = Math.max(0, Math.min(1, p / 0.12));
+      head.style.opacity = String(1 - vanish);
+      head.style.filter = vanish > 0 ? `blur(${(vanish * 14).toFixed(1)}px)` : 'none';
+      head.style.transform = `translateY(${(-vanish * 48).toFixed(1)}px) scale(${(1 - vanish * 0.04).toFixed(3)})`;
+      head.style.pointerEvents = vanish > 0.5 ? 'none' : 'auto';
+      if (deck) deck.style.transform = `translateY(calc(-50% + ${((1 - vanish) * 72).toFixed(1)}px))`;
+    }
+  }
 }
 
 function getWorkScrollProgress() {
   const sec = document.getElementById('work');
   if (!sec) return 0;
   const r = sec.getBoundingClientRect();
-  const stk = sec.querySelector('.kb-stk');
-  const startOffset = stk ? Math.max(0, stk.offsetTop) : 0;
-  const denom = Math.max(1, sec.offsetHeight - startOffset - window.innerHeight);
-  return Math.max(0, Math.min(1, (-r.top - startOffset) / denom));
+  const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
+  return Math.max(0, Math.min(1, -r.top / denom));
 }
 
 function bindKabirScroll() {
@@ -328,10 +348,8 @@ function setDeckActive(visiblePos) {
 
   if (window.innerWidth > 900 && visibleCards.length > 1) {
     const r = sec.getBoundingClientRect();
-    const stk = sec.querySelector('.kb-stk');
-    const startOffset = stk ? Math.max(0, stk.offsetTop) : 0;
-    const secTop = window.scrollY + r.top + startOffset;
-    const denom = Math.max(1, sec.offsetHeight - startOffset - window.innerHeight);
+    const secTop = window.scrollY + r.top;
+    const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
     const targetScroll = secTop + (targetIdx / (visibleCards.length - 1)) * denom;
     window.scrollTo({ top: targetScroll, behavior: 'smooth' });
   } else {
