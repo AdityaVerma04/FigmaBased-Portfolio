@@ -1116,6 +1116,43 @@ body.fullscreen .hero-name {
   font-size: clamp(24px, calc(var(--hero-avail) / 6.1), 400px);
 }
 
+/* ── Sculpted Curved-Notch Topbar (Fullscreen Only) ───────────────── */
+@media (min-width: 768px) {
+  body.fullscreen .topbar {
+    background: transparent;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    border-bottom-color: transparent;
+    padding: 0;
+    pointer-events: none;
+  }
+
+  body.fullscreen .topbar-left,
+  body.fullscreen .topbar-right {
+    height: var(--topbar-h);
+    background: rgba(20, 19, 26, 0.88);
+    backdrop-filter: blur(16px) saturate(150%);
+    -webkit-backdrop-filter: blur(16px) saturate(150%);
+    border-bottom: 1px solid rgba(255, 255, 255, 0.09);
+    pointer-events: auto;
+    transition: border-radius 0.36s ease, padding 0.36s ease, background 0.3s ease;
+  }
+
+  body.fullscreen .topbar-left {
+    padding: 0 24px 0 18px;
+    border-right: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom-right-radius: 24px;
+    box-shadow: 8px 8px 28px -12px rgba(0, 0, 0, 0.55);
+  }
+
+  body.fullscreen .topbar-right {
+    padding: 0 18px 0 24px;
+    border-left: 1px solid rgba(255, 255, 255, 0.09);
+    border-bottom-left-radius: 24px;
+    box-shadow: -8px 8px 28px -12px rgba(0, 0, 0, 0.55);
+  }
+}
+
 /* ── Concept 4 (Desktop >=1025px): Expanding Dynamic-Island Scrubber ── */
 .fs-navbar.fs-island-nav,
 .fs-navbar.fs-ruler-nav {
