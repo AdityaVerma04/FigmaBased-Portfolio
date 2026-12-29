@@ -2271,12 +2271,13 @@ p {
   top: 0;
   height: 100vh;
   width: 100%;
+  margin-top: -130px;
   overflow: hidden;
 }
 
 .kb-head {
   position: relative;
-  padding: 88px 32px 24px;
+  padding: 80px 32px 0;
   z-index: 40;
   text-align: left;
   display: flex;
@@ -2286,7 +2287,7 @@ p {
 }
 
 body.fullscreen .kb-head {
-  padding: 96px var(--section-px, 64px) 28px;
+  padding: 88px var(--section-px, 64px) 0;
   max-width: 820px;
 }
 
@@ -2660,6 +2661,7 @@ body.fullscreen .kb-counter {
   .kb-stk {
     position: relative;
     height: auto;
+    margin-top: 0;
     overflow: visible;
   }
 
