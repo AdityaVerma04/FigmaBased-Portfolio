@@ -436,7 +436,7 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
 
   const moreBtnHtml = otherStudies.length ? `
     <button type="button" class="kb-more-btn" id="kbMoreBtn">
-      <span>Other projects (${String(otherStudies.length).padStart(2, '0')})</span>
+      <span>All projects (${String(allStudies.length).padStart(2, '0')})</span>
       <span class="kb-more-arrow" aria-hidden="true">↗</span>
     </button>
   ` : '';
@@ -448,7 +448,7 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
     ${moreBtnHtml}
   `;
 
-  initMoreProjectsModal(otherStudies, startIndex);
+  initProjectsArchive(allStudies);
 
   grid.querySelectorAll('.kb-pick-item').forEach(btn => {
     btn.addEventListener('click', () => {
@@ -466,40 +466,152 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
   }
 }
 
-function initMoreProjectsModal(otherStudies, startIndex = 4) {
+function initProjectsArchive(studies) {
   const btn = document.getElementById('kbMoreBtn');
-  const modal = document.getElementById('kbMoreModal');
-  const gridEl = document.getElementById('kbMoreGrid');
-  const closeBtn = document.getElementById('kbMoreClose');
-  const backdrop = document.getElementById('kbMoreBackdrop');
-  if (!btn || !modal || !gridEl) return;
+  const archive = document.getElementById('projectsArchive');
+  const stage = document.getElementById('archStage');
+  const filterBar = document.getElementById('archFilterBar');
+  const viewSwitch = document.getElementById('archViewSwitch');
+  const totalBadge = document.getElementById('archTotalBadge');
+  const closeBtn = document.getElementById('archCloseBtn');
+  const escBtn = document.getElementById('archEscBtn');
+  const floatPreview = document.getElementById('archFloatPreview');
+  const floatImg = document.getElementById('archFloatImg');
+  const floatMeta = document.getElementById('archFloatMeta');
+  if (!btn || !archive || !stage) return;
 
-  gridEl.innerHTML = otherStudies.map((cs, idx) => {
-    const isLocked = !!cs.isLocked;
-    const numLabel = String(startIndex + idx + 1).padStart(2, '0');
-    const metaLabel = [cs.discipline || cs.client, cs.year].filter(Boolean).join(' · ') || 'Project';
-    const actionLabel = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'View UI Showcase ↗' : 'Read case study ↗');
-    return `
-      <a class="kb-more-card ${isLocked ? 'is-locked' : ''}"
-         href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
-         ${isLocked ? 'data-locked="true"' : ''}
-         aria-label="${escapeHtml(cs.title)}">
-        <div class="kb-more-cover">
-          ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
-          <span class="kb-more-num">${numLabel}</span>
-        </div>
-        <div class="kb-more-body">
-          <div class="kb-more-meta">${escapeHtml(metaLabel)}</div>
-          <h4>${escapeHtml(cs.title)}</h4>
-          <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
-          <span class="kb-more-action">${actionLabel}</span>
-        </div>
-      </a>
-    `;
-  }).join('');
+  let currentView = 'canvas';
+  let currentTag = 'all';
 
-  gridEl.onclick = (e) => {
-    const lockedCard = e.target.closest('.kb-more-card[data-locked="true"]');
+  if (totalBadge) {
+    totalBadge.textContent = String(studies.length).padStart(2, '0');
+  }
+
+  const tagSet = new Set();
+  studies.forEach(cs => (cs.tags || []).forEach(t => tagSet.add(t)));
+  if (filterBar) {
+    filterBar.innerHTML = [
+      `<button type="button" class="tag-btn active" data-arch-tag="all">All (${studies.length})</button>`,
+      ...[...tagSet].map(t => `<button type="button" class="tag-btn" data-arch-tag="${escapeHtml(t)}">${escapeHtml(t)}</button>`)
+    ].join('');
+
+    filterBar.onclick = (e) => {
+      const tagBtn = e.target.closest('[data-arch-tag]');
+      if (!tagBtn) return;
+      currentTag = tagBtn.dataset.archTag;
+      filterBar.querySelectorAll('.tag-btn').forEach(b => b.classList.toggle('active', b === tagBtn));
+      renderStage();
+    };
+  }
+
+  function getFiltered() {
+    if (currentTag === 'all') return studies;
+    return studies.filter(cs => (cs.tags || []).includes(currentTag));
+  }
+
+  function renderStage() {
+    const list = getFiltered();
+    if (floatPreview) floatPreview.classList.remove('is-visible');
+
+    if (currentView === 'canvas') {
+      stage.innerHTML = `
+        <div class="arch-canvas-grid">
+          ${list.map((cs, i) => {
+            const isLocked = !!cs.isLocked;
+            const spanClass = i === 0 ? 'is-hero-span' : (i === 1 ? 'is-wide-span' : '');
+            const num = String(studies.indexOf(cs) + 1).padStart(2, '0');
+            const statusText = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'UI Showcase ↗' : 'Case Study ↗');
+            return `
+              <a class="arch-card ${spanClass} ${isLocked ? 'is-locked' : ''}"
+                 href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
+                 ${isLocked ? 'data-locked="true"' : ''}
+                 aria-label="${escapeHtml(cs.title)}">
+                <div class="arch-card-cover">
+                  ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
+                  <span class="arch-card-frame">Frame ${num}</span>
+                  <span class="arch-card-status">${statusText}</span>
+                </div>
+                <div class="arch-card-body">
+                  <div class="arch-card-meta">${escapeHtml([cs.discipline || cs.client, cs.year].filter(Boolean).join(' · '))}</div>
+                  <h4>${escapeHtml(cs.title)}</h4>
+                  <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
+                  <div class="arch-card-tags">
+                    ${(cs.tags || []).map(t => `<span>${escapeHtml(t)}</span>`).join('')}
+                  </div>
+                </div>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else if (currentView === 'index') {
+      stage.innerHTML = `
+        <div class="arch-index-list">
+          ${list.map((cs) => {
+            const isLocked = !!cs.isLocked;
+            const num = String(studies.indexOf(cs) + 1).padStart(2, '0');
+            const cta = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'Open UI ↗' : 'Read Case ↗');
+            return `
+              <a class="arch-index-row ${isLocked ? 'is-locked' : ''}"
+                 href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
+                 ${isLocked ? 'data-locked="true"' : ''}
+                 data-preview-img="${escapeHtml(cs.coverImage || '')}"
+                 data-preview-meta="${escapeHtml([cs.discipline || cs.client, cs.year].filter(Boolean).join(' · '))}"
+                 aria-label="${escapeHtml(cs.title)}">
+                <span class="arch-idx-num">${num}</span>
+                <span class="arch-idx-title">${escapeHtml(cs.title)}</span>
+                <span class="arch-idx-disc">${escapeHtml(cs.discipline || cs.client || '')}</span>
+                <span class="arch-idx-year">${escapeHtml(cs.year || '')}</span>
+                <span class="arch-idx-cta">${cta}</span>
+              </a>
+            `;
+          }).join('')}
+        </div>
+      `;
+    } else {
+      stage.innerHTML = `
+        <div class="arch-orbit-wrap">
+          <div class="arch-orbit-track" id="archOrbitTrack">
+            ${list.map((cs) => {
+              const isLocked = !!cs.isLocked;
+              const num = String(studies.indexOf(cs) + 1).padStart(2, '0');
+              const statusText = isLocked ? '🔒 Locked' : (cs.type === 'ui' ? 'UI Showcase ↗' : 'Case Study ↗');
+              return `
+                <a class="arch-orbit-card ${isLocked ? 'is-locked' : ''}"
+                   href="${isLocked ? 'javascript:void(0);' : csHref(cs)}"
+                   ${isLocked ? 'data-locked="true"' : ''}
+                   aria-label="${escapeHtml(cs.title)}">
+                  <div class="arch-card-cover">
+                    ${cs.coverImage ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)}" loading="lazy">` : ''}
+                    <span class="arch-card-frame">${num}</span>
+                    <span class="arch-card-status">${statusText}</span>
+                  </div>
+                  <div class="arch-card-body">
+                    <div class="arch-card-meta">${escapeHtml([cs.discipline || cs.client, cs.year].filter(Boolean).join(' · '))}</div>
+                    <h4>${escapeHtml(cs.title)}</h4>
+                    <p>${escapeHtml(cs.summary || cs.tagline || '')}</p>
+                  </div>
+                </a>
+              `;
+            }).join('')}
+          </div>
+          <p class="arch-orbit-hint">Scroll horizontally or drag to orbit all projects</p>
+        </div>
+      `;
+      const track = document.getElementById('archOrbitTrack');
+      if (track) {
+        track.addEventListener('wheel', (e) => {
+          if (Math.abs(e.deltaY) > Math.abs(e.deltaX)) {
+            e.preventDefault();
+            track.scrollLeft += e.deltaY;
+          }
+        }, { passive: false });
+      }
+    }
+  }
+
+  stage.onclick = (e) => {
+    const lockedCard = e.target.closest('[data-locked="true"]');
     if (!lockedCard) return;
     e.preventDefault();
     if (typeof window.showLockedToast === 'function') {
@@ -508,21 +620,61 @@ function initMoreProjectsModal(otherStudies, startIndex = 4) {
     }
   };
 
-  const openModal = () => {
-    modal.classList.add('is-open');
-    modal.setAttribute('aria-hidden', 'false');
-  };
-  const closeModal = () => {
-    modal.classList.remove('is-open');
-    modal.setAttribute('aria-hidden', 'true');
+  stage.addEventListener('mousemove', (e) => {
+    if (currentView !== 'index' || !floatPreview) return;
+    const row = e.target.closest('.arch-index-row');
+    if (!row || !row.dataset.previewImg) {
+      floatPreview.classList.remove('is-visible');
+      return;
+    }
+    if (floatImg && floatImg.src !== row.dataset.previewImg) {
+      floatImg.src = row.dataset.previewImg;
+    }
+    if (floatMeta) floatMeta.textContent = row.dataset.previewMeta || '';
+    const x = Math.min(window.innerWidth - 300, e.clientX + 24);
+    const y = Math.min(window.innerHeight - 220, Math.max(84, e.clientY - 90));
+    floatPreview.style.transform = `translate3d(${x}px, ${y}px, 0) scale(1)`;
+    floatPreview.classList.add('is-visible');
+  });
+
+  stage.addEventListener('mouseleave', () => {
+    if (floatPreview) floatPreview.classList.remove('is-visible');
+  });
+
+  if (viewSwitch) {
+    viewSwitch.onclick = (e) => {
+      const vBtn = e.target.closest('[data-view]');
+      if (!vBtn) return;
+      currentView = vBtn.dataset.view;
+      viewSwitch.querySelectorAll('.arch-view-btn').forEach(b => {
+        const active = b === vBtn;
+        b.classList.toggle('is-active', active);
+        b.setAttribute('aria-selected', active ? 'true' : 'false');
+      });
+      renderStage();
+    };
+  }
+
+  const openArchive = () => {
+    renderStage();
+    archive.classList.add('is-open');
+    archive.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
   };
 
-  btn.onclick = openModal;
-  if (closeBtn) closeBtn.onclick = closeModal;
-  if (backdrop) backdrop.onclick = closeModal;
+  const closeArchive = () => {
+    archive.classList.remove('is-open');
+    archive.setAttribute('aria-hidden', 'true');
+    document.body.style.overflow = '';
+    if (floatPreview) floatPreview.classList.remove('is-visible');
+  };
+
+  btn.onclick = openArchive;
+  if (closeBtn) closeBtn.onclick = closeArchive;
+  if (escBtn) escBtn.onclick = closeArchive;
   document.addEventListener('keydown', (e) => {
-    if (e.key === 'Escape' && modal.classList.contains('is-open')) {
-      closeModal();
+    if (e.key === 'Escape' && archive.classList.contains('is-open')) {
+      closeArchive();
     }
   });
 }

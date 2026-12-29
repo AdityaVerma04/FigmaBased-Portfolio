@@ -716,18 +716,36 @@
       </div>
     </section>
 
-    <!-- Other Projects Drawer / Modal -->
-    <div class="kb-more-modal" id="kbMoreModal" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="kbMoreModalTitle">
-      <div class="kb-more-backdrop" id="kbMoreBackdrop"></div>
-      <div class="kb-more-dialog">
-        <div class="kb-more-head">
-          <div>
-            <span class="kb-more-eyebrow">Archive &amp; Upcoming</span>
-            <h3 id="kbMoreModalTitle">Other Projects</h3>
+    <!-- Fullscreen All-Projects Archive Experience -->
+    <div class="projects-archive" id="projectsArchive" aria-hidden="true" role="dialog" aria-modal="true" aria-labelledby="archiveTitle">
+      <div class="arch-topbar">
+        <div class="arch-topbar-left">
+          <button type="button" class="arch-back-btn" id="archCloseBtn">
+            <span aria-hidden="true">←</span>
+            <span>Back to deck</span>
+          </button>
+          <div class="arch-title-wrap">
+            <span class="arch-eyebrow">ARCHIVE · ALL WORK</span>
+            <h3 id="archiveTitle">Projects Vault <span class="arch-total-badge" id="archTotalBadge">06</span></h3>
           </div>
-          <button type="button" class="kb-more-close" id="kbMoreClose" aria-label="Close other projects">&times;</button>
         </div>
-        <div class="kb-more-grid" id="kbMoreGrid"></div>
+
+        <div class="arch-view-switch" id="archViewSwitch" role="tablist" aria-label="Archive layout mode">
+          <button type="button" class="arch-view-btn is-active" data-view="canvas" role="tab" aria-selected="true">Canvas</button>
+          <button type="button" class="arch-view-btn" data-view="index" role="tab" aria-selected="false">Index</button>
+          <button type="button" class="arch-view-btn" data-view="orbit" role="tab" aria-selected="false">Orbit</button>
+        </div>
+
+        <button type="button" class="arch-esc-btn" id="archEscBtn" aria-label="Close archive">ESC</button>
+      </div>
+
+      <div class="arch-filter-bar" id="archFilterBar" aria-label="Filter archive projects"></div>
+
+      <div class="arch-stage" id="archStage"></div>
+
+      <div class="arch-float-preview" id="archFloatPreview" aria-hidden="true">
+        <img src="" alt="" id="archFloatImg">
+        <span class="arch-float-meta" id="archFloatMeta"></span>
       </div>
     </div>
 
