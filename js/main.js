@@ -1982,69 +1982,283 @@ function initCursor() {
   });
 }
 
-// ── Certificates 3D Scroll Helix (Martin Portfolio Exact Canvas) ─
+// ── Certificates 3D Three.js Ribbon & Liquid Cards (MARTIN FINAL) ──
 function initCertificatesHelix() {
   const track = document.getElementById('hxTrack');
-  const c = document.getElementById('martinCanvas');
-  const D = window.MARTIN_HELIX_FRAMES;
-  if (!track || !c || !Array.isArray(D) || !D.length) return;
+  const stage = document.getElementById('hxStage');
+  const glWrap = document.getElementById('hxGl');
+  const hero = document.getElementById('hxHero');
+  const l1 = document.getElementById('hxL1');
+  const l2 = document.getElementById('hxL2');
+  const down = document.getElementById('hxDown');
+  if (!track || !stage || !glWrap || typeof THREE === 'undefined') return;
 
-  const g = c.getContext('2d');
-  const FPS = 24;
-  const START = Math.round(2.5 * FPS);
-  const F = D.map(d => {
-    const i = new Image();
-    i.src = 'data:image/webp;base64,' + d;
-    return i;
+  // [bg, fg, titleLines, subtitle, accent, url]
+  const CERTS = [
+    ['#f5f4f8', '#0e0d15', ['FOUNDATIONS', 'OF UX DESIGN'], 'Google · Coursera', '#4285F4', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
+    ['#14131c', '#ffffff', ['FIGMA UI/UX', 'ESSENTIALS'], 'Daniel Walter Scott · Udemy', '#8c6fff', 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'],
+    ['#8c6fff', '#ffffff', ['FIGMA UI/UX', 'ADVANCED'], 'Daniel Walter Scott · Udemy', '#0e0d15', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/'],
+    ['#f5f4f8', '#0e0d15', ['UX RESEARCH', '& WIREFRAMES'], 'Google · Coursera', '#34A853', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
+    ['#1b1927', '#ffffff', ['DESIGN', 'SYSTEMS'], 'Udemy · Figma', '#8c6fff', 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'],
+    ['#ffffff', '#0e0d15', ['INTERACTIVE', 'PROTOTYPING'], 'Udemy · Figma', '#6b2fb3', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/'],
+    ['#14131c', '#ffffff', ['VERIFIED', 'CREDENTIAL'], 'Coursera · Google', '#4285F4', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
+    ['#f5f4f8', '#0e0d15', ['UI/UX', 'MASTERY'], 'Daniel Walter Scott · Udemy', '#8c6fff', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/']
+  ];
+
+  function drawCard(cv, [bg, fg, lines, sub, acc]) {
+    cv.width = 640;
+    cv.height = 440;
+    const g = cv.getContext('2d');
+    g.fillStyle = bg;
+    g.fillRect(0, 0, 640, 440);
+    g.fillStyle = fg;
+    g.globalAlpha = 0.65;
+    g.font = '500 15px "IBM Plex Mono", monospace';
+    g.fillText(sub.toUpperCase(), 24, 34);
+    g.fillText('VERIFIED ↗', 515, 34);
+    g.globalAlpha = 1;
+
+    const big = lines.length > 1 ? 66 : 110;
+    lines.forEach((l, i) => {
+      let z = big;
+      do {
+        g.font = `700 ${z--}px "Space Grotesk", sans-serif`;
+      } while (g.measureText(l).width > 590 && z > 20);
+      g.fillText(l, 24, 72 + big * 0.96 * (i + 1));
+    });
+
+    const y = Math.max(296, 102 + big * 0.96 * lines.length);
+    const gr = g.createLinearGradient(0, y, 640, 440);
+    gr.addColorStop(0, acc);
+    gr.addColorStop(1, '#b4a3ff');
+    g.fillStyle = gr;
+    g.fillRect(24, y, 592, 416 - y);
+
+    g.fillStyle = 'rgba(255,255,255,0.9)';
+    g.font = '600 14px "IBM Plex Mono", monospace';
+    g.fillText('CLICK TO VERIFY CREDENTIAL ↗', 42, y + (416 - y) / 2 + 5);
+  }
+
+  const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+  glWrap.appendChild(renderer.domElement);
+  const scene = new THREE.Scene();
+  const cam = new THREE.OrthographicCamera(0, 1, 0, 1, -5000, 5000);
+
+  // Exact MARTIN FINAL ribbon route
+  const K = [
+    [0.04, 1.2, 0.125], [0.11, 0.98, 0.125], [0.33, 0.79, 0.125], [0.53, 0.72, 0.125],
+    [0.75, 0.70, 0.135], [0.91, 0.66, 0.18], [0.96, 0.61, 0.23], [0.85, 0.57, 0.28],
+    [0.60, 0.53, 0.31], [0.32, 0.46, 0.30], [0.11, 0.38, 0.25], [0.04, 0.30, 0.17],
+    [0.16, 0.23, 0.13], [0.40, 0.22, 0.12], [0.62, 0.17, 0.12], [0.82, 0.07, 0.125],
+    [1.02, -0.08, 0.13], [1.2, -0.22, 0.135]
+  ];
+  const curve = (i, j, n) => {
+    const a = K[Math.max(0, i - 1)][n];
+    const b = K[i][n];
+    const c = K[i + 1][n];
+    const d = K[Math.min(K.length - 1, i + 2)][n];
+    const u = j / 60;
+    return 0.5 * (2 * b + (c - a) * u + (2 * a - 5 * b + 4 * c - d) * u * u + (3 * b - a - 3 * c + d) * u * u * u);
+  };
+
+  let W = 1, H = 1, path = [], knot = [];
+  function resize() {
+    W = stage.clientWidth;
+    H = stage.clientHeight;
+    if (!W || !H) return;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+    renderer.setSize(W, H);
+    cam.right = W;
+    cam.top = 0;
+    cam.bottom = H;
+    cam.updateProjectionMatrix();
+
+    let c = 0, prev;
+    path = [];
+    knot = [];
+    for (let i = 0; i < K.length - 1; i++) {
+      for (let j = 0; j < 60; j++) {
+        const p = { x: curve(i, j, 0) * W, y: curve(i, j, 1) * H, h: curve(i, j, 2) * H };
+        if (prev) c += Math.hypot(p.x - prev.x, p.y - prev.y) / (1.45 * (p.h + prev.h) / 2);
+        p.c = c;
+        if (!j) knot.push(c);
+        path.push(p);
+        prev = p;
+      }
+    }
+    knot.push(c);
+  }
+
+  function at(c) {
+    let l = 0, r = path.length - 1;
+    while (r - l > 1) {
+      const m = (l + r) >> 1;
+      path[m].c < c ? (l = m) : (r = m);
+    }
+    const a = path[l], b = path[r];
+    const u = Math.min(1, Math.max(0, (c - a.c) / (b.c - a.c || 1)));
+    return { x: a.x + (b.x - a.x) * u, y: a.y + (b.y - a.y) * u, h: a.h + (b.h - a.h) * u };
+  }
+
+  const pos = i => {
+    const n = Math.floor(i);
+    const a = knot[n];
+    const b = knot[Math.min(n + 1, knot.length - 1)];
+    return a + (b - a) * (i - n);
+  };
+
+  const line = (t, k) => {
+    if (t <= k[0][0]) return k[0][1];
+    for (let i = 1; i < k.length; i++) {
+      if (t <= k[i][0]) return k[i - 1][1] + (k[i][1] - k[i - 1][1]) * (t - k[i - 1][0]) / (k[i][0] - k[i - 1][0]);
+    }
+    return k[k.length - 1][1];
+  };
+
+  const SEG = 48;
+  const textures = CERTS.map(() => new THREE.CanvasTexture(document.createElement('canvas')));
+  const meshes = [];
+  for (let i = 0; i < 40; i++) {
+    const geo = new THREE.PlaneGeometry(1, 1, SEG, 1);
+    const mesh = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({ map: textures[i % CERTS.length], side: THREE.DoubleSide }));
+    mesh.frustumCulled = false;
+    scene.add(mesh);
+    meshes.push(mesh);
+  }
+
+  function ribbon(t) {
+    const on = t > 3.25 && t < 6.2;
+    textures.forEach(x => { x.anisotropy = renderer.capabilities.getMaxAnisotropy(); });
+    const head = pos(line(t, [[3.25, 0], [3.4, 1], [3.7, 2.3], [4, 3.7], [4.3, 5.3], [4.6, 10.5], [4.9, 14], [5.2, 17]]));
+    const tail = t < 4.5 ? 0 : pos(line(t, [[4.5, 0], [4.9, 5.5], [5.2, 9.5], [5.5, 12.3], [5.8, 14.7], [6.15, 16.8]]));
+    const flow = line(t, [[3.25, 0], [4.3, pos(5.3)], [5.2, pos(5.3) + 9], [6.2, pos(5.3) + 14]]);
+    const first = Math.floor(tail - flow);
+
+    meshes.forEach((m, k) => {
+      const n = first + k;
+      const start = flow + n + 0.025;
+      const a = Math.max(start, tail);
+      const b = Math.min(start + 0.95, head);
+      m.visible = on && b > a;
+      if (!m.visible) return;
+      m.material.map = textures[((-n % CERTS.length) + CERTS.length) % CERTS.length];
+      const v = m.geometry.attributes.position;
+      const uv = m.geometry.attributes.uv;
+      const flip = at(start + 0.8).x < at(start + 0.15).x;
+      for (let j = 0; j <= SEG; j++) {
+        const c = a + (b - a) * j / SEG;
+        const u = (c - start) / 0.95;
+        const p = at(c);
+        const tx = flip ? 1 - u : u;
+        const y = p.y - Math.sin(Math.PI * u) * p.h * 0.035;
+        v.setXYZ(j, p.x, y - p.h / 2, p.h);
+        v.setXYZ(j + SEG + 1, p.x, y + p.h / 2, p.h);
+        uv.setXY(j, tx, 1);
+        uv.setXY(j + SEG + 1, tx, 0);
+      }
+      v.needsUpdate = uv.needsUpdate = true;
+    });
+    renderer.render(scene, cam);
+  }
+
+  // Final 3 floating certificate cards
+  const END = [
+    [0, 0.18, 0.62, 0.27, -0.4, -0.08, 5.5],
+    [1, 0.50, 0.54, 0.27, 0, -0.75, 5.5],
+    [2, 0.82, 0.44, 0.25, 0.15, -0.55, 5.9]
+  ];
+  const floatBoxes = [null, null, null];
+  const floats = END.map(e => {
+    const geo = new THREE.PlaneGeometry(1, 1, 20, 20);
+    const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
+      map: new THREE.CanvasTexture(document.createElement('canvas')),
+      side: THREE.DoubleSide,
+      depthTest: false
+    }));
+    m.renderOrder = 2;
+    m.frustumCulled = false;
+    scene.add(m);
+    return m;
+  });
+
+  function liquid(m, cx, cy, w, angle, t, i, speed) {
+    const v = m.geometry.attributes.position;
+    const uv = m.geometry.attributes.uv;
+    const h = w * 0.69;
+    const co = Math.cos(angle);
+    const si = Math.sin(angle);
+    const amp = w * (0.018 + speed);
+    for (let k = 0; k < v.count; k++) {
+      const u = uv.getX(k);
+      const q = uv.getY(k);
+      const T = t / 600 + i * 2;
+      const x = (u - 0.5) * w + Math.sin(Math.PI * q) * (u - 0.5) * 2 * amp * Math.sin(T) + Math.sin(q * 5 + T * 1.3) * amp * 0.35;
+      const y = (0.5 - q) * h + Math.sin(Math.PI * u) * amp * Math.cos(T * 1.2) + Math.sin(u * 5 + T) * amp * 0.35;
+      v.setXYZ(k, cx + x * co - y * si, cy + x * si + y * co, 1000);
+    }
+    v.needsUpdate = true;
+  }
+
+  function paint() {
+    CERTS.forEach((c, i) => {
+      drawCard(textures[i].image, c);
+      textures[i].needsUpdate = true;
+    });
+    END.forEach((e, i) => {
+      drawCard(floats[i].material.map.image, CERTS[e[0]]);
+      floats[i].material.map.needsUpdate = true;
+    });
+  }
+
+  stage.addEventListener('click', (e) => {
+    const r = stage.getBoundingClientRect();
+    const mx = e.clientX - r.left;
+    const my = e.clientY - r.top;
+    for (let i = 0; i < floatBoxes.length; i++) {
+      const b = floatBoxes[i];
+      if (b && mx >= b.x - b.w / 2 && mx <= b.x + b.w / 2 && my >= b.y - b.h / 2 && my <= b.y + b.h / 2) {
+        window.open(CERTS[END[i][0]][5], '_blank', 'noopener,noreferrer');
+        return;
+      }
+    }
   });
 
   let cur = 0;
-  let intro = 0;
-  let last = '';
-  let entered = false;
+  let last = 0;
+  function frame(t) {
+    const denom = Math.max(1, track.offsetHeight - stage.clientHeight);
+    const targetP = Math.min(1, Math.max(0, -track.getBoundingClientRect().top / denom));
+    const p = (cur += (targetP - cur) * 0.1);
+    const s = 2.6 + p * 5;
+    const x = line(s, [[2.6, 0], [3.4, 0.06], [4.2, 0.28], [4.7, 0.55], [5.4, 1]]) * W;
+    if (l1) l1.style.transform = `translateX(${x}px)`;
+    if (l2) l2.style.transform = `translateX(${-x}px)`;
+    if (hero) hero.style.opacity = String(line(s, [[4.8, 1], [5.4, 0]]));
+    if (down) down.style.opacity = String(line(s, [[3.4, 1], [4.5, 0]]));
 
-  function frame() {
-    const rect = track.getBoundingClientRect();
-    if (!entered && rect.top <= window.innerHeight * 0.65) {
-      entered = true;
-    }
-
-    const max = Math.max(1, track.offsetHeight - window.innerHeight);
-    const target = Math.min(1, Math.max(0, -rect.top / max));
-    cur += (target - cur) * 0.12;
-
-    let n;
-    if (entered && intro < 30 && target < 0.01) {
-      n = Math.floor(intro);
-      intro += 0.4;
-    } else {
-      if (target >= 0.01) intro = 30;
-      n = Math.round(START + cur * (200 - START));
-    }
-
-    n = Math.max(0, Math.min(F.length - 1, n));
-    const d = window.devicePixelRatio || 1;
-    const W = c.clientWidth;
-    const H = c.clientHeight;
-    const key = n + ' ' + W + ' ' + H;
-    const im = F[n];
-
-    if (W > 0 && H > 0 && key !== last && im && im.complete && im.naturalWidth) {
-      last = key;
-      c.width = W * d;
-      c.height = H * d;
-      const a = (W / H) / 1.6;
-      const s = (a > 0.92 && a < 1.08 ? Math.max : Math.min)(c.width / 1120, c.height / 700);
-      g.imageSmoothingQuality = 'high';
-      g.fillStyle = '#e61f03';
-      g.fillRect(0, 0, c.width, c.height);
-      g.drawImage(im, (c.width - 1120 * s) / 2, (c.height - 700 * s) / 2, 1120 * s, 700 * s);
-    }
-
+    const speed = Math.min(0.05, Math.abs(p - last) * 4);
+    last = p;
+    END.forEach(([c, ex, ey, w, ox, oy, from], i) => {
+      const k = 1 - Math.pow(1 - Math.min(1, Math.max(0, (s - from) / 1.4)), 3);
+      const m = floats[i];
+      const cw = Math.max(w * W, 150);
+      m.visible = s > from;
+      const cx = (ex + (1 - k) * ox) * W;
+      const cy = (ey + (1 - k) * oy) * H;
+      floatBoxes[i] = m.visible ? { x: cx, y: cy, w: cw, h: cw * 0.69 } : null;
+      liquid(m, cx, cy, cw, (k - 1) * 0.12, t, i, speed + (1 - k) * 0.04);
+    });
+    ribbon(s);
     requestAnimationFrame(frame);
   }
 
-  frame();
+  window.addEventListener('resize', resize);
+  resize();
+  paint();
+  if (document.fonts && document.fonts.ready) {
+    document.fonts.ready.then(paint);
+  }
+  requestAnimationFrame(frame);
 }
 
 /* PREVIOUS 3D CYLINDER CAROUSEL (COMMENTED OUT)
