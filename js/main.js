@@ -2161,11 +2161,11 @@ function initCertificatesHelix() {
     renderer.render(scene, cam);
   }
 
-  // Final 3 floating certificate cards
+  // Final 3 floating certificate cards (symmetrically centered)
   const END = [
-    [0, 0.18, 0.62, 0.27, -0.4, -0.08, 5.5],
-    [1, 0.50, 0.54, 0.27, 0, -0.75, 5.5],
-    [2, 0.82, 0.44, 0.25, 0.15, -0.55, 5.9]
+    [0, 0.20, 0.54, 0.26, -0.35, -0.10, 5.5],
+    [1, 0.50, 0.52, 0.26, 0.00, -0.75, 5.5],
+    [2, 0.80, 0.54, 0.26, 0.35, -0.55, 5.9]
   ];
   const floatBoxes = [null, null, null];
   const floats = END.map(e => {
