@@ -102,12 +102,17 @@
     // Keyboard shortcuts
     window.addEventListener('keydown', onKey);
 
-    // Resize
+    // Resize (window + workspace size changes such as fullscreen toggle or dynamic content)
     let resT;
-    window.addEventListener('resize', () => {
+    const scheduleSync = () => {
       clearTimeout(resT);
-      resT = setTimeout(() => { syncCanvasSize(); redraw(); }, 120);
-    }, { passive: true });
+      resT = setTimeout(() => { syncCanvasSize(); redraw(); }, 60);
+    };
+    window.addEventListener('resize', scheduleSync, { passive: true });
+    if (typeof ResizeObserver !== 'undefined') {
+      const wsRO = new ResizeObserver(scheduleSync);
+      wsRO.observe(workspace);
+    }
 
     window.addEventListener('scroll', () => {
       if (!workspace) return;
