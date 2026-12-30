@@ -1076,6 +1076,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initMagneticElements();
   initAmbientMusic();
   // initToolkitCylinder(); // PREVIOUS 3D CYLINDER (COMMENTED OUT)
+  initToolkitPile();
   initCertificatesHelix();
 });
 
@@ -1982,7 +1983,366 @@ function initCursor() {
   });
 }
 
-// ── Certificates 3D Three.js Ribbon & Liquid Cards (MARTIN FINAL) ──
+// ── Toolkit Rigid-Body Physics Pile (Saherkp Reference) ──────
+function initToolkitPile() {
+  const sec = document.getElementById('toolkit');
+  const list = document.getElementById('tkPileList');
+  const floorEl = document.getElementById('tkPileFloor');
+  if (!sec || !list || !floorEl) return;
+
+  const ITEMS = [
+    { kind: 'logo', label: 'Figma', icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>` },
+    { kind: 'both', label: 'Framer', icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M4 2h16v7h-8zM4 9h8l8 7H4zM4 16h8v7z" fill="#0055FF"/></svg>` },
+    { kind: 'dark', label: 'Design Systems' },
+    { kind: 'logo', label: 'VS Code', icon: `<img src="assets/vscode_icon.png" alt="VS Code" draggable="false">` },
+    { kind: 'both', label: 'FigJam', icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>` },
+    { kind: 'dark', label: 'Prototyping' },
+    { kind: 'logo', label: 'Miro', icon: `<img src="assets/miro_icon.png" alt="Miro" draggable="false">` },
+    { kind: 'both', label: 'Notion', icon: `<svg viewBox="0 0 24 24" fill="#131317"><path d="M4.459 4.208c.746.606 1.026.56 2.428.466l13.215-.793c.28 0 .047-.28-.046-.326L17.86 1.83c-.467-.373-.933-.653-2.146-.56L2.686 2.156c-.373.047-.466.28-.28.467l2.053 1.585zm1.539 3.545v13.62c0 .84.42 1.12 1.353 1.073l13.68-.84c.886-.046 1.073-.606 1.073-1.26V6.96c0-.653-.326-.98-1.026-.933l-14.1 1.026c-.746.047-.98.327-.98.7zm12.366.84c.093.42 0 .84-.42.887l-1.026.186v10.543c-.653.373-1.306.56-1.866.56-.933 0-1.26-.28-1.96-1.12l-4.713-7.37v7.09l1.493.327c.093.047.14.327.093.42-.047.093-.28.187-.653.187l-2.753.186c-.093 0-.14-.233-.093-.373l1.12-.233V9.387L8.14 9.247c-.093-.047-.047-.327.047-.373l2.846-.234 5.32 8.07V9.76l-1.26-.14c-.093-.047-.093-.327.047-.373l3.22-.187z"/></svg>` },
+    { kind: 'dark', label: 'HTML / CSS / JS' },
+    { kind: 'logo', label: 'Procreate', icon: `<img src="assets/procreate_icon.png" alt="Procreate" draggable="false">` },
+    { kind: 'both', label: 'Photoshop', icon: `<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5.5" fill="#001E36" stroke="#31A8FF" stroke-width="1.5"/><text x="5.2" y="16" fill="#31A8FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.5">Ps</text></svg>` },
+    { kind: 'dark', label: 'Wireframing' },
+    { kind: 'both', label: 'Premiere Pro', icon: `<svg viewBox="0 0 24 24" fill="none"><rect width="24" height="24" rx="5.5" fill="#00005B" stroke="#9999FF" stroke-width="1.5"/><text x="5.2" y="16" fill="#9999FF" font-family="system-ui, sans-serif" font-weight="800" font-size="11.5" letter-spacing="-0.5">Pr</text></svg>` },
+    { kind: 'dark', label: 'AI-Assisted Dev' },
+    { kind: 'dark', label: 'User Research' }
+  ];
+
+  list.innerHTML = ITEMS.map((it, i) => {
+    if (it.kind === 'logo') {
+      return `<li class="tk-tool tk-tool--logo" data-idx="${i}" title="${escapeHtml(it.label)}">${it.icon}</li>`;
+    }
+    if (it.kind === 'both') {
+      return `<li class="tk-tool tk-tool--both" data-idx="${i}">${it.icon}<span>${escapeHtml(it.label)}</span></li>`;
+    }
+    return `<li class="tk-tool tk-tool--dark" data-idx="${i}"><span>${escapeHtml(it.label)}</span></li>`;
+  }).join('');
+
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+
+  list.classList.add('is-live');
+
+  const DT = 1 / 120;
+  const ROUNDS = 10;
+  const GRIP = 0.5;
+  const SLOP = 0.5;
+
+  let W = sec.clientWidth || 1000;
+  let H = sec.offsetHeight || 760;
+  let G = W < 900 ? 2100 : 3000;
+  let started = false;
+  let sleeping = false;
+  let restFrames = 0;
+  let clock = 0;
+  let lastT = 0;
+  let acc = 0;
+  let rafId = null;
+
+  const els = [...list.children];
+  const bodies = [];
+  const bars = [];
+  const contacts = new Map();
+
+  function makeVerts(w, h) {
+    const hw = w / 2, hh = h / 2, c = Math.min(w, h) * 0.14;
+    return [
+      [-hw + c, -hh], [hw - c, -hh], [hw, -hh + c], [hw, hh - c],
+      [hw - c, hh], [-hw + c, hh], [-hw, hh - c], [-hw, -hh + c]
+    ];
+  }
+
+  function makeWalls() {
+    bars.length = 0;
+    const foot = W < 900 ? 7 : 10;
+    const thick = 200;
+    bars.push({ x: W / 2, y: H - foot + thick / 2, w: W + 400, h: thick, v: makeVerts(W + 400, thick) });
+    bars.push({ x: -thick / 2, y: H / 2, w: thick, h: H * 3, v: makeVerts(thick, H * 3) });
+    bars.push({ x: W + thick / 2, y: H / 2, w: thick, h: H * 3, v: makeVerts(thick, H * 3) });
+  }
+
+  function worldVerts(b) {
+    const co = Math.cos(b.a), si = Math.sin(b.a);
+    return b.v.map(([lx, ly]) => [b.x + lx * co - ly * si, b.y + lx * si + ly * co]);
+  }
+
+  function sat(va, vb) {
+    let minPen = Infinity, nx = 0, ny = 0;
+    for (const verts of [va, vb]) {
+      for (let i = 0; i < verts.length; i++) {
+        const p1 = verts[i], p2 = verts[(i + 1) % verts.length];
+        let ex = p2[0] - p1[0], ey = p2[1] - p1[1];
+        const len = Math.hypot(ex, ey) || 1;
+        const ax = -ey / len, ay = ex / len;
+        let minA = Infinity, maxA = -Infinity, minB = Infinity, maxB = -Infinity;
+        for (const p of va) { const d = p[0] * ax + p[1] * ay; if (d < minA) minA = d; if (d > maxA) maxA = d; }
+        for (const p of vb) { const d = p[0] * ax + p[1] * ay; if (d < minB) minB = d; if (d > maxB) maxB = d; }
+        const pen = Math.min(maxA, maxB) - Math.max(minA, minB);
+        if (pen <= 0) return null;
+        if (pen < minPen) { minPen = pen; nx = ax; ny = ay; }
+      }
+    }
+    return { pen: minPen, nx, ny };
+  }
+
+  function initBodies() {
+    bodies.length = 0;
+    W = sec.clientWidth || 1000;
+    H = sec.offsetHeight || 760;
+    G = W < 900 ? 2100 : 3000;
+    makeWalls();
+    const small = W < 900;
+    els.forEach((el, i) => {
+      const w = el.offsetWidth || 120;
+      const h = el.offsetHeight || 80;
+      const m = w * h;
+      const u = (i * 0.618 + 0.22) % 1;
+      const x = W * (0.12 + 0.76 * u);
+      const y = Math.max(0, H - window.innerHeight) - 90 - (i % 3) * 45;
+      const deep = parseFloat(getComputedStyle(el).getPropertyValue('--deep')) || 10;
+      bodies.push({
+        id: i, el, w, h, m, invM: 1 / m,
+        invI: 1 / (m * (w * w + h * h) / 12),
+        x, y, a: ((i % 5) - 2) * 0.08,
+        vx: ((i % 3) - 1) * 45, vy: 20, va: ((i % 2) ? 1 : -1) * 0.6,
+        v: makeVerts(w, h),
+        at: i * (small ? 0.075 : 0.085),
+        active: false,
+        deep
+      });
+    });
+  }
+
+  let grab = null;
+  let pointer = { x: 0, y: 0, px: 0, py: 0, active: false };
+
+  function wake() {
+    sleeping = false;
+    restFrames = 0;
+    if (started && !rafId) {
+      lastT = performance.now();
+      rafId = requestAnimationFrame(frame);
+    }
+  }
+
+  function step() {
+    clock += DT;
+    for (const b of bodies) {
+      if (!b.active && clock >= b.at) b.active = true;
+      if (!b.active) continue;
+      b.vy += G * DT;
+      // Self-righting torque so labels stay readable
+      const upright = Math.cos(b.a);
+      const help = upright <= 0.35 ? 200 : 80;
+      b.va += (-Math.sin(b.a) * help - b.va * 4.5) * DT;
+      b.vx *= 0.996;
+      b.vy *= 0.996;
+      b.x += b.vx * DT;
+      b.y += b.vy * DT;
+      b.a += b.va * DT;
+    }
+
+    // Grab spring-damper
+    if (grab && grab.b) {
+      const b = grab.b;
+      const co = Math.cos(b.a), si = Math.sin(b.a);
+      const wx = b.x + grab.lx * co - grab.ly * si;
+      const wy = b.y + grab.lx * si + grab.ly * co;
+      const fx = (pointer.x - wx) * 28 - b.vx * 0.45;
+      const fy = (pointer.y - wy) * 28 - b.vy * 0.45;
+      b.vx += fx * DT * 16;
+      b.vy += fy * DT * 16;
+    }
+
+    // Collisions
+    for (let round = 0; round < ROUNDS; round++) {
+      // Dynamic vs Static walls
+      for (const b of bodies) {
+        if (!b.active) continue;
+        const va = worldVerts(b);
+        for (const w of bars) {
+          const hit = sat(va, w.v.map(([vx, vy]) => [w.x + vx, w.y + vy]));
+          if (!hit) continue;
+          let { pen, nx, ny } = hit;
+          const dx = b.x - w.x, dy = b.y - w.y;
+          if (dx * nx + dy * ny < 0) { nx = -nx; ny = -ny; }
+          if (round === 0 && pen > SLOP) {
+            b.x += nx * (pen - SLOP) * 0.85;
+            b.y += ny * (pen - SLOP) * 0.85;
+          }
+          const vn = b.vx * nx + b.vy * ny;
+          if (vn < 0) {
+            b.vx -= (1.18 * vn) * nx;
+            b.vy -= (1.18 * vn) * ny;
+            const tx = -ny, ty = nx;
+            const vt = b.vx * tx + b.vy * ty;
+            b.vx -= vt * GRIP * 0.35 * tx;
+            b.vy -= vt * GRIP * 0.35 * ty;
+            b.va *= 0.92;
+          }
+        }
+      }
+
+      // Dynamic vs Dynamic
+      for (let i = 0; i < bodies.length; i++) {
+        const a = bodies[i];
+        if (!a.active) continue;
+        const va = worldVerts(a);
+        for (let j = i + 1; j < bodies.length; j++) {
+          const b = bodies[j];
+          if (!b.active) continue;
+          if (Math.abs(a.x - b.x) > (a.w + b.w) * 0.65 || Math.abs(a.y - b.y) > (a.h + b.h) * 0.65) continue;
+          const vb = worldVerts(b);
+          const hit = sat(va, vb);
+          if (!hit) continue;
+          let { pen, nx, ny } = hit;
+          const dx = b.x - a.x, dy = b.y - a.y;
+          if (dx * nx + dy * ny < 0) { nx = -nx; ny = -ny; }
+          const totalInvM = a.invM + b.invM;
+          if (round === 0 && pen > SLOP) {
+            const corr = (pen - SLOP) * 0.65 / totalInvM;
+            a.x -= nx * corr * a.invM;
+            a.y -= ny * corr * a.invM;
+            b.x += nx * corr * b.invM;
+            b.y += ny * corr * b.invM;
+          }
+          const rvx = b.vx - a.vx, rvy = b.vy - a.vy;
+          const vn = rvx * nx + rvy * ny;
+          if (vn < 0) {
+            const imp = -(1.15 * vn) / totalInvM;
+            a.vx -= imp * nx * a.invM;
+            a.vy -= imp * ny * a.invM;
+            b.vx += imp * nx * b.invM;
+            b.vy += imp * ny * b.invM;
+            const tx = -ny, ty = nx;
+            const vt = rvx * tx + rvy * ty;
+            const fImp = -(vt * GRIP * 0.3) / totalInvM;
+            a.vx -= fImp * tx * a.invM;
+            a.vy -= fImp * ty * a.invM;
+            b.vx += fImp * tx * b.invM;
+            b.vy += fImp * ty * b.invM;
+          }
+        }
+      }
+    }
+  }
+
+  function show() {
+    let maxSpeed = 0;
+    for (const b of bodies) {
+      if (!b.active) continue;
+      const spd = Math.hypot(b.vx, b.vy) + Math.abs(b.va) * 20;
+      if (spd > maxSpeed) maxSpeed = spd;
+      const sx = (b.deep * Math.sin(b.a)).toFixed(1);
+      const sy = (b.deep * Math.cos(b.a)).toFixed(1);
+      b.el.style.setProperty('--sx', `${sx}px`);
+      b.el.style.setProperty('--sy', `${sy}px`);
+      b.el.style.transform = `translate3d(${(b.x - b.w / 2).toFixed(1)}px, ${(b.y - b.h / 2).toFixed(1)}px, 0) rotate(${b.a.toFixed(4)}rad)`;
+    }
+    if (!grab && clock > 2.2 && maxSpeed < 6) {
+      restFrames++;
+      if (restFrames > 50) sleeping = true;
+    } else {
+      restFrames = 0;
+    }
+  }
+
+  function frame(now) {
+    if (!started || sleeping) {
+      rafId = null;
+      return;
+    }
+    const dt = Math.min(0.05, (now - lastT) / 1000);
+    lastT = now;
+    acc += dt;
+    while (acc >= DT) {
+      step();
+      acc -= DT;
+    }
+    show();
+    rafId = requestAnimationFrame(frame);
+  }
+
+  // Pointer grab & throw + hover shove
+  list.addEventListener('pointerdown', (e) => {
+    const li = e.target.closest('.tk-tool');
+    if (!li || !started) return;
+    const idx = parseInt(li.dataset.idx, 10);
+    const b = bodies[idx];
+    if (!b || !b.active) return;
+    const r = sec.getBoundingClientRect();
+    const px = e.clientX - r.left;
+    const py = e.clientY - r.top;
+    const dx = px - b.x, dy = py - b.y;
+    const co = Math.cos(-b.a), si = Math.sin(-b.a);
+    grab = { b, lx: dx * co - dy * si, ly: dx * si + dy * co };
+    pointer.x = px;
+    pointer.y = py;
+    li.setPointerCapture(e.pointerId);
+    wake();
+  });
+
+  window.addEventListener('pointermove', (e) => {
+    if (!started) return;
+    const r = sec.getBoundingClientRect();
+    if (r.bottom < 0 || r.top > window.innerHeight) return;
+    const px = e.clientX - r.left;
+    const py = e.clientY - r.top;
+    const vx = px - pointer.x;
+    const vy = py - pointer.y;
+    pointer.x = px;
+    pointer.y = py;
+
+    if (!grab && (Math.abs(vx) > 1 || Math.abs(vy) > 1)) {
+      let hitAny = false;
+      for (const b of bodies) {
+        if (!b.active) continue;
+        if (Math.abs(px - b.x) < b.w * 0.55 + 16 && Math.abs(py - b.y) < b.h * 0.55 + 16) {
+          b.vx += Math.max(-420, Math.min(420, vx * 18));
+          b.vy += Math.max(-420, Math.min(420, vy * 18)) - 40;
+          b.va += (px - b.x) * 0.006;
+          hitAny = true;
+        }
+      }
+      if (hitAny) wake();
+    }
+  });
+
+  const endGrab = () => {
+    if (!grab) return;
+    grab = null;
+    wake();
+  };
+  window.addEventListener('pointerup', endGrab);
+  window.addEventListener('pointercancel', endGrab);
+
+  // Trigger drop when floor sentinel enters viewport
+  const io = new IntersectionObserver((entries) => {
+    if (started) return;
+    if (entries.some(en => en.isIntersecting)) {
+      started = true;
+      initBodies();
+      lastT = performance.now();
+      rafId = requestAnimationFrame(frame);
+      io.disconnect();
+    }
+  }, { threshold: 0.05 });
+  io.observe(floorEl);
+
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => {
+      if (!started) return;
+      W = sec.clientWidth || 1000;
+      H = sec.offsetHeight || 760;
+      G = W < 900 ? 2100 : 3000;
+      makeWalls();
+      for (const b of bodies) {
+        b.x = Math.max(b.w / 2 + 4, Math.min(W - b.w / 2 - 4, b.x));
+        b.y = Math.min(H - b.h / 2 - 10, b.y);
+      }
+      wake();
+    }).observe(sec);
+  }
+}
 function initCertificatesHelix() {
   const track = document.getElementById('hxTrack');
   const stage = document.getElementById('hxStage');

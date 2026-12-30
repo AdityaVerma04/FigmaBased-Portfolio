@@ -731,13 +731,19 @@
     </section>
 
     <!-- ─── 03 · TOOLKIT ─── -->
-    <section class="section" id="toolkit" data-frame="Toolkit" data-size="1440 × 640" data-fill="#1A1924"
+    <section class="section tk-pile-section" id="toolkit" data-frame="Toolkit" data-size="1440 × 640" data-fill="#1A1924"
       data-radius="12" data-layout="Auto" data-opacity="100%" data-blur="0 px">
 
-      <div class="frame-tag" aria-hidden="true">Frame · Toolkit</div>
-      <span class="eyebrow"><span class="eyebrow__badge">03</span> Toolkit</span>
-      <h2>What I design and build with.</h2>
+      <div class="tk-pile-head">
+        <div class="frame-tag" aria-hidden="true">Frame · Toolkit</div>
+        <span class="eyebrow"><span class="eyebrow__badge">03</span> Toolkit</span>
+        <h2>What I design and build with.</h2>
+      </div>
 
+      <ul class="tk-pile-list" id="tkPileList" aria-label="Interactive design and development tools"></ul>
+      <span class="tk-pile-floor" id="tkPileFloor" aria-hidden="true"></span>
+
+      <!-- ORIGINAL TOOLKIT GRID (COMMENTED OUT)
       <div class="tools-grid" role="list">
         [Figma]
         <div class="tool-card" role="listitem">
