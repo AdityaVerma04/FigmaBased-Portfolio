@@ -1075,7 +1075,8 @@ document.addEventListener('DOMContentLoaded', () => {
   initEyeBlink();
   initMagneticElements();
   initAmbientMusic();
-  initToolkitCylinder();
+  // initToolkitCylinder(); // PREVIOUS 3D CYLINDER (COMMENTED OUT)
+  initCertificatesHelix();
 });
 
 // ── Ambient Music Player (Desktop & Tablet) ────────────────
@@ -1981,6 +1982,137 @@ function initCursor() {
   });
 }
 
+// ── Certificates 3D Scroll Helix (Helix Project Hero) ─────────
+function initCertificatesHelix() {
+  const sec = document.getElementById('certificates');
+  const line1 = document.getElementById('hxLine1');
+  const line2 = document.getElementById('hxLine2');
+  const heroEl = document.getElementById('hxHero');
+  const spiralEl = document.getElementById('hxSpiral');
+  const gridEl = document.getElementById('hxGrid');
+  const hintEl = document.getElementById('hxScrollHint');
+  if (!sec || !spiralEl || !gridEl) return;
+
+  const CERTS = [
+    {
+      title: 'Foundations of User Experience (UX) Design',
+      issuer: 'Google · Coursera',
+      theme: '',
+      url: 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516',
+      icon: `<svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>`
+    },
+    {
+      title: 'Figma UI/UX Design Essentials',
+      issuer: 'Daniel Walter Scott · Udemy',
+      theme: 'is-dark-edition',
+      url: 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/',
+      icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`
+    },
+    {
+      title: 'Figma UI/UX Design Advanced',
+      issuer: 'Daniel Walter Scott · Udemy',
+      theme: 'is-accent-edition',
+      url: 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/',
+      icon: `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`
+    }
+  ];
+
+  // 9 cards in the rising 3D helix spiral (3x cycle)
+  const HELIX_ITEMS = [...CERTS, ...CERTS, ...CERTS];
+  spiralEl.innerHTML = HELIX_ITEMS.map((c, i) => `
+    <a class="hx-card ${c.theme}" href="${c.url}" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="${escapeHtml(c.title)}">
+      <div class="hx-card-top">
+        <span class="hx-card-logo" aria-hidden="true">${c.icon}</span>
+        <span class="hx-card-num">(${String(i + 1).padStart(2, '0')})</span>
+      </div>
+      <h3 class="hx-card-title">${escapeHtml(c.title)}</h3>
+      <div class="hx-card-foot">
+        <span>${escapeHtml(c.issuer)}</span>
+        <span>VERIFY ↗</span>
+      </div>
+    </a>
+  `).join('');
+
+  // Settled 3-column grid (Phase 2)
+  gridEl.innerHTML = CERTS.map((c, i) => `
+    <a class="hx-grid-card ${c.theme}" href="${c.url}" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="${escapeHtml(c.title)}">
+      <div class="hx-card-top">
+        <span class="hx-card-logo" aria-hidden="true">${c.icon}</span>
+        <span class="hx-card-num">0${i + 1} / 03</span>
+      </div>
+      <h3 class="hx-card-title">${escapeHtml(c.title)}</h3>
+      <div class="hx-card-foot">
+        <span>${escapeHtml(c.issuer)}</span>
+        <span>VIEW CREDENTIAL ↗</span>
+      </div>
+    </a>
+  `).join('');
+
+  const helixCards = [...spiralEl.querySelectorAll('.hx-card')];
+  const RADIUS = 320;
+  const ANGLE_STEP = 44;
+  const RISE_STEP = 76;
+
+  let targetP = 0;
+  let easedP = 0;
+  let rafId = null;
+
+  function renderHelix() {
+    if (window.innerWidth <= 900) return;
+
+    const rect = sec.getBoundingClientRect();
+    const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
+    targetP = Math.max(0, Math.min(1, -rect.top / denom));
+    easedP += (targetP - easedP) * 0.12;
+    const p = easedP;
+
+    // Phase 1: Headline splits apart (0 -> 0.42)
+    const split = Math.min(1, p / 0.42);
+    if (line1) line1.style.transform = `translate3d(${(split * 120).toFixed(1)}px, ${(-split * 64).toFixed(1)}px, 0)`;
+    if (line2) line2.style.transform = `translate3d(${(-split * 120).toFixed(1)}px, ${(-split * 42).toFixed(1)}px, 0)`;
+    if (heroEl) heroEl.style.opacity = String(Math.max(0, 1 - split * 1.15).toFixed(3));
+
+    // Phase 1 -> 2: Helix rises and spirals (0 -> 0.72), then hands off to 3-column grid (0.68 -> 1.0)
+    const spiralPhase = Math.min(1, p / 0.74);
+    const gridPhase = Math.max(0, Math.min(1, (p - 0.66) / 0.28));
+
+    const totalRot = spiralPhase * 320;
+    const spiralY = (1 - spiralPhase) * 260 - spiralPhase * 120;
+    spiralEl.style.transform = `translate3d(0, ${spiralY.toFixed(1)}px, 0) rotateY(${totalRot.toFixed(2)}deg)`;
+    spiralEl.style.opacity = String(Math.max(0, 1 - gridPhase * 1.2).toFixed(3));
+    spiralEl.style.pointerEvents = gridPhase > 0.5 ? 'none' : 'auto';
+
+    helixCards.forEach((card, i) => {
+      const a = i * ANGLE_STEP;
+      const y = (HELIX_ITEMS.length / 2 - i) * RISE_STEP + spiralPhase * 140;
+      card.style.transform = `translateY(${y.toFixed(1)}px) rotateY(${a}deg) translateZ(${RADIUS}px)`;
+    });
+
+    // Settled 3-column grid flies in cleanly
+    gridEl.style.opacity = String(gridPhase.toFixed(3));
+    gridEl.style.transform = `translate3d(0, ${((1 - gridPhase) * 48).toFixed(1)}px, 0) scale(${(0.94 + gridPhase * 0.06).toFixed(3)})`;
+    gridEl.style.pointerEvents = gridPhase > 0.35 ? 'auto' : 'none';
+
+    if (hintEl) {
+      hintEl.textContent = gridPhase > 0.7 ? '03 CREDENTIALS · CLICK TO VERIFY' : 'SCROLL TO SPIRAL · 03 CREDENTIALS';
+    }
+
+    if (Math.abs(targetP - easedP) > 0.001) {
+      rafId = requestAnimationFrame(renderHelix);
+    } else {
+      rafId = null;
+    }
+  }
+
+  const onScroll = () => {
+    if (!rafId) rafId = requestAnimationFrame(renderHelix);
+  };
+  window.addEventListener('scroll', onScroll, { passive: true });
+  window.addEventListener('resize', onScroll, { passive: true });
+  renderHelix();
+}
+
+/* PREVIOUS 3D CYLINDER CAROUSEL (COMMENTED OUT)
 // ── Certificates 3D Curved Cylinder Scroll Carousel ─────────
 function initToolkitCylinder() {
   const sec = document.getElementById('certificates');
@@ -2154,3 +2286,4 @@ function initToolkitCylinder() {
   window.addEventListener('resize', onScroll, { passive: true });
   renderCylinder();
 }
+*/
