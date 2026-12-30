@@ -4217,7 +4217,7 @@ body.fullscreen .hx-topbar-wrap {
 }
 
 #hxTrack {
-  height: 520vh;
+  height: 590vh;
   position: relative;
 }
 
@@ -4226,7 +4226,13 @@ body.fullscreen .hx-topbar-wrap {
   top: 0;
   height: 100vh;
   overflow: hidden;
-  perspective: 1100px;
+  background: #e61f03;
+}
+
+#martinCanvas {
+  display: block;
+  width: 100%;
+  height: 100%;
 }
 
 /* Giant Split Headline Behind Ribbon */

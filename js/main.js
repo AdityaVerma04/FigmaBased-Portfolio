@@ -1982,185 +1982,69 @@ function initCursor() {
   });
 }
 
-// ── Certificates 3D Scroll Helix (Martin Portfolio Exact) ───────
+// ── Certificates 3D Scroll Helix (Martin Portfolio Exact Canvas) ─
 function initCertificatesHelix() {
   const track = document.getElementById('hxTrack');
-  const stage = document.getElementById('hxStage');
-  const hlWrap = document.getElementById('hxHeadline');
-  const hl1 = document.getElementById('hxHl1');
-  const hl2 = document.getElementById('hxHl2');
-  const spiralEl = document.getElementById('hxSpiral');
-  if (!track || !stage || !spiralEl) return;
+  const c = document.getElementById('martinCanvas');
+  const D = window.MARTIN_HELIX_FRAMES;
+  if (!track || !c || !Array.isArray(D) || !D.length) return;
 
-  const GOOGLE_SVG = `<svg viewBox="0 0 24 24" fill="none"><path d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z" fill="#4285F4"/><path d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z" fill="#34A853"/><path d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.06H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.94l2.85-2.22.81-.63z" fill="#FBBC05"/><path d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.06l3.66 2.84c.87-2.6 3.3-4.52 6.16-4.52z" fill="#EA4335"/></svg>`;
-  const FIGMA_SVG = `<svg viewBox="0 0 38 57" fill="none"><path d="M19 28.5C19 23.2533 23.2533 19 28.5 19C33.7467 19 38 23.2533 38 28.5C38 33.7467 33.7467 38 28.5 38C23.2533 38 19 33.7467 19 28.5Z" fill="#1ABCFE"/><path d="M0 47.5C0 42.2533 4.25329 38 9.5 38H19V47.5C19 52.7467 14.7467 57 9.5 57C4.25329 57 0 52.7467 0 47.5Z" fill="#0ACF83"/><path d="M19 0V19H28.5C33.7467 19 38 14.7467 38 9.5C38 4.25329 33.7467 0 28.5 0H19Z" fill="#FF7262"/><path d="M0 9.5C0 14.7467 4.25329 19 9.5 19H19V0H9.5C4.25329 0 0 4.25329 0 9.5Z" fill="#F24E1E"/><path d="M0 28.5C0 33.7467 4.25329 38 9.5 38H19V19H9.5C4.25329 19 0 23.2533 0 28.5Z" fill="#A259FF"/></svg>`;
+  const g = c.getContext('2d');
+  const FPS = 24;
+  const START = Math.round(2.5 * FPS);
+  const F = D.map(d => {
+    const i = new Image();
+    i.src = 'data:image/webp;base64,' + d;
+    return i;
+  });
 
-  const CERTS = [
-    {
-      name: 'Foundations of UX Design',
-      issuer: 'Google · Coursera',
-      c: '#4285F4',
-      icon: GOOGLE_SVG,
-      url: 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'
-    },
-    {
-      name: 'Figma UI/UX Essentials',
-      issuer: 'Daniel Walter Scott · Udemy',
-      c: '#8c6fff',
-      icon: FIGMA_SVG,
-      url: 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'
-    },
-    {
-      name: 'Figma UI/UX Advanced',
-      issuer: 'Daniel Walter Scott · Udemy',
-      c: '#0e0d15',
-      icon: FIGMA_SVG,
-      url: 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/'
-    }
-  ];
-
-  // Exact reference card size (240x160) & tight 360px cylinder radius
-  const RIBBON_COUNT = 14;
-  const CARD_W = 240;
-  const STRIPS = 8;
-  const STRIP_W = CARD_W / STRIPS;
-  const RADIUS = 360;
-  const STRIP_DEG = (STRIP_W / RADIUS) * (180 / Math.PI);
-  const ANGLE_STEP = 42;
-  const RISE_STEP = 42;
-
-  spiralEl.innerHTML = Array.from({ length: RIBBON_COUNT }, (_, i) => {
-    const cert = CERTS[i % CERTS.length];
-    const num = String(i + 1).padStart(2, '0');
-    const innerHtml = `
-      <div class="hx-face-bar">
-        <span>${escapeHtml(cert.issuer)}</span>
-        <span>(${num})</span>
-      </div>
-      <div class="hx-face-mid">
-        <span class="hx-face-logo" aria-hidden="true">${cert.icon}</span>
-        <div class="hx-face-name">${escapeHtml(cert.name)}</div>
-      </div>
-      <div class="hx-face-foot">
-        <span class="hx-face-pill" style="--c:${cert.c}">VERIFIED</span>
-        <span>CREDENTIAL ↗</span>
-      </div>
-    `;
-    const stripsHtml = Array.from({ length: STRIPS }, (_, s) => {
-      const sDeg = (s - (STRIPS - 1) / 2) * STRIP_DEG;
-      const ox = Math.round(s * STRIP_W);
-      const flatX = ox - (CARD_W - STRIP_W) / 2;
-      return `
-        <div class="hx-strip" data-sdeg="${sDeg.toFixed(3)}" data-flatx="${flatX.toFixed(2)}">
-          <div class="hx-strip-clip">
-            <div class="hx-face" style="left:-${ox}px;">${innerHtml}</div>
-          </div>
-          <div class="hx-strip-clip hx-strip-clip--back" aria-hidden="true"></div>
-        </div>
-      `;
-    }).join('');
-
-    return `
-      <a class="hx-card" href="${cert.url}" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="${escapeHtml(cert.name)}">
-        ${stripsHtml}
-      </a>
-    `;
-  }).join('');
-
-  // Mobile fallback list
-  const mobGrid = document.createElement('div');
-  mobGrid.className = 'hx-mob-grid';
-  mobGrid.innerHTML = CERTS.map((cert, i) => `
-    <a class="hx-grid-card" href="${cert.url}" target="_blank" rel="noopener noreferrer">
-      <div class="hx-face-bar"><span>${escapeHtml(cert.issuer)}</span><span>0${i + 1} / 03</span></div>
-      <div class="hx-face-mid"><span class="hx-face-logo">${cert.icon}</span><div class="hx-face-name">${escapeHtml(cert.name)}</div></div>
-      <div class="hx-face-foot"><span class="hx-face-pill" style="--c:${cert.c}">VERIFIED</span><span>VIEW CREDENTIAL ↗</span></div>
-    </a>
-  `).join('');
-  stage.appendChild(mobGrid);
-
-  const cardEls = [...spiralEl.querySelectorAll('.hx-card')].map(el => ({
-    el,
-    strips: [...el.querySelectorAll('.hx-strip')].map(s => ({
-      el: s,
-      sDeg: parseFloat(s.dataset.sdeg),
-      flatX: parseFloat(s.dataset.flatx)
-    }))
-  }));
-
-  const lerp = (a, b, t) => a + (b - a) * t;
-  const clamp = v => Math.min(1, Math.max(0, v));
-  const ease = t => t * t * (3 - 2 * t);
-  const calm = window.matchMedia('(prefers-reduced-motion: reduce)');
   let cur = 0;
+  let intro = 0;
+  let last = '';
+  let entered = false;
 
-  function draw(p) {
-    const W = stage.clientWidth;
-    if (W <= 900) return;
+  function frame() {
+    const rect = track.getBoundingClientRect();
+    if (!entered && rect.top <= window.innerHeight * 0.65) {
+      entered = true;
+    }
 
-    const split = ease(clamp(p / 0.42));
-    const spiralT = clamp(p / 0.72);
+    const max = Math.max(1, track.offsetHeight - window.innerHeight);
+    const target = Math.min(1, Math.max(0, -rect.top / max));
+    cur += (target - cur) * 0.12;
 
-    if (hl1) hl1.style.transform = `translate3d(${(split * 24).toFixed(2)}vw, ${(-split * 12).toFixed(2)}vh, 0)`;
-    if (hl2) hl2.style.transform = `translate3d(${(-split * 24).toFixed(2)}vw, ${(split * 12).toFixed(2)}vh, 0)`;
-    if (hlWrap) hlWrap.style.opacity = String(Math.max(0, 1 - clamp((p - 0.54) / 0.16)).toFixed(3));
+    let n;
+    if (entered && intro < 30 && target < 0.01) {
+      n = Math.floor(intro);
+      intro += 0.4;
+    } else {
+      if (target >= 0.01) intro = 30;
+      n = Math.round(START + cur * (200 - START));
+    }
 
-    const sy = 500 - spiralT * 920;
-    const ry = spiralT * 420;
-    const rotZ = -10;
-    const rotX = 5;
-    const gw = Math.min(340, (W * 0.84 - 48) / 3);
-    const gridScale = gw / CARD_W;
+    n = Math.max(0, Math.min(F.length - 1, n));
+    const d = window.devicePixelRatio || 1;
+    const W = c.clientWidth;
+    const H = c.clientHeight;
+    const key = n + ' ' + W + ' ' + H;
+    const im = F[n];
 
-    cardEls.forEach((item, i) => {
-      const isFinal = i < 3;
-      const t = isFinal ? ease(clamp((p - 0.68 - i * 0.03) / 0.25)) : 0;
-      const fadeOut = isFinal ? 1 : Math.max(0, 1 - clamp((p - 0.66) / 0.16));
+    if (W > 0 && H > 0 && key !== last && im && im.complete && im.naturalWidth) {
+      last = key;
+      c.width = W * d;
+      c.height = H * d;
+      const a = (W / H) / 1.6;
+      const s = (a > 0.92 && a < 1.08 ? Math.max : Math.min)(c.width / 1120, c.height / 700);
+      g.imageSmoothingQuality = 'high';
+      g.fillStyle = '#e61f03';
+      g.fillRect(0, 0, c.width, c.height);
+      g.drawImage(im, (c.width - 1120 * s) / 2, (c.height - 700 * s) / 2, 1120 * s, 700 * s);
+    }
 
-      // Helix coordinates in tilted spiral space
-      const aDeg = i * ANGLE_STEP + ry;
-      const rad = aDeg * Math.PI / 180;
-      const hx = Math.sin(rad) * RADIUS;
-      const hz = (Math.cos(rad) - 1) * RADIUS;
-      const hy = (RIBBON_COUNT / 2 - i) * RISE_STEP + sy;
-
-      // Apply Z/X tilt to helix position? Keep spiral container tilted via lerp(rotZ, 0, t)
-      const normA = ((aDeg % 360) + 540) % 360 - 180;
-      const gx = (i - 1) * (gw + 24);
-      const gy = 20;
-
-      const x = lerp(hx, gx, t);
-      const y = lerp(hy, gy, t);
-      const z = lerp(hz, 0, t) + Math.sin(t * Math.PI) * 140;
-      const cardRotY = lerp(normA, 0, t);
-      const cardRotZ = lerp(rotZ, 0, t);
-      const cardRotX = lerp(rotX, 0, t);
-      const sc = lerp(1, gridScale, t);
-
-      item.el.style.opacity = String(fadeOut.toFixed(3));
-      item.el.style.pointerEvents = fadeOut < 0.2 ? 'none' : 'auto';
-      item.el.style.transform = `translate3d(${x.toFixed(1)}px, ${y.toFixed(1)}px, ${z.toFixed(1)}px) rotateZ(${cardRotZ.toFixed(2)}deg) rotateX(${cardRotX.toFixed(2)}deg) rotateY(${cardRotY.toFixed(2)}deg) scale(${sc.toFixed(3)})`;
-
-      // Smoothly uncurl each strip from cylinder arc to flat card at end of scroll
-      item.strips.forEach(st => {
-        const sAng = lerp(st.sDeg, 0, t);
-        const sZ = lerp(RADIUS, 0, t);
-        const sX = lerp(0, st.flatX, t);
-        st.el.style.transform = `translateX(${sX.toFixed(2)}px) rotateY(${sAng.toFixed(2)}deg) translateZ(${sZ.toFixed(1)}px)`;
-      });
-    });
+    requestAnimationFrame(frame);
   }
 
-  function loop() {
-    const denom = Math.max(1, track.offsetHeight - stage.clientHeight);
-    const target = calm.matches ? 1 : clamp(-track.getBoundingClientRect().top / denom);
-    cur += (target - cur) * (calm.matches ? 1 : 0.09);
-    draw(cur);
-    requestAnimationFrame(loop);
-  }
-
-  if (calm.matches) track.style.height = '100vh';
-  loop();
+  frame();
 }
 
 /* PREVIOUS 3D CYLINDER CAROUSEL (COMMENTED OUT)
