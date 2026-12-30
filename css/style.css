@@ -4234,9 +4234,13 @@ body.fullscreen .hx-topbar-wrap {
   left: 50%;
   top: 48%;
   transform: translate(-50%, -50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
   font-family: var(--display);
   font-weight: 800;
-  font-size: min(13vw, 21vh);
+  font-size: clamp(42px, 9.2vw, 148px);
   line-height: 0.9;
   letter-spacing: -0.04em;
   color: #ffffff;
@@ -4250,14 +4254,15 @@ body.fullscreen .hx-topbar-wrap {
 }
 
 .hx-line + .hx-line {
-  margin-left: 1.15em;
+  margin-left: 0;
   color: var(--accent-light);
 }
 
 #hxCount {
   position: absolute;
-  left: 0;
-  bottom: -24px;
+  left: 50%;
+  bottom: -28px;
+  transform: translateX(-50%);
   font-family: var(--mono);
   font-size: 12px;
   font-weight: 500;
