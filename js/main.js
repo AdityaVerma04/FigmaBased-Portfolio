@@ -2412,17 +2412,82 @@ function initCertificatesHelix() {
     ['#8c6fff', '#ffffff', ['FIGMA UI/UX', 'ADVANCED'], 'Daniel Walter Scott · Udemy', '#0e0d15', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/']
   ];
 
+  function drawProviderLogo(g, isGoogle, x, y, size) {
+    const r = 8;
+    g.save();
+    g.beginPath();
+    g.roundRect(x, y, size, size, r);
+    g.fillStyle = '#ffffff';
+    g.fill();
+    g.strokeStyle = 'rgba(14, 13, 21, 0.14)';
+    g.lineWidth = 1.5;
+    g.stroke();
+
+    const cx = x + size / 2;
+    const cy = y + size / 2;
+
+    if (isGoogle) {
+      const rad = size * 0.28;
+      g.lineWidth = size * 0.13;
+      g.lineCap = 'butt';
+      // Blue right-bottom + bar
+      g.strokeStyle = '#4285F4';
+      g.beginPath();
+      g.arc(cx, cy, rad, -0.05, Math.PI * 0.28);
+      g.stroke();
+      g.fillStyle = '#4285F4';
+      g.fillRect(cx - 0.5, cy - size * 0.065, rad + size * 0.06, size * 0.13);
+      // Green bottom
+      g.strokeStyle = '#34A853';
+      g.beginPath();
+      g.arc(cx, cy, rad, Math.PI * 0.26, Math.PI * 0.86);
+      g.stroke();
+      // Yellow left
+      g.strokeStyle = '#FBBC05';
+      g.beginPath();
+      g.arc(cx, cy, rad, Math.PI * 0.84, Math.PI * 1.18);
+      g.stroke();
+      // Red top
+      g.strokeStyle = '#EA4335';
+      g.beginPath();
+      g.arc(cx, cy, rad, Math.PI * 1.16, Math.PI * 1.82);
+      g.stroke();
+    } else {
+      // Udemy purple caret (^) above bold 'u'
+      g.strokeStyle = '#A435F0';
+      g.lineWidth = size * 0.095;
+      g.lineCap = 'round';
+      g.lineJoin = 'round';
+      g.beginPath();
+      g.moveTo(cx - size * 0.16, cy - size * 0.10);
+      g.lineTo(cx, cy - size * 0.24);
+      g.lineTo(cx + size * 0.16, cy - size * 0.10);
+      g.stroke();
+
+      g.fillStyle = '#1c1d1f';
+      g.font = `700 ${Math.round(size * 0.52)}px "Space Grotesk", sans-serif`;
+      g.textAlign = 'center';
+      g.textBaseline = 'alphabetic';
+      g.fillText('u', cx, cy + size * 0.25);
+    }
+    g.restore();
+  }
+
   function drawCard(cv, [bg, fg, lines, sub, acc]) {
     cv.width = 640;
     cv.height = 440;
     const g = cv.getContext('2d');
     g.fillStyle = bg;
     g.fillRect(0, 0, 640, 440);
+
+    const isGoogle = sub.toLowerCase().includes('google');
+    drawProviderLogo(g, isGoogle, 24, 16, 36);
+
     g.fillStyle = fg;
-    g.globalAlpha = 0.65;
+    g.globalAlpha = 0.72;
     g.font = '500 15px "IBM Plex Mono", monospace';
-    g.fillText(sub.toUpperCase(), 24, 34);
-    g.fillText('VERIFIED ↗', 515, 34);
+    g.fillText(sub.toUpperCase(), 70, 39);
+    g.fillText('VERIFIED ↗', 515, 39);
     g.globalAlpha = 1;
 
     const big = lines.length > 1 ? 66 : 110;
