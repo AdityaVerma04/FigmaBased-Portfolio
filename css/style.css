@@ -5568,8 +5568,9 @@ a.cert-item:hover {
 }
 
 /* ------------------------------------------------------------------ */
-/*  16. FOOTER                                                         */
+/*  16. FOOTER (KABIR SEN STYLE)                                       */
 /* ------------------------------------------------------------------ */
+/* PREVIOUS FOOTER (COMMENTED OUT)
 footer {
   padding: 28px var(--section-px);
   display: flex;
@@ -5603,6 +5604,111 @@ footer::after {
 
 .footer-center {
   color: var(--text-faint);
+}
+*/
+
+footer.ks-footer {
+  background: #0d0c12;
+  color: #fff;
+  padding: 88px var(--section-px) 0;
+  border-top: 1px solid var(--panel-border);
+  overflow: hidden;
+  position: relative;
+  display: block;
+}
+
+footer.ks-footer .fg {
+  display: grid;
+  grid-template-columns: 2fr 1fr 1fr 1fr;
+  gap: 40px;
+}
+
+footer.ks-footer .fg h6 {
+  font-family: var(--mono);
+  font-weight: 500;
+  font-size: 11px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: #777;
+  margin: 0 0 16px;
+}
+
+footer.ks-footer .fg a {
+  display: block;
+  font-size: 15px;
+  color: #ddd;
+  padding: 4px 0;
+  text-decoration: none;
+  transition: color 0.25s, transform 0.25s;
+}
+
+footer.ks-footer .fg a:hover {
+  color: #fff;
+  transform: translateX(4px);
+}
+
+footer.ks-footer .fm {
+  font-weight: 500;
+  font-size: clamp(22px, 2.4vw, 38px);
+  letter-spacing: -0.04em;
+  line-height: 1.1;
+}
+
+footer.ks-footer .fm a.fm-mail {
+  font-size: inherit;
+  color: #fff;
+  padding: 0;
+  word-break: break-word;
+}
+
+footer.ks-footer .fm a.fm-mail:hover {
+  color: var(--accent-soft, #a29bfe);
+  transform: none;
+}
+
+footer.ks-footer .fm small {
+  display: block;
+  font-size: 14px;
+  color: #888;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+  margin-top: 14px;
+}
+
+footer.ks-footer .fbig {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-top: 68px;
+  height: clamp(110px, 16vw, 250px);
+  user-select: none;
+}
+
+footer.ks-footer .fbig span {
+  display: block;
+  font-weight: 600;
+  font-size: clamp(46px, 11vw, 195px);
+  line-height: 0.72;
+  letter-spacing: -0.06em;
+  color: #fff;
+  transform-origin: bottom;
+  will-change: transform;
+}
+
+footer.ks-footer .fbt {
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  border-top: 1px solid #262626;
+  padding: 20px 0 26px;
+  margin-top: 22px;
+  font-family: var(--mono);
+  font-size: 12px;
+  color: #777;
+}
+
+footer.ks-footer .fbt a:hover {
+  color: #fff;
 }
 
 /* ------------------------------------------------------------------ */
@@ -6030,15 +6136,32 @@ footer::after {
     max-height: 58vh;
   }
 
-  footer {
-    flex-direction: column;
-    gap: 8px;
-    text-align: center;
+  footer.ks-footer {
+    padding: 64px 20px 0;
   }
 
-  footer::before,
-  footer::after {
-    display: none;
+  footer.ks-footer .fg {
+    grid-template-columns: 1fr 1fr;
+    gap: 30px;
+  }
+
+  footer.ks-footer .fg > div:first-child {
+    grid-column: 1 / 3;
+  }
+
+  footer.ks-footer .fbig {
+    height: 22vw;
+    margin-top: 46px;
+  }
+
+  footer.ks-footer .fbig span {
+    font-size: 11.4vw;
+  }
+
+  footer.ks-footer .fbt {
+    flex-direction: column;
+    gap: 6px;
+    text-align: left;
   }
 }
 

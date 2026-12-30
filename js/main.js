@@ -908,12 +908,54 @@ function initCopyEmail() {
   });
 }
 
+// ── Kabir Sen Footer (stretching letters + local clock) ──
+function initKabirFooter() {
+  const f = document.getElementById('fbig');
+  if (f) {
+    const letters = 'ADITYA VERMA'.split('');
+    f.innerHTML = letters
+      .map((c) => (c === ' ' ? '<span style="width:2.5vw"></span>' : `<span>${c}</span>`))
+      .join('');
+    const sp = [...f.querySelectorAll('span')].filter((s) => s.textContent);
+    const amp = [1.6, 0.5, 2.2, 0.9, 1.4, 1.9, 0.7, 1.2, 1.8, 0.6, 1.5];
+    const cl = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v));
+    const lerp = (a, b, t) => a + (b - a) * t;
+    const eo = (t) => 1 - Math.pow(1 - t, 3);
+
+    const updateFooterLetters = () => {
+      const r = f.getBoundingClientRect();
+      const q = cl(1 - (r.bottom - window.innerHeight + 40) / (window.innerHeight * 0.75));
+      sp.forEach((s, i) => {
+        const k = lerp(0.18, 1, eo(q)) + amp[i % amp.length] * Math.sin(q * Math.PI) * 0.55;
+        s.style.transform = `scaleY(${k.toFixed(3)})`;
+      });
+    };
+
+    window.addEventListener('scroll', updateFooterLetters, { passive: true });
+    window.addEventListener('resize', updateFooterLetters, { passive: true });
+    updateFooterLetters();
+  }
+
+  const clk = document.getElementById('footerClk');
+  if (clk) {
+    const tick = () => {
+      clk.textContent = new Date().toLocaleTimeString('en-IN', {
+        timeZone: 'Asia/Kolkata',
+        hour: '2-digit',
+        minute: '2-digit',
+      });
+    };
+    tick();
+    setInterval(tick, 30000);
+  }
+}
+
 // ── Footer timestamp ──────────────────────────────────────
 function initFooterTs() {
   const el = document.getElementById('footerTs');
   if (!el) return;
   const y = new Date().getFullYear();
-  el.textContent = `Updated ${y}`;
+  el.textContent = `${y}`;
 }
 
 // ── Fullscreen / Presentation mode ───────────────────────
@@ -1069,6 +1111,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initScrollHint();
   initCopyEmail();
   initFooterTs();
+  initKabirFooter();
   initFullscreen();
   initCursor();
   initHeroParallax();
