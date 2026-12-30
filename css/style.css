@@ -4183,313 +4183,157 @@ body.fullscreen .kb-more-btn {
 /*  12. TOOLKIT / TOOLS GRID                                           */
 /* ------------------------------------------------------------------ */
 /* ------------------------------------------------------------------ */
-/*  12c. CERTIFICATES — 3D SCROLL HELIX (HELIX PROJECT HERO)          */
+/*  12c. CERTIFICATES — 3D SCROLL HELIX (HELIX CAROUSEL REFERENCE)     */
 /* ------------------------------------------------------------------ */
 #certificates.cert-helix-section {
-  height: 300vh;
-  max-width: 1240px;
+  max-width: 100%;
+  width: 100%;
   padding: 0;
   position: relative;
 }
 
-.hx-stk {
+.hx-topbar-wrap {
   position: sticky;
-  top: 0;
-  height: 100vh;
-  width: 100%;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: calc(var(--topbar-h, 52px) + 22px) 32px 26px;
-}
-
-body.fullscreen .hx-stk {
-  padding: calc(var(--topbar-h, 52px) + 26px) var(--section-px, 64px) 28px;
-}
-
-.hx-topbar {
-  position: relative;
+  top: calc(var(--topbar-h, 52px) + 18px);
   z-index: 30;
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 32px;
+  height: 0;
+  overflow: visible;
+  pointer-events: none;
 }
 
-.hx-topbar .frame-tag {
+body.fullscreen .hx-topbar-wrap {
+  padding: 0 var(--section-px, 64px);
+}
+
+.hx-topbar-wrap .frame-tag {
   position: static;
   margin-bottom: 6px;
 }
 
-.hx-topbar .eyebrow {
+.hx-topbar-wrap .eyebrow {
   margin-bottom: 0;
 }
 
-/* Splitting 2-line Display Headline */
-.hx-hero {
-  position: absolute;
-  inset: 0;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  pointer-events: none;
-  z-index: 10;
-}
-
-.hx-line {
-  font-family: var(--display);
-  font-size: clamp(44px, 7.6vw, 108px);
-  font-weight: 800;
-  line-height: 0.92;
-  letter-spacing: -0.045em;
-  color: #ffffff;
-  will-change: transform, opacity;
-}
-
-.hx-line--2 {
-  color: var(--accent-light);
-  padding-left: clamp(32px, 6vw, 96px);
-}
-
-.hx-sub {
-  margin-top: 16px;
-  font-family: var(--mono);
-  font-size: 11px;
-  letter-spacing: 0.14em;
-  color: var(--text-secondary);
-  will-change: opacity;
-}
-
-/* 3D Helix Spiral Stage */
-.hx-stage {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  perspective: 1100px;
-  pointer-events: none;
-  z-index: 20;
-}
-
-.hx-spiral {
+#hxTrack {
+  height: 440vh;
   position: relative;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  will-change: transform, opacity;
 }
 
-.hx-card {
-  position: absolute;
-  left: 0;
+#hxStage {
+  position: sticky;
   top: 0;
-  width: 0;
-  height: 0;
-  transform-style: preserve-3d;
-  text-decoration: none;
-  pointer-events: auto;
-  will-change: transform;
-}
-
-.hx-cyl-strip {
-  position: absolute;
-  left: -20.5px;
-  top: -78px;
-  width: 41px;
-  height: 156px;
+  height: 100vh;
   overflow: hidden;
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
-  pointer-events: auto;
+  perspective: 1400px;
 }
 
-.hx-cyl-strip.is-first {
-  border-radius: 6px 0 0 6px;
-}
-
-.hx-cyl-strip.is-last {
-  border-radius: 0 6px 6px 0;
-}
-
-.hx-card-face {
+#hxScene,
+.hx-card,
+.hx-title {
   position: absolute;
-  top: 0;
-  width: 240px;
-  height: 156px;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  padding: 16px 18px;
-  border-radius: 6px;
-  background: #f5f4f8;
-  color: #0e0d15;
+  left: 50%;
+  top: 50%;
+  transform-style: preserve-3d;
 }
 
-.hx-card.is-dark-edition .hx-card-face {
-  background: #14131c;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
+.hx-title {
+  margin: 0;
+  width: 100vw;
+  text-align: center;
+  font-family: var(--display);
+  font-size: clamp(46px, 11vw, 156px);
+  line-height: 0.9;
+  letter-spacing: -0.04em;
+  font-weight: 800;
+  color: var(--text-primary);
+  pointer-events: none;
 }
 
-.hx-card.is-accent-edition .hx-card-face {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.hx-card-top {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 8px;
-}
-
-.hx-card-logo {
-  width: 28px;
-  height: 28px;
-  display: grid;
-  place-items: center;
-  border-radius: 6px;
-  background: rgba(0, 0, 0, 0.06);
-}
-
-.hx-card.is-dark-edition .hx-card-logo,
-.hx-card.is-accent-edition .hx-card-logo,
-.hx-grid-card.is-dark-edition .hx-card-logo,
-.hx-grid-card.is-accent-edition .hx-card-logo {
-  background: rgba(255, 255, 255, 0.14);
-}
-
-.hx-card-logo svg {
-  width: 18px;
-  height: 18px;
+.hx-title span {
   display: block;
 }
 
-.hx-card-num {
-  font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.08em;
-  opacity: 0.65;
+.hx-title span:last-child {
+  color: var(--accent-light);
 }
 
-.hx-card-title {
-  font-family: var(--display);
-  font-size: 17px;
-  font-weight: 700;
-  line-height: 1.15;
-  letter-spacing: -0.025em;
-  margin: 0;
+.hx-card {
+  border-radius: 14px;
+  text-decoration: none;
+  cursor: pointer;
 }
 
-.hx-card-foot {
+.hx-face,
+.hx-back {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  background: var(--c);
+}
+
+.hx-face {
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: 8%;
+  color: #ffffff;
+  overflow: hidden;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+}
+
+.hx-face::before {
+  content: "";
+  position: absolute;
+  width: 70%;
+  aspect-ratio: 1;
+  right: -12%;
+  top: -18%;
+  border-radius: var(--r);
+  border: clamp(12px, 2.2vw, 32px) solid rgba(255, 255, 255, 0.28);
+  pointer-events: none;
+}
+
+.hx-back {
+  transform: rotateY(180deg);
+  filter: brightness(0.55);
+}
+
+.hx-face-top {
+  position: relative;
+  z-index: 2;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 8px;
+}
+
+.hx-face-issuer {
   font-family: var(--mono);
-  font-size: 10px;
-  letter-spacing: 0.04em;
-  opacity: 0.78;
+  font-size: clamp(9.5px, 0.85vw, 11.5px);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  opacity: 0.88;
 }
 
-/* Settled 3-Column Grid (End of Scroll) */
-.hx-grid-wrap {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-items: center;
-  padding: calc(var(--topbar-h, 52px) + 56px) 32px 56px;
-  pointer-events: none;
-  z-index: 25;
-}
-
-body.fullscreen .hx-grid-wrap {
-  padding: calc(var(--topbar-h, 52px) + 56px) var(--section-px, 64px) 56px;
-}
-
-.hx-grid {
-  width: 100%;
-  max-width: 1080px;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 20px;
-  will-change: transform, opacity;
-}
-
-.hx-grid-card {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  justify-content: space-between;
-  aspect-ratio: 3 / 2;
-  padding: 22px 24px;
-  border-radius: 4px;
-  background: #f5f4f8;
-  color: #0e0d15;
-  text-decoration: none;
-  pointer-events: auto;
-  transition: transform 0.24s var(--ease-out);
-}
-
-.hx-grid-card.is-dark-edition {
-  background: #14131c;
-  color: #ffffff;
-  border: 1px solid rgba(255, 255, 255, 0.14);
-}
-
-.hx-grid-card.is-accent-edition {
-  background: var(--accent);
-  color: #ffffff;
-}
-
-.hx-grid-card:hover {
-  transform: translateY(-6px);
-}
-
-.hx-grid-card .hx-card-title {
-  font-size: clamp(18px, 1.55vw, 22px);
-}
-
-.hx-scroll-hint {
-  position: relative;
-  z-index: 30;
+.hx-face-arrow {
   font-family: var(--mono);
-  font-size: 10.5px;
-  letter-spacing: 0.1em;
-  color: var(--text-faint);
-  text-align: right;
+  font-size: 13px;
+  opacity: 0.85;
 }
 
-@media (max-width: 900px) {
-  #certificates.cert-helix-section {
-    height: auto;
-    padding: 84px var(--section-px, 24px);
-  }
-
-  .hx-stk {
-    position: relative;
-    height: auto;
-    padding: 0;
-    overflow: visible;
-    gap: 22px;
-  }
-
-  .hx-hero,
-  .hx-stage,
-  .hx-scroll-hint {
-    display: none;
-  }
-
-  .hx-grid-wrap {
-    position: relative;
-    inset: auto;
-    padding: 0;
-    pointer-events: auto;
-  }
-
-  .hx-grid {
-    grid-template-columns: 1fr;
-    opacity: 1 !important;
-    transform: none !important;
-  }
+.hx-face-name {
+  position: relative;
+  z-index: 2;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(14px, 1.65vw, 22px);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
 }
 
 /* PREVIOUS 3D CYLINDER CAROUSEL (COMMENTED OUT)
