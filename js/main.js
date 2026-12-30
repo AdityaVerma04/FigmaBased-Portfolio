@@ -2403,16 +2403,13 @@ function initCertificatesHelix() {
   const down = document.getElementById('hxDown');
   if (!track || !stage || !glWrap || typeof THREE === 'undefined') return;
 
-  // [bg, fg, titleLines, subtitle, accent, url]
+  // [bg, fg, titleLines, subtitle, accent, url] — All 5 Resume Certifications
   const CERTS = [
-    ['#f5f4f8', '#0e0d15', ['FOUNDATIONS', 'OF UX DESIGN'], 'Google · Coursera', '#4285F4', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
-    ['#14131c', '#ffffff', ['FIGMA UI/UX', 'ESSENTIALS'], 'Daniel Walter Scott · Udemy', '#8c6fff', 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'],
-    ['#8c6fff', '#ffffff', ['FIGMA UI/UX', 'ADVANCED'], 'Daniel Walter Scott · Udemy', '#0e0d15', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/'],
-    ['#f5f4f8', '#0e0d15', ['UX RESEARCH', '& WIREFRAMES'], 'Google · Coursera', '#34A853', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
-    ['#1b1927', '#ffffff', ['DESIGN', 'SYSTEMS'], 'Udemy · Figma', '#8c6fff', 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'],
-    ['#ffffff', '#0e0d15', ['INTERACTIVE', 'PROTOTYPING'], 'Udemy · Figma', '#6b2fb3', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/'],
-    ['#14131c', '#ffffff', ['VERIFIED', 'CREDENTIAL'], 'Coursera · Google', '#4285F4', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
-    ['#f5f4f8', '#0e0d15', ['UI/UX', 'MASTERY'], 'Daniel Walter Scott · Udemy', '#8c6fff', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/']
+    ['#f5f4f8', '#0e0d15', ['FOUNDATIONS', 'OF UX DESIGN'], 'Google · Coursera · Jul 2026', '#4285F4', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
+    ['#14131c', '#ffffff', ['EMPATHIZE,', 'DEFINE & IDEATE'], 'Google · Coursera · Oct 2026', '#34A853', 'https://www.coursera.org/account/accomplishments'],
+    ['#f5f4f8', '#0e0d15', ['WIREFRAMES &', 'PROTOTYPES'], 'Google · Coursera · Dec 2026', '#FBBC05', 'https://www.coursera.org/account/accomplishments'],
+    ['#1b1927', '#ffffff', ['FIGMA UI/UX', 'ESSENTIALS'], 'Daniel Walter Scott · Udemy', '#8c6fff', 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'],
+    ['#8c6fff', '#ffffff', ['FIGMA UI/UX', 'ADVANCED'], 'Daniel Walter Scott · Udemy', '#0e0d15', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/']
   ];
 
   function drawCard(cv, [bg, fg, lines, sub, acc]) {
@@ -2571,13 +2568,15 @@ function initCertificatesHelix() {
     renderer.render(scene, cam);
   }
 
-  // Final 3 floating certificate cards (symmetrically centered)
+  // Final 5 floating certificate cards (symmetrically centered 3 + 2 layout)
   const END = [
-    [0, 0.20, 0.54, 0.26, -0.35, -0.10, 5.5],
-    [1, 0.50, 0.52, 0.26, 0.00, -0.75, 5.5],
-    [2, 0.80, 0.54, 0.26, 0.35, -0.55, 5.9]
+    [0, 0.22, 0.36, 0.22, -0.28, -0.10, 5.5],
+    [1, 0.50, 0.34, 0.22,  0.00, -0.75, 5.5],
+    [2, 0.78, 0.36, 0.22,  0.28, -0.55, 5.9],
+    [3, 0.35, 0.68, 0.22, -0.16, -0.35, 5.7],
+    [4, 0.65, 0.68, 0.22,  0.16, -0.20, 5.7]
   ];
-  const floatBoxes = [null, null, null];
+  const floatBoxes = END.map(() => null);
   const floats = END.map(e => {
     const geo = new THREE.PlaneGeometry(1, 1, 20, 20);
     const m = new THREE.Mesh(geo, new THREE.MeshBasicMaterial({
