@@ -1199,13 +1199,13 @@ body.fullscreen .hero-name {
     bottom: -1px;
     height: 1.5px;
     border-radius: 999px;
-    background: linear-gradient(90deg, transparent, rgba(140, 111, 255, 0.72), transparent);
+    background: linear-gradient(90deg, transparent, rgba(var(--accent-rgb), 0.72), transparent);
     opacity: 0.45;
     transition: opacity 0.36s ease, left 0.48s cubic-bezier(0.22, 1, 0.36, 1), right 0.48s cubic-bezier(0.22, 1, 0.36, 1);
   }
 
   body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-cradle {
-    border-bottom-color: rgba(140, 111, 255, 0.35);
+    border-bottom-color: rgba(var(--accent-rgb), 0.35);
   }
 
   body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-cradle::after {
@@ -1215,7 +1215,7 @@ body.fullscreen .hero-name {
   }
 
   body.fullscreen .topbar:has(.fs-island-nav:hover) .notch-ear-stroke {
-    stroke: rgba(140, 111, 255, 0.28);
+    stroke: rgba(var(--accent-rgb), 0.28);
   }
 
   body.fullscreen .fs-navbar.fs-island-nav,
@@ -1276,8 +1276,8 @@ body.fullscreen .fs-navbar.fs-island-nav {
 
 .fs-navbar.fs-island-nav:hover {
   width: 404px;
-  border-color: rgba(140, 111, 255, 0.45);
-  box-shadow: 0 10px 32px -8px rgba(140, 111, 255, 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+  border-color: rgba(var(--accent-rgb), 0.45);
+  box-shadow: 0 10px 32px -8px rgba(var(--accent-rgb), 0.28), inset 0 1px 0 rgba(255, 255, 255, 0.12);
 }
 
 .fs-island-summary {
@@ -1403,9 +1403,9 @@ body.fullscreen .fs-navbar.fs-island-nav {
   left: 0;
   height: calc(100% - 6px);
   border-radius: 999px;
-  background: rgba(140, 111, 255, 0.24);
-  border: 1px solid rgba(140, 111, 255, 0.5);
-  box-shadow: 0 4px 14px rgba(140, 111, 255, 0.24);
+  background: rgba(var(--accent-rgb), 0.24);
+  border: 1px solid rgba(var(--accent-rgb), 0.5);
+  box-shadow: 0 4px 14px rgba(var(--accent-rgb), 0.24);
   pointer-events: none;
   z-index: 0;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
@@ -1540,7 +1540,7 @@ body.fullscreen .fs-navbar.fs-island-nav {
 
 .fs-ruler-node.is-active {
   color: #ffffff;
-  background: rgba(140, 111, 255, 0.18);
+  background: rgba(var(--accent-rgb), 0.18);
 }
 
 .fs-ruler-node.is-active .fs-node-gem {
@@ -1557,7 +1557,7 @@ body.fullscreen .fs-navbar.fs-island-nav {
   padding: 4px 9px;
   border-radius: 6px;
   background: #0e0d14;
-  border: 1px solid rgba(140, 111, 255, 0.4);
+  border: 1px solid rgba(var(--accent-rgb), 0.4);
   color: #ffffff;
   font-family: var(--mono);
   font-size: 10px;
