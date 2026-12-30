@@ -5607,14 +5607,22 @@ footer::after {
 }
 */
 
-footer.ks-footer {
+footer.ks-footer,
+footer.ks-footer.section {
   background: #0d0c12;
   color: #fff;
-  padding: 88px var(--section-px) 0;
+  max-width: none;
+  width: 100%;
+  padding: 104px var(--section-px) 0;
   border-top: 1px solid var(--panel-border);
+  border-bottom: none;
   overflow: hidden;
   position: relative;
   display: block;
+}
+
+footer.ks-footer .eyebrow {
+  margin-bottom: 28px;
 }
 
 footer.ks-footer .fg {
