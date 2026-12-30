@@ -424,28 +424,119 @@ button {
 }
 
 .share-btn {
-  font-family: var(--body);
-  font-size: 13px;
-  font-weight: 600;
-  background: var(--grad-accent);
-  color: #fff;
-  padding: 7px 17px;
-  border-radius: 6px;
-  border: none;
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  height: 32px;
+  padding: 0 5px 0 13px;
+  border-radius: 7px;
+  background: rgba(14, 13, 20, 0.92);
+  border: 1px solid rgba(var(--accent-rgb), 0.45);
+  color: #ffffff;
+  font-family: var(--mono);
+  font-size: 11.5px;
+  font-weight: 500;
+  letter-spacing: 0.01em;
   cursor: pointer;
-  transition: opacity 0.2s, transform 0.15s, box-shadow 0.25s ease, background 0.3s ease;
-  box-shadow: 0 0 18px var(--accent-glow);
+  overflow: visible;
+  transition: border-color 0.28s ease, background 0.28s ease, transform 0.22s var(--ease-snap);
+}
+
+/* 4 Figma corner selection handles */
+.share-btn .sb-handles {
+  position: absolute;
+  inset: -3px;
+  pointer-events: none;
+}
+
+.share-btn .sb-handles i {
+  position: absolute;
+  width: 5px;
+  height: 5px;
+  background: #ffffff;
+  border: 1.5px solid var(--accent);
+  border-radius: 1px;
+  opacity: 0.55;
+  transition: transform 0.32s var(--ease-snap), opacity 0.24s ease, border-color 0.24s ease;
+}
+
+.share-btn .sb-handles i:nth-child(1) { top: 0; left: 0; }
+.share-btn .sb-handles i:nth-child(2) { top: 0; right: 0; }
+.share-btn .sb-handles i:nth-child(3) { bottom: 0; left: 0; }
+.share-btn .sb-handles i:nth-child(4) { bottom: 0; right: 0; }
+
+/* Kinetic vertical text roller */
+.share-btn .sb-label {
+  position: relative;
+  display: block;
+  height: 16px;
+  line-height: 16px;
+  overflow: hidden;
+}
+
+.share-btn .sb-text {
+  display: block;
+  transition: transform 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.share-btn .sb-text--alt {
+  position: absolute;
+  left: 0;
+  top: 100%;
+  color: var(--accent-light);
+}
+
+/* Accent arrow orb */
+.share-btn .sb-orb {
+  width: 22px;
+  height: 22px;
+  border-radius: 5px;
+  background: rgba(var(--accent-rgb), 0.16);
+  border: 1px solid rgba(var(--accent-rgb), 0.38);
+  color: var(--accent-light);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: background 0.28s ease, border-color 0.28s ease, color 0.28s ease, transform 0.32s var(--ease-snap);
+}
+
+.share-btn .sb-orb svg {
+  width: 11px;
+  height: 11px;
+  transition: transform 0.32s var(--ease-snap);
 }
 
 .share-btn:hover {
-  opacity: 0.92;
+  background: rgba(var(--accent-rgb), 0.1);
+  border-color: var(--accent);
   transform: translateY(-1px);
-  box-shadow: 0 0 26px var(--accent-glow);
+}
+
+.share-btn:hover .sb-handles i {
+  opacity: 1;
+}
+.share-btn:hover .sb-handles i:nth-child(1) { transform: translate(-2px, -2px); }
+.share-btn:hover .sb-handles i:nth-child(2) { transform: translate(2px, -2px); }
+.share-btn:hover .sb-handles i:nth-child(3) { transform: translate(-2px, 2px); }
+.share-btn:hover .sb-handles i:nth-child(4) { transform: translate(2px, 2px); }
+
+.share-btn:hover .sb-text {
+  transform: translateY(-100%);
+}
+
+.share-btn:hover .sb-orb {
+  background: var(--accent);
+  border-color: var(--accent);
+  color: #ffffff;
+}
+
+.share-btn:hover .sb-orb svg {
+  transform: translate(1px, -1px);
 }
 
 .share-btn:active {
-  transform: translateY(0);
-  box-shadow: 0 0 12px var(--accent-glow);
+  transform: translateY(0) scale(0.97);
 }
 
 /* ------------------------------------------------------------------ */
