@@ -2018,24 +2018,45 @@ function initCertificatesHelix() {
   ];
 
   const stageEl = document.getElementById('hxStage');
-  // 12 cards in the rising 3D helix spiral (4x cycle) for a tight, continuous ribbon
-  const HELIX_ITEMS = [...CERTS, ...CERTS, ...CERTS, ...CERTS];
-  spiralEl.innerHTML = HELIX_ITEMS.map((c, i) => `
-    <a class="hx-card ${c.theme}" href="${c.url}" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="${escapeHtml(c.title)}">
-      <div class="hx-card-face hx-card-face--front">
-        <div class="hx-card-top">
-          <span class="hx-card-logo" aria-hidden="true">${c.icon}</span>
-          <span class="hx-card-num">(${String(i + 1).padStart(2, '0')})</span>
-        </div>
-        <h3 class="hx-card-title">${escapeHtml(c.title)}</h3>
-        <div class="hx-card-foot">
-          <span>${escapeHtml(c.issuer)}</span>
-          <span>VERIFY ↗</span>
-        </div>
+  const RADIUS = 340;
+  const STRIPS = 6;
+  const CARD_W = 240;
+  const STRIP_W = CARD_W / STRIPS;
+  const STRIP_STEP_DEG = (STRIP_W / RADIUS) * (180 / Math.PI);
+
+  // 15 curved landscape cards in the rising 3D helix spiral (5x cycle)
+  const HELIX_ITEMS = [...CERTS, ...CERTS, ...CERTS, ...CERTS, ...CERTS];
+  spiralEl.innerHTML = HELIX_ITEMS.map((c, i) => {
+    const faceInner = `
+      <div class="hx-card-top">
+        <span class="hx-card-logo" aria-hidden="true">${c.icon}</span>
+        <span class="hx-card-num">(${String(i + 1).padStart(2, '0')})</span>
       </div>
-      <div class="hx-card-face hx-card-face--back" aria-hidden="true">CERTIFIED</div>
-    </a>
-  `).join('');
+      <h3 class="hx-card-title">${escapeHtml(c.title)}</h3>
+      <div class="hx-card-foot">
+        <span>${escapeHtml(c.issuer)}</span>
+        <span>VERIFY ↗</span>
+      </div>
+    `;
+    const stripsHtml = Array.from({ length: STRIPS }, (_, s) => {
+      const stripAngle = (s - 2.5) * STRIP_STEP_DEG;
+      const offsetX = Math.round(s * STRIP_W);
+      const cls = s === 0 ? 'is-first' : (s === STRIPS - 1 ? 'is-last' : '');
+      return `
+        <div class="hx-cyl-strip ${cls}" style="transform:rotateY(${stripAngle.toFixed(2)}deg) translateZ(${RADIUS}px);">
+          <div class="hx-card-face" style="left:-${offsetX}px;">
+            ${faceInner}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    return `
+      <a class="hx-card ${c.theme}" href="${c.url}" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="${escapeHtml(c.title)}">
+        ${stripsHtml}
+      </a>
+    `;
+  }).join('');
 
   // Settled 3-column grid (Phase 2)
   gridEl.innerHTML = CERTS.map((c, i) => `
@@ -2053,9 +2074,8 @@ function initCertificatesHelix() {
   `).join('');
 
   const helixCards = [...spiralEl.querySelectorAll('.hx-card')];
-  const RADIUS = 310;
-  const ANGLE_STEP = 34;
-  const RISE_STEP = 46;
+  const ANGLE_STEP = 38;
+  const RISE_STEP = 54;
 
   let targetP = 0;
   let easedP = 0;
@@ -2067,36 +2087,36 @@ function initCertificatesHelix() {
     const rect = sec.getBoundingClientRect();
     const denom = Math.max(1, sec.offsetHeight - window.innerHeight);
     targetP = Math.max(0, Math.min(1, -rect.top / denom));
-    easedP += (targetP - easedP) * 0.12;
+    easedP += (targetP - easedP) * 0.09;
     const p = easedP;
 
-    // Phase 1: Headline splits apart (0 -> 0.36)
-    const split = Math.min(1, p / 0.36);
-    if (line1) line1.style.transform = `translate3d(${(split * 140).toFixed(1)}px, ${(-split * 70).toFixed(1)}px, 0)`;
-    if (line2) line2.style.transform = `translate3d(${(-split * 140).toFixed(1)}px, ${(-split * 46).toFixed(1)}px, 0)`;
-    if (heroEl) heroEl.style.opacity = String(Math.max(0, 1 - split * 1.25).toFixed(3));
+    // Phase 1: Two-line headline splits horizontally apart (0 -> 0.34)
+    const split = Math.min(1, p / 0.34);
+    if (line1) line1.style.transform = `translate3d(${(split * 220).toFixed(1)}px, ${(-split * 48).toFixed(1)}px, 0)`;
+    if (line2) line2.style.transform = `translate3d(${(-split * 220).toFixed(1)}px, ${(-split * 28).toFixed(1)}px, 0)`;
+    if (heroEl) heroEl.style.opacity = String(Math.max(0, 1 - split * 1.35).toFixed(3));
 
-    // Phase 1 -> 2: Helix rises and spirals (0 -> 0.74), then hands off to 3-column grid (0.68 -> 1.0)
+    // Phase 1 -> 2: Curved helix rises from below viewport (0 -> 0.74), then hands off to 3-col grid (0.70 -> 1.0)
     const spiralPhase = Math.min(1, p / 0.74);
-    const gridPhase = Math.max(0, Math.min(1, (p - 0.68) / 0.26));
+    const gridPhase = Math.max(0, Math.min(1, (p - 0.70) / 0.25));
 
-    const totalRot = spiralPhase * 340;
-    const spiralY = (1 - spiralPhase) * 280 - spiralPhase * 150;
+    const totalRot = spiralPhase * 420;
+    const spiralY = (1 - spiralPhase) * 520 - spiralPhase * 340;
     spiralEl.style.transform = `translate3d(0, ${spiralY.toFixed(1)}px, 0) rotateY(${totalRot.toFixed(2)}deg)`;
     if (stageEl) {
-      stageEl.style.opacity = String(Math.max(0, 1 - gridPhase * 1.25).toFixed(3));
-      stageEl.style.pointerEvents = gridPhase > 0.5 ? 'none' : 'auto';
+      stageEl.style.opacity = String(Math.max(0, 1 - gridPhase * 1.35).toFixed(3));
+      stageEl.style.pointerEvents = gridPhase > 0.45 ? 'none' : 'auto';
     }
 
     helixCards.forEach((card, i) => {
       const a = i * ANGLE_STEP;
-      const y = (HELIX_ITEMS.length / 2 - i) * RISE_STEP + spiralPhase * 160;
-      card.style.transform = `translateY(${y.toFixed(1)}px) rotateY(${a}deg) translateZ(${RADIUS}px)`;
+      const y = (HELIX_ITEMS.length / 2 - i) * RISE_STEP;
+      card.style.transform = `translateY(${y.toFixed(1)}px) rotateY(${a}deg)`;
     });
 
-    // Settled 3-column grid flies in cleanly
+    // Settled 3-column grid flies down cleanly from above
     gridEl.style.opacity = String(gridPhase.toFixed(3));
-    gridEl.style.transform = `translate3d(0, ${((1 - gridPhase) * 48).toFixed(1)}px, 0) scale(${(0.94 + gridPhase * 0.06).toFixed(3)})`;
+    gridEl.style.transform = `translate3d(0, ${((1 - gridPhase) * -72).toFixed(1)}px, 0) perspective(900px) rotateX(${((1 - gridPhase) * 16).toFixed(1)}deg) scale(${(0.9 + gridPhase * 0.1).toFixed(3)})`;
     gridEl.style.pointerEvents = gridPhase > 0.35 ? 'auto' : 'none';
 
     if (hintEl) {
