@@ -2017,19 +2017,23 @@ function initCertificatesHelix() {
     }
   ];
 
-  // 9 cards in the rising 3D helix spiral (3x cycle)
-  const HELIX_ITEMS = [...CERTS, ...CERTS, ...CERTS];
+  const stageEl = document.getElementById('hxStage');
+  // 12 cards in the rising 3D helix spiral (4x cycle) for a tight, continuous ribbon
+  const HELIX_ITEMS = [...CERTS, ...CERTS, ...CERTS, ...CERTS];
   spiralEl.innerHTML = HELIX_ITEMS.map((c, i) => `
     <a class="hx-card ${c.theme}" href="${c.url}" target="_blank" rel="noopener noreferrer" role="listitem" aria-label="${escapeHtml(c.title)}">
-      <div class="hx-card-top">
-        <span class="hx-card-logo" aria-hidden="true">${c.icon}</span>
-        <span class="hx-card-num">(${String(i + 1).padStart(2, '0')})</span>
+      <div class="hx-card-face hx-card-face--front">
+        <div class="hx-card-top">
+          <span class="hx-card-logo" aria-hidden="true">${c.icon}</span>
+          <span class="hx-card-num">(${String(i + 1).padStart(2, '0')})</span>
+        </div>
+        <h3 class="hx-card-title">${escapeHtml(c.title)}</h3>
+        <div class="hx-card-foot">
+          <span>${escapeHtml(c.issuer)}</span>
+          <span>VERIFY ↗</span>
+        </div>
       </div>
-      <h3 class="hx-card-title">${escapeHtml(c.title)}</h3>
-      <div class="hx-card-foot">
-        <span>${escapeHtml(c.issuer)}</span>
-        <span>VERIFY ↗</span>
-      </div>
+      <div class="hx-card-face hx-card-face--back" aria-hidden="true">CERTIFIED</div>
     </a>
   `).join('');
 
@@ -2049,9 +2053,9 @@ function initCertificatesHelix() {
   `).join('');
 
   const helixCards = [...spiralEl.querySelectorAll('.hx-card')];
-  const RADIUS = 320;
-  const ANGLE_STEP = 44;
-  const RISE_STEP = 76;
+  const RADIUS = 310;
+  const ANGLE_STEP = 34;
+  const RISE_STEP = 46;
 
   let targetP = 0;
   let easedP = 0;
@@ -2066,25 +2070,27 @@ function initCertificatesHelix() {
     easedP += (targetP - easedP) * 0.12;
     const p = easedP;
 
-    // Phase 1: Headline splits apart (0 -> 0.42)
-    const split = Math.min(1, p / 0.42);
-    if (line1) line1.style.transform = `translate3d(${(split * 120).toFixed(1)}px, ${(-split * 64).toFixed(1)}px, 0)`;
-    if (line2) line2.style.transform = `translate3d(${(-split * 120).toFixed(1)}px, ${(-split * 42).toFixed(1)}px, 0)`;
-    if (heroEl) heroEl.style.opacity = String(Math.max(0, 1 - split * 1.15).toFixed(3));
+    // Phase 1: Headline splits apart (0 -> 0.36)
+    const split = Math.min(1, p / 0.36);
+    if (line1) line1.style.transform = `translate3d(${(split * 140).toFixed(1)}px, ${(-split * 70).toFixed(1)}px, 0)`;
+    if (line2) line2.style.transform = `translate3d(${(-split * 140).toFixed(1)}px, ${(-split * 46).toFixed(1)}px, 0)`;
+    if (heroEl) heroEl.style.opacity = String(Math.max(0, 1 - split * 1.25).toFixed(3));
 
-    // Phase 1 -> 2: Helix rises and spirals (0 -> 0.72), then hands off to 3-column grid (0.68 -> 1.0)
+    // Phase 1 -> 2: Helix rises and spirals (0 -> 0.74), then hands off to 3-column grid (0.68 -> 1.0)
     const spiralPhase = Math.min(1, p / 0.74);
-    const gridPhase = Math.max(0, Math.min(1, (p - 0.66) / 0.28));
+    const gridPhase = Math.max(0, Math.min(1, (p - 0.68) / 0.26));
 
-    const totalRot = spiralPhase * 320;
-    const spiralY = (1 - spiralPhase) * 260 - spiralPhase * 120;
+    const totalRot = spiralPhase * 340;
+    const spiralY = (1 - spiralPhase) * 280 - spiralPhase * 150;
     spiralEl.style.transform = `translate3d(0, ${spiralY.toFixed(1)}px, 0) rotateY(${totalRot.toFixed(2)}deg)`;
-    spiralEl.style.opacity = String(Math.max(0, 1 - gridPhase * 1.2).toFixed(3));
-    spiralEl.style.pointerEvents = gridPhase > 0.5 ? 'none' : 'auto';
+    if (stageEl) {
+      stageEl.style.opacity = String(Math.max(0, 1 - gridPhase * 1.25).toFixed(3));
+      stageEl.style.pointerEvents = gridPhase > 0.5 ? 'none' : 'auto';
+    }
 
     helixCards.forEach((card, i) => {
       const a = i * ANGLE_STEP;
-      const y = (HELIX_ITEMS.length / 2 - i) * RISE_STEP + spiralPhase * 140;
+      const y = (HELIX_ITEMS.length / 2 - i) * RISE_STEP + spiralPhase * 160;
       card.style.transform = `translateY(${y.toFixed(1)}px) rotateY(${a}deg) translateZ(${RADIUS}px)`;
     });
 
