@@ -2315,7 +2315,7 @@ function initToolkitPile() {
   window.addEventListener('pointerup', endGrab);
   window.addEventListener('pointercancel', endGrab);
 
-  // Trigger drop when floor sentinel enters viewport
+  // Trigger drop as soon as #toolkit enters viewport
   const io = new IntersectionObserver((entries) => {
     if (started) return;
     if (entries.some(en => en.isIntersecting)) {
@@ -2325,8 +2325,8 @@ function initToolkitPile() {
       rafId = requestAnimationFrame(frame);
       io.disconnect();
     }
-  }, { threshold: 0.05 });
-  io.observe(floorEl);
+  }, { threshold: 0.15 });
+  io.observe(sec);
 
   if (window.ResizeObserver) {
     new ResizeObserver(() => {

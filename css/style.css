@@ -4188,14 +4188,23 @@ animation: card-enter 0.45s var(--ease-out) both;
   position: relative;
   z-index: 1;
   overflow: clip;
-  min-height: 760px;
-  padding-bottom: 580px;
+  min-height: 640px;
+  padding-bottom: 420px;
 }
 
 .tk-pile-head {
   position: relative;
   z-index: 2;
   pointer-events: none;
+}
+
+.tk-pile-head .frame-tag {
+  position: static;
+  margin-bottom: 6px;
+}
+
+.tk-pile-head .eyebrow {
+  margin-bottom: 6px;
 }
 
 .tk-pile-list {
