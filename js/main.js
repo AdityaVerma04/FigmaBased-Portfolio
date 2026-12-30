@@ -447,7 +447,7 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
   `;
   }).join('');
 
-  const moreBtnHtml = otherStudies.length ? `
+  const moreBtnHtml = allStudies.length ? `
     <button type="button" class="kb-more-btn" id="kbMoreBtn">
       <span>All projects (${String(allStudies.length).padStart(2, '0')})</span>
       <span class="kb-more-arrow" aria-hidden="true">↗</span>
@@ -637,7 +637,14 @@ function initProjectsArchive(studies) {
     document.body.style.overflow = '';
   };
 
-  btn.onclick = openArchive;
+  if (btn) btn.onclick = openArchive;
+  const footerAllBtn = document.getElementById('footerAllProjects');
+  if (footerAllBtn) {
+    footerAllBtn.onclick = (e) => {
+      e.preventDefault();
+      openArchive();
+    };
+  }
   if (closeBtn) closeBtn.onclick = closeArchive;
   if (escBtn) escBtn.onclick = closeArchive;
   document.addEventListener('keydown', (e) => {
