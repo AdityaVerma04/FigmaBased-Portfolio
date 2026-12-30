@@ -4363,14 +4363,14 @@ animation: card-enter 0.45s var(--ease-out) both;
 }
 
 .hx-topbar-wrap {
-  position: sticky;
+  position: absolute;
   top: calc(var(--topbar-h, 52px) + 18px);
+  left: 0;
+  right: 0;
   z-index: 30;
   max-width: 1240px;
   margin: 0 auto;
   padding: 0 32px;
-  height: 0;
-  overflow: visible;
   pointer-events: none;
 }
 
@@ -5657,7 +5657,7 @@ footer.ks-footer .fg a:hover {
 
 footer.ks-footer .fm {
   font-weight: 500;
-  font-size: clamp(22px, 2.4vw, 38px);
+  font-size: clamp(18px, 1.85vw, 30px);
   letter-spacing: -0.04em;
   line-height: 1.1;
 }
@@ -5666,7 +5666,7 @@ footer.ks-footer .fm a.fm-mail {
   font-size: inherit;
   color: #fff;
   padding: 0;
-  word-break: break-word;
+  white-space: nowrap;
 }
 
 footer.ks-footer .fm a.fm-mail:hover {
