@@ -2253,6 +2253,9 @@ function initCertificatesHelix() {
   }
 
   window.addEventListener('resize', resize);
+  if (window.ResizeObserver) {
+    new ResizeObserver(resize).observe(stage);
+  }
   resize();
   paint();
   if (document.fonts && document.fonts.ready) {
