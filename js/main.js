@@ -2077,7 +2077,7 @@ function initCertificatesHelix() {
     }
   ];
 
-  const cards = CERTS.map((item, i) => {
+  const cards = CERTS.map((item) => {
     const el = document.createElement('a');
     el.className = 'hx-card';
     el.href = item.url;
@@ -2091,10 +2091,6 @@ function initCertificatesHelix() {
           <span class="hx-face-issuer">${escapeHtml(item.issuer)}</span>
         </div>
         <div class="hx-face-name">${escapeHtml(item.name)}</div>
-        <div class="hx-face-foot">
-          <span>0${i + 1} · VERIFIED</span>
-          <span>CREDENTIAL ↗</span>
-        </div>
       </div>
       <div class="hx-back" aria-hidden="true"></div>
     `;
@@ -2139,7 +2135,7 @@ function initCertificatesHelix() {
       const y = (i - s) * H * 0.17;
       a = ((a + 180) % 360 + 360) % 360 - 180;
       const gx = (i % cols - (cols - 1) / 2) * (gw + gap);
-      const gy = (Math.floor(i / cols) - (rows - 1) / 2) * (gh + gap);
+      const gy = (Math.floor(i / cols) - (rows - 1) / 2) * (gh + gap) + 26;
       const w = lerp(hw, gw, t);
       const h = w / 1.35;
       el.style.width = `${w}px`;

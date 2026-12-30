@@ -4240,10 +4240,10 @@ body.fullscreen .hx-topbar-wrap {
 
 .hx-title {
   margin: 0;
-  width: 100vw;
+  width: 100%;
   text-align: center;
   font-family: var(--display);
-  font-size: clamp(48px, 13vw, 190px);
+  font-size: clamp(48px, 11vw, 170px);
   line-height: 0.88;
   letter-spacing: -0.04em;
   font-weight: 800;
