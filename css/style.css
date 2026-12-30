@@ -1188,7 +1188,7 @@ body.fullscreen .hero-name {
     background: #121118;
     border-bottom: 1px solid rgba(255, 255, 255, 0.11);
     transition: width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-                border-color 0.36s ease;
+      border-color 0.36s ease;
   }
 
   body.fullscreen .notch-cradle::after {
@@ -1242,11 +1242,11 @@ body.fullscreen .hero-name {
   filter: blur(6px);
   pointer-events: none;
   transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.32s ease,
-              padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.25s ease,
-              box-shadow 0.25s ease;
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.32s ease,
+    padding 0.32s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.25s ease,
+    box-shadow 0.25s ease;
 }
 
 .fs-navbar.fs-island-nav {
@@ -1260,11 +1260,11 @@ body.fullscreen .hero-name {
   box-shadow: 0 8px 28px -8px rgba(0, 0, 0, 0.65), inset 0 1px 0 rgba(255, 255, 255, 0.08);
   overflow: hidden;
   transition: opacity 0.34s cubic-bezier(0.22, 1, 0.36, 1),
-              transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.32s ease,
-              width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
-              border-color 0.32s ease,
-              box-shadow 0.32s ease;
+    transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.32s ease,
+    width 0.48s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.32s ease,
+    box-shadow 0.32s ease;
 }
 
 body.fullscreen .fs-navbar.fs-island-nav {
@@ -1296,8 +1296,8 @@ body.fullscreen .fs-navbar.fs-island-nav {
   transform: scale(1);
   pointer-events: none;
   transition: opacity 0.22s ease 0.08s,
-              transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
-              filter 0.22s ease 0.06s;
+    transform 0.32s cubic-bezier(0.22, 1, 0.36, 1) 0.06s,
+    filter 0.22s ease 0.06s;
 }
 
 .fs-navbar.fs-island-nav:hover .fs-island-summary {
@@ -1305,8 +1305,8 @@ body.fullscreen .fs-navbar.fs-island-nav {
   filter: blur(4px);
   transform: scale(0.92);
   transition: opacity 0.18s ease,
-              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.18s ease;
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease;
 }
 
 .fs-island-ring {
@@ -1383,8 +1383,8 @@ body.fullscreen .fs-navbar.fs-island-nav {
   transform: translateX(-50%) scale(1.04);
   pointer-events: none;
   transition: opacity 0.18s ease,
-              transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
-              filter 0.18s ease;
+    transform 0.26s cubic-bezier(0.22, 1, 0.36, 1),
+    filter 0.18s ease;
 }
 
 .fs-navbar.fs-island-nav:hover .fs-island-rail {
@@ -1393,8 +1393,8 @@ body.fullscreen .fs-navbar.fs-island-nav {
   transform: translateX(-50%) scale(1);
   pointer-events: auto;
   transition: opacity 0.28s ease 0.12s,
-              transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
-              filter 0.28s ease 0.12s;
+    transform 0.36s cubic-bezier(0.22, 1, 0.36, 1) 0.1s,
+    filter 0.28s ease 0.12s;
 }
 
 .fs-island-glide {
@@ -1409,7 +1409,7 @@ body.fullscreen .fs-navbar.fs-island-nav {
   pointer-events: none;
   z-index: 0;
   transition: transform 0.38s cubic-bezier(0.22, 1, 0.36, 1),
-              width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
+    width 0.38s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .fs-island-rail a {
@@ -1461,11 +1461,9 @@ body.fullscreen .fs-navbar.fs-island-nav {
 .fs-ruler-ticks {
   position: absolute;
   inset: 0 8px;
-  background-image: repeating-linear-gradient(
-    to right,
-    rgba(255, 255, 255, 0.12) 0 1px,
-    transparent 1px 8px
-  );
+  background-image: repeating-linear-gradient(to right,
+      rgba(255, 255, 255, 0.12) 0 1px,
+      transparent 1px 8px);
   background-position: bottom;
   background-size: 100% 5px;
   background-repeat: repeat-x;
@@ -1595,6 +1593,7 @@ body.fullscreen .fs-navbar.fs-island-nav {
 
 /* Mobile (<768px): hide both */
 @media (max-width: 767px) {
+
   .fs-navbar.fs-island-nav,
   .fs-navbar.fs-ruler-nav {
     display: none;
@@ -3746,27 +3745,28 @@ body.fullscreen .kb-more-btn {
 
 .work-folder-stack .case-card {
   /* Theme 0: Vibrant Figma Violet-Indigo */
-  --folder-accent: #6c47ff;
-  --folder-tab-bg: #7c5cff;
-  --folder-bg: linear-gradient(135deg, #6c47ff 0%, #5234d8 100%);
-  --folder-border: rgba(255, 255, 255, 0.22);
-  --folder-glow: rgba(108, 71, 255, 0.38);
-  --folder-ink: #ffffff;
-  --folder-muted: rgba(255, 255, 255, 0.84);
-  --folder-pill-bg: rgba(14, 13, 20, 0.78);
-  --folder-pill-ink: #f1f0f6;
-  --folder-tag-bg: rgba(255, 255, 255, 0.14);
-  --folder-tag-border: rgba(255, 255, 255, 0.28);
-  position: sticky;
-  top: calc(var(--topbar-h, 52px) + 24px + (var(--stack-index, 0) * 10px));
-  z-index: calc(10 + var(--stack-index, 0));
-  display: flex;
-  flex-direction: column;
-  text-decoration: none;
-  color: var(--folder-ink);
-  cursor: pointer;
-  transition: transform 0.3s var(--ease-snap), filter 0.25s;
-  animation: card-enter 0.45s var(--ease-out) both;
+--folder-accent: #6c47ff;
+--folder-tab-bg: #7c5cff;
+--folder-bg: linear-gradient(135deg, #6c47ff 0%, #5234d8 100%);
+--folder-border: rgba(255, 255, 255, 0.22);
+--folder-glow: rgba(108, 71, 255, 0.38);
+--folder-ink: #ffffff;
+--folder-muted: rgba(255, 255, 255, 0.84);
+--folder-pill-bg: rgba(14, 13, 20, 0.78);
+--folder-pill-ink: #f1f0f6;
+--folder-tag-bg: rgba(255, 255, 255, 0.14);
+--folder-tag-border: rgba(255, 255, 255, 0.28);
+position: sticky;
+top: calc(var(--topbar-h, 52px) + 24px + (var(--stack-index, 0) * 10px));
+z-index: calc(10 + var(--stack-index, 0));
+display: flex;
+flex-direction: column;
+text-decoration: none;
+color: var(--folder-ink);
+cursor: pointer;
+transition: transform 0.3s var(--ease-snap),
+filter 0.25s;
+animation: card-enter 0.45s var(--ease-out) both;
 }
 
 .work-folder-stack .case-card[data-folder-theme="1"] {
@@ -4166,9 +4166,8 @@ body.fullscreen .kb-more-btn {
   border-color: rgba(255, 255, 255, 0.35);
   box-shadow: 0 22px 56px var(--folder-glow), 0 0 0 1px rgba(255, 255, 255, 0.35);
 }
-*/
 
-.empty-state {
+*/ .empty-state {
   grid-column: 1 / -1;
   text-align: center;
   padding: 60px 20px;
@@ -4218,7 +4217,7 @@ body.fullscreen .hx-topbar-wrap {
 }
 
 #hxTrack {
-  height: 440vh;
+  height: 500vh;
   position: relative;
 }
 
@@ -4244,8 +4243,8 @@ body.fullscreen .hx-topbar-wrap {
   width: 100vw;
   text-align: center;
   font-family: var(--display);
-  font-size: clamp(46px, 11vw, 156px);
-  line-height: 0.9;
+  font-size: clamp(48px, 13vw, 190px);
+  line-height: 0.88;
   letter-spacing: -0.04em;
   font-weight: 800;
   color: var(--text-primary);
@@ -4254,10 +4253,6 @@ body.fullscreen .hx-topbar-wrap {
 
 .hx-title span {
   display: block;
-}
-
-.hx-title span:last-child {
-  color: var(--accent-light);
 }
 
 .hx-card {
@@ -4282,26 +4277,27 @@ body.fullscreen .hx-topbar-wrap {
   justify-content: space-between;
   padding: 8%;
   color: var(--fg, #ffffff);
+  font-family: var(--display);
+  font-weight: 800;
+  font-size: clamp(14px, 2vw, 26px);
   overflow: hidden;
-  box-shadow: inset 0 0 0 1px var(--bd, rgba(255, 255, 255, 0.14)), 0 24px 48px -20px rgba(0, 0, 0, 0.55);
 }
 
 .hx-face::before {
   content: "";
   position: absolute;
-  width: 68%;
+  width: 70%;
   aspect-ratio: 1;
-  right: -14%;
-  top: -20%;
+  right: -12%;
+  top: -18%;
   border-radius: var(--r);
-  border: clamp(12px, 2vw, 28px) solid var(--ring, rgba(255, 255, 255, 0.12));
+  border: clamp(12px, 2.4vw, 34px) solid #fff5;
   pointer-events: none;
 }
 
 .hx-back {
   transform: rotateY(180deg);
-  filter: brightness(0.5);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.08);
+  filter: brightness(0.6);
 }
 
 .hx-face-top {
@@ -4744,6 +4740,7 @@ body.fullscreen .tk-stk {
     height: 100%;
   }
 }
+
 .tools-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));

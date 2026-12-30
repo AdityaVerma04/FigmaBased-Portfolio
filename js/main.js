@@ -419,8 +419,8 @@ function renderGrid(studies, otherStudies = [], startIndex = 4) {
 
       <div class="kb-card-cover" aria-hidden="${!!cs.coverImage}">
         ${cs.coverImage
-          ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)} — cover image" loading="lazy">`
-          : `<span>${escapeHtml(cs.client || 'Case Study')}</span>`}
+        ? `<img src="${escapeHtml(cs.coverImage)}" alt="${escapeHtml(cs.title)} — cover image" loading="lazy">`
+        : `<span>${escapeHtml(cs.client || 'Case Study')}</span>`}
         ${isLocked ? `
           <div class="cs-lock-badge" title="Locked — Soon to be uploaded">
             <span class="lock-icon">🔒</span> <span class="lock-text">Locked</span>
@@ -2113,11 +2113,11 @@ function initCertificatesHelix() {
     const H = stage.clientHeight;
     if (!W || !H) return;
 
-    const small = W < 760;
-    const gap = small ? 14 : 24;
-    const gw = small
-      ? Math.min(W * 0.86, 360)
-      : Math.min((W * 0.86 - gap * 2) / 3, (H * 0.56) * 1.35, 360);
+    const small = W < 700;
+    const cols = small ? 2 : 3;
+    const rows = 6 / cols;
+    const gap = small ? 10 : 22;
+    const gw = Math.min((W * 0.9 - gap * (cols - 1)) / cols, (H * 0.82 - gap * (rows - 1)) / rows * 1.35, 380);
     const gh = gw / 1.35;
     const R = Math.min(W * 0.34, 420);
     const hw = Math.min(W * 0.46, 360);
@@ -2138,17 +2138,14 @@ function initCertificatesHelix() {
       const z = (Math.cos(a * Math.PI / 180) - 1) * R;
       const y = (i - s) * H * 0.17;
       a = ((a + 180) % 360 + 360) % 360 - 180;
-
-      const isPrimary = CERTS[i].primary;
-      const gx = small ? 0 : (i - 1) * (gw + gap);
-      const gy = small ? (i - 1) * (gh + gap) : 20;
+      const gx = (i % cols - (cols - 1) / 2) * (gw + gap);
+      const gy = (Math.floor(i / cols) - (rows - 1) / 2) * (gh + gap);
       const w = lerp(hw, gw, t);
       const h = w / 1.35;
-
       el.style.width = `${w}px`;
       el.style.height = `${h}px`;
-      el.style.opacity = isPrimary ? '1' : String(Math.max(0, 1 - t * 1.35).toFixed(3));
-      el.style.pointerEvents = (!isPrimary && t > 0.4) ? 'none' : 'auto';
+      el.style.opacity = '1';
+      el.style.pointerEvents = 'auto';
       el.style.transform = `translate3d(${lerp(x, gx, t) - w / 2}px,${lerp(y, gy, t) - h / 2}px,${lerp(z, 0, t) + Math.sin(t * Math.PI) * 120}px) rotateY(${lerp(a, 0, t)}deg)`;
     });
   }
