@@ -2407,7 +2407,7 @@ function initCertificatesHelix() {
   const CERTS = [
     ['#f5f4f8', '#0e0d15', ['FOUNDATIONS', 'OF UX DESIGN'], 'Google · Coursera · Jul 2026', '#4285F4', 'https://coursera.org/share/a43fe561a262928f98e8f42a281c6516'],
     ['#14131c', '#ffffff', ['EMPATHIZE,', 'DEFINE & IDEATE'], 'Google · Coursera · Oct 2026', '#34A853', 'https://www.coursera.org/account/accomplishments'],
-    ['#f5f4f8', '#0e0d15', ['WIREFRAMES &', 'PROTOTYPES'], 'Google · Coursera · Dec 2026', '#FBBC05', 'https://www.coursera.org/account/accomplishments'],
+    ['#f5f4f8', '#0e0d15', ['WIREFRAMES &', 'PROTOTYPES'], 'Google · Coursera · Dec 2026', '#FBBC05', 'https://www.coursera.org/account/accomplishments/verify/25RLGWC6S960'],
     ['#1b1927', '#ffffff', ['FIGMA UI/UX', 'ESSENTIALS'], 'Daniel Walter Scott · Udemy', '#8c6fff', 'https://www.udemy.com/certificate/UC-eccff1b0-c7b5-4917-aedd-ffb1b992258e/'],
     ['#8c6fff', '#ffffff', ['FIGMA UI/UX', 'ADVANCED'], 'Daniel Walter Scott · Udemy', '#0e0d15', 'https://www.udemy.com/certificate/UC-53ea7705-55a6-4f0e-beeb-051efef950f5/']
   ];
