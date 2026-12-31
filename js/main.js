@@ -901,7 +901,7 @@ function initCopyEmail() {
   if (!btn) return;
   btn.addEventListener('click', async () => {
     try {
-      await navigator.clipboard.writeText('adityaverma0424@gmail.com');
+      await navigator.clipboard.writeText('aditya.networks04@gmail.com');
       btn.textContent = 'copied!';
       btn.classList.add('copied');
       setTimeout(() => {
